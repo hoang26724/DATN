@@ -42,6 +42,15 @@ CAM_SIZE = (640, 480)
 CAMERA_ROTATE_180 = True
 HTTP_PORT = 8000
 JPEG_QUALITY = 80
+# Distance guide burned into the stream. The camera is tilted down, so a row
+# near the bottom of the frame is close to the robot and a row near the top is
+# far away: bottom ~20 cm, middle ~40 cm, upper part ~70 cm, top = farther.
+DISTANCE_ROWS = (
+    (0.90, '20cm'),
+    (0.50, '40cm'),
+    (0.30, '70cm'),
+    (0.10, 'xa'),
+)
 # ESP32 UART link. The Pi's GPIO14/15 UART usually shows up as /dev/serial0 once
 # the serial port is enabled. Override with ROBOT_UART_PORT if wired differently.
 UART_PORT = os.environ.get('ROBOT_UART_PORT', '/dev/serial0')
@@ -309,6 +318,48 @@ def draw_detection(frame, box, label, confidence, color):
     )
 
 
+def draw_distance_scale(frame):
+    """Draw the near-to-far distance guide with a label on the right edge."""
+    frame_height, frame_width = frame.shape[:2]
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    font_scale = 0.55
+    thickness = 1
+    color = (255, 255, 0)
+    for ratio, label in DISTANCE_ROWS:
+        y = max(0, min(int(round(frame_height * ratio)), frame_height - 1))
+        for x in range(0, frame_width, 28):
+            cv2.line(
+                frame,
+                (x, y),
+                (min(x + 14, frame_width - 1), y),
+                color,
+                1,
+                cv2.LINE_AA,
+            )
+        (text_width, text_height), baseline = cv2.getTextSize(
+            label, font, font_scale, thickness
+        )
+        text_x = frame_width - text_width - 10
+        text_y = max(text_height + 2, y - 6)
+        cv2.rectangle(
+            frame,
+            (text_x - 5, text_y - text_height - 4),
+            (text_x + text_width + 5, text_y + baseline),
+            (12, 22, 36),
+            -1,
+        )
+        cv2.putText(
+            frame,
+            label,
+            (text_x, text_y),
+            font,
+            font_scale,
+            color,
+            thickness,
+            cv2.LINE_AA,
+        )
+
+
 def draw_stats(frame, fps):
     # Chi FPS ve tren anh. So nguoi va so bong de o bang chu ben duoi anh tren
     # trang web: chu de doc nho hon, de doc hon va khong che khung hinh.
@@ -456,6 +507,7 @@ def camera_worker(pickleball_detector, esp_link):
             frame_height, frame_width = frame.shape[:2]
             if CAMERA_ROTATE_180:
                 frame = cv2.rotate(frame, cv2.ROTATE_180)
+            draw_distance_scale(frame)
             person_count = 0
             pickleball_count = 0
 
