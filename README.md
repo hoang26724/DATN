@@ -68,14 +68,11 @@ https://github.com/user-attachments/assets/8f58f09b-1d87-4a23-8bbd-aeeef55fbcc2
 ## Tuần 14:  
 
 ## Tuần 15: 
+# Hoàn thiện khung xe
 <img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/c9efab96-890d-4fc6-ad98-cc532236b336" />
 <img width="925" height="558" alt="1796386023627_7315518276043813564_7315518276043813564_12301681605d0231265ed6c5f58023eb" src="https://github.com/user-attachments/assets/661d5175-8770-4813-90b2-65b7cf8b480d" />
 
 ## Tuần 16: 
-
-<img width="1180" height="2560" alt="1796386023604_7315518276043813564_7315518276043813564_e3cc2b197354f6bb7987072bbf49a83a" src="https://github.com/user-attachments/assets/3e054e33-8f91-4b7b-b257-9f334e30447c" />
-
-
 ## Tuần 17: 
 ## Tuần 18: 
 ## Tuần 19: 
