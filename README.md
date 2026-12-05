@@ -73,7 +73,8 @@ https://github.com/user-attachments/assets/8f58f09b-1d87-4a23-8bbd-aeeef55fbcc2
 
 ## Tuần 16: 
 
-<img width="925" height="558" alt="1796386023604_7315518276043813564_7315518276043813564_e3cc2b197354f6bb7987072bbf49a83a" src="https://github.com/user-attachments/assets/dd8078c5-016e-424f-91ee-66a0936801df" />
+<img width="1180" height="2560" alt="1796386023604_7315518276043813564_7315518276043813564_e3cc2b197354f6bb7987072bbf49a83a" src="https://github.com/user-attachments/assets/3e054e33-8f91-4b7b-b257-9f334e30447c" />
+
 
 ## Tuần 17: 
 ## Tuần 18: 
