@@ -1,86 +1,304 @@
+# 🤖 HỆ THỐNG MÁY GOM BÓNG PICKLEBALL TỰ HÀNH THÔNG MINH
 
-## Tuần 4: Test raspberry và train mô hình nhận diện banh pickleball
-https://github.com/user-attachments/assets/dea8821f-c263-4c26-93fc-3575cc94b2eb
+### Đồ án tốt nghiệp – Nghiên cứu, thiết kế và phát triển robot thu gom bóng Pickleball tự động
 
-## Tuần 5+6: Nhận diện người và banh pickleball trên raspberry
-https://github.com/user-attachments/assets/49fac109-8aab-4fd2-b3aa-436fa5dca9bb
+<p align="center">
+  <img src="https://img.shields.io/badge/Đồ%20án-Tốt%20nghiệp-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Nền%20tảng-Raspberry%20Pi-red?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Trí%20tuệ%20nhân%20tạo-YOLO-green?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Vi%20điều%20khiển-ESP32-orange?style=for-the-badge" />
+</p>
 
-## Tuần 7: Mô phỏng xe
-https://github.com/user-attachments/assets/4e8b72dc-ee59-4841-8160-19f2ae6cd726
+## 📌 1. Giới thiệu dự án
 
-## Tuần 8: Tìm hiểu schematic từng linh kiện
-# MODULE RELAY SCHEMATIC
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/ada42aae-169e-4cab-aecb-1c96b9dceb07" />
+**Hệ thống máy gom bóng Pickleball tự hành thông minh** là đề tài nghiên cứu và phát triển robot có khả năng phát hiện, nhận diện và thu gom bóng Pickleball trên sân.
 
-# TB6612FNG SCHEMATIC: https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/8562d278-cb81-40d6-8397-d42fb92a4006" />
+Hệ thống ứng dụng công nghệ thị giác máy tính (Computer Vision), trí tuệ nhân tạo (AI), hệ thống nhúng và điều khiển động cơ nhằm xây dựng một robot hỗ trợ quá trình thu gom bóng tự động.
 
-# XL6009 SCHEMATIC: https://www.haoyuelectronics.com/Attachment/XL6009/XL6009-DC-DC-Converter-Datasheet.pdf
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/9d662dd4-d9d7-4fa9-a1d5-04341955d2eb" />
+**Các chức năng và định hướng phát triển chính:**
 
-# MT3608 SCHEMATIC: https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/59aa173f-4521-4b4d-9a8a-d29d945d15ea" />
+- Nhận diện bóng Pickleball bằng mô hình YOLO.
+- Phát hiện người nhằm đảm bảo an toàn trong quá trình robot hoạt động.
+- Xử lý hình ảnh và điều phối hoạt động thông qua Raspberry Pi.
+- Điều khiển động cơ và cơ cấu chấp hành bằng ESP32.
+- Xây dựng ứng dụng Flutter phục vụ điều khiển robot ở chế độ thủ công.
+- Thiết kế mạch điện tử, PCB và tích hợp các module phần cứng.
+- Nghiên cứu phương pháp định vị, di chuyển và thu gom bóng tự động.
 
-## Tuần 9: Liên kết các module lại với nhau
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/25025c7c-839e-40c9-b697-a9c1152d3fa9" />
+## 🛠️ 2. Công nghệ và phần cứng sử dụng
 
-## Tuần 10: 
-#Xắp xếp linh kiện
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/3676f88a-8b22-472e-9013-917030f6fa7e" />
+| Thành phần | Công nghệ / Thiết bị |
+|---|---|
+| Bộ xử lý trung tâm | Raspberry Pi 5 |
+| Bộ điều khiển động cơ | ESP32 |
+| Nhận diện đối tượng | YOLO |
+| Ngôn ngữ lập trình | Python, C/C++ |
+| Ứng dụng di động | Flutter |
+| Giao tiếp hệ thống | Wi-Fi, UART |
+| Mạch điều khiển động cơ | TB6612FNG |
+| Mạch nguồn | XL6009, MT3608 |
+| Thiết kế mạch điện | Altium Designer |
+| Thiết kế cơ khí | AutoCAD |
 
-# Lắp ráp xe:
-<img width="925" height="558" alt="1793348066079_188190291440061605_3539750853996739622_00a9f9c0183757fa6ac2cc3e7284332c" src="https://github.com/user-attachments/assets/8b9141c9-c374-442d-9d91-ac0a5a73fb21" />
-<img width="925" height="558" alt="1793348065834_188190291440061605_3539750853996739622_567d18965649a23a27a010766dfe51bc" src="https://github.com/user-attachments/assets/b894ea78-e3ec-43f9-9399-640d5b2b9d9d" />
+## 📂 3. Cấu trúc thư mục dự án
 
+```text
+DATN/
+├── Altium_Project_DATN/   # Thiết kế sơ đồ nguyên lý và PCB
+├── esp32/                 # Chương trình điều khiển ESP32
+├── flutter/               # Ứng dụng điều khiển robot
+├── raspberry/             # Xử lý hình ảnh và AI trên Raspberry Pi
+├── AGENTS.md
+├── Autocad.dxf            # Bản vẽ thiết kế cơ khí
+├── Autocad.pdf            # Bản vẽ thiết kế dạng PDF
+├── Ke Hoach Thuc hien DATN.docx
+└── README.md
+```
 
-## Tuần 11: 
-# Chỉnh sửa và tối ưu lại schematic
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/8104a355-f3aa-4de2-8f71-a2d47278202d" />
+## 📅 4. Tiến độ thực hiện dự án
 
-# Xe chạy ở chế độ manual
-Chạy thử:
+Quá trình phát triển được chia thành các giai đoạn nghiên cứu, thiết kế, tích hợp và thử nghiệm hệ thống.
 
-https://github.com/user-attachments/assets/90931f09-73d8-42c9-8ba3-23b202438503
+### Giai đoạn 1 – Phát triển AI và mô phỏng hệ thống
 
-Màn hình ứng dụng:
+#### Tuần 04 – Kiểm tra Raspberry Pi và huấn luyện mô hình AI
 
-https://github.com/user-attachments/assets/8f58f09b-1d87-4a23-8bbd-aeeef55fbcc2
+**Nội dung thực hiện:**
 
+- Kiểm tra và thiết lập môi trường hoạt động trên Raspberry Pi.
+- Nghiên cứu và huấn luyện mô hình YOLO nhận diện bóng Pickleball.
+- Đánh giá khả năng nhận diện của mô hình trên dữ liệu thử nghiệm.
 
-## Tuần 12: Đi dây, phủ đồng
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/7aa2c45c-7415-4070-8c66-615be670fd44" />
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/560cc3cf-2b17-48b2-93ae-ac1287035070" />
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/a920e766-cedc-461e-9155-b443fec4dd4a" />
+**Video thử nghiệm:**
 
-## Tuần 13: Chỉnh sửa PCB
+[🎥 Kiểm tra Raspberry Pi và huấn luyện mô hình nhận diện bóng Pickleball](https://github.com/user-attachments/assets/dea8821f-c263-4c26-93fc-3575cc94b2eb)
 
-# SCHEMATIC
+#### Tuần 05–06 – Nhận diện người và bóng Pickleball trên Raspberry Pi
 
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/3ee55a95-d232-4a8e-a4a0-9d0757863ce8" />
+**Nội dung thực hiện:**
 
-# PCB
+- Triển khai mô hình nhận diện bóng Pickleball trên Raspberry Pi.
+- Nghiên cứu và tích hợp chức năng phát hiện người.
+- Kiểm tra khả năng xử lý hình ảnh và nhận diện nhiều đối tượng trong cùng một khung hình.
 
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/0a391704-f2ac-4748-bf5f-f6ade093fec8" />
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/3f910754-ab9c-45d0-8e24-b173694e13d4" />
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/00b1318c-7f13-4291-b336-57ca8ba10125" />
-<img width="925" height="558" alt="image" src="https://github.com/user-attachments/assets/7e5bb46c-2917-4b7b-8441-4481026b5fc5" />
+**Video thử nghiệm:**
 
-## Tuần 14:  
+[🎥 Nhận diện người và bóng Pickleball trên Raspberry Pi](https://github.com/user-attachments/assets/49fac109-8aab-4fd2-b3aa-436fa5dca9bb)
 
-## Tuần 15: 
-# Hoàn thiện khung xe
-<img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/c9efab96-890d-4fc6-ad98-cc532236b336" />
-<img width="925" height="558" alt="1796386023627_7315518276043813564_7315518276043813564_12301681605d0231265ed6c5f58023eb" src="https://github.com/user-attachments/assets/661d5175-8770-4813-90b2-65b7cf8b480d" />
+#### Tuần 07 – Mô phỏng hoạt động của robot
 
-## Tuần 16: 
-## Tuần 17: 
-## Tuần 18: 
-## Tuần 19: 
-## Tuần 20: 
+**Nội dung thực hiện:**
 
+- Nghiên cứu nguyên lý hoạt động và cơ cấu di chuyển của robot.
+- Mô phỏng chuyển động và kiểm tra phương án bố trí hệ thống.
+- Đánh giá phương án thiết kế trước khi triển khai phần cứng thực tế.
 
+**Video mô phỏng:**
 
+[🎥 Mô phỏng hoạt động của robot](https://github.com/user-attachments/assets/4e8b72dc-ee59-4841-8160-19f2ae6cd726)
 
+### Giai đoạn 2 – Thiết kế mạch điện và tích hợp phần cứng
 
+#### Tuần 08 – Nghiên cứu sơ đồ nguyên lý các linh kiện điện tử
 
+**Nội dung thực hiện:**
 
+Nghiên cứu nguyên lý hoạt động, cấu trúc chân, sơ đồ nguyên lý và phương pháp kết nối của các linh kiện điện tử được sử dụng trong hệ thống.
+
+**1. Mạch Relay**
+
+Nghiên cứu mạch điều khiển Relay, nguyên lý đóng/ngắt và phương pháp điều khiển tải.
+
+![Relay Module Schematic](https://github.com/user-attachments/assets/ada42aae-169e-4cab-aecb-1c96b9dceb07)
+
+**2. Mạch điều khiển động cơ TB6612FNG**
+
+Nghiên cứu nguyên lý điều khiển động cơ DC, chức năng các chân điều khiển và phương pháp kết nối với vi điều khiển.
+
+![TB6612FNG Schematic](https://github.com/user-attachments/assets/8562d278-cb81-40d6-8397-d42fb92a4006)
+
+Tài liệu tham khảo: [Datasheet TB6612FNG](https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf)
+
+**3. Mạch chuyển đổi nguồn XL6009**
+
+Tìm hiểu nguyên lý chuyển đổi điện áp, cấu hình mạch và ứng dụng trong hệ thống cấp nguồn.
+
+![XL6009 Schematic](https://github.com/user-attachments/assets/9d662dd4-d9d7-4fa9-a1d5-04341955d2eb)
+
+Tài liệu tham khảo: [Datasheet XL6009](https://www.haoyuelectronics.com/Attachment/XL6009/XL6009-DC-DC-Converter-Datasheet.pdf)
+
+**4. Mạch tăng áp MT3608**
+
+Nghiên cứu nguyên lý hoạt động của module tăng áp DC-DC và phương án sử dụng trong hệ thống nguồn.
+
+![MT3608 Schematic](https://github.com/user-attachments/assets/59aa173f-4521-4b4d-9a8a-d29d945d15ea)
+
+Tài liệu tham khảo: [Datasheet MT3608](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf)
+
+#### Tuần 09 – Kết nối và tích hợp các module phần cứng
+
+**Nội dung thực hiện:**
+
+- Xây dựng sơ đồ kết nối tổng thể giữa các module điện tử.
+- Xác định đường cấp nguồn và tín hiệu điều khiển.
+- Kiểm tra tính tương thích giữa các linh kiện.
+- Hoàn thiện phương án kết nối các khối chức năng của hệ thống.
+
+**Sơ đồ kết nối các module:**
+
+![Hardware Module Integration](https://github.com/user-attachments/assets/25025c7c-839e-40c9-b697-a9c1152d3fa9)
+
+#### Tuần 10 – Bố trí linh kiện và lắp ráp robot
+
+**1. Bố trí linh kiện**
+
+Tiến hành sắp xếp và xác định vị trí lắp đặt các module trên hệ thống, đảm bảo sự thuận tiện trong quá trình kết nối, vận hành và bảo trì.
+
+![Component Arrangement](https://github.com/user-attachments/assets/3676f88a-8b22-472e-9013-917030f6fa7e)
+
+**2. Lắp ráp khung xe**
+
+Tiến hành lắp ráp các bộ phận cơ khí và tích hợp các thành phần phần cứng lên khung xe.
+
+![Robot Assembly 1](https://github.com/user-attachments/assets/8b9141c9-c374-442d-9d91-ac0a5a73fb21)
+
+![Robot Assembly 2](https://github.com/user-attachments/assets/b894ea78-e3ec-43f9-9399-640d5b2b9d9d)
+
+#### Tuần 11 – Chỉnh sửa sơ đồ nguyên lý và thử nghiệm điều khiển thủ công
+
+**1. Chỉnh sửa và tối ưu sơ đồ nguyên lý**
+
+Rà soát và điều chỉnh sơ đồ nguyên lý nhằm cải thiện kết nối, bố trí linh kiện và hoàn thiện thiết kế mạch điện.
+
+![Optimized Schematic](https://github.com/user-attachments/assets/8104a355-f3aa-4de2-8f71-a2d47278202d)
+
+**2. Thử nghiệm điều khiển robot ở chế độ thủ công**
+
+Triển khai và thử nghiệm chức năng điều khiển thủ công, cho phép người dùng điều khiển hướng di chuyển của robot thông qua ứng dụng di động.
+
+Các thao tác điều khiển bao gồm:
+
+- Tiến về phía trước.
+- Lùi về phía sau.
+- Rẽ trái.
+- Rẽ phải.
+- Dừng robot.
+
+**Video thử nghiệm:**
+
+[🎥 Thử nghiệm điều khiển robot ở chế độ thủ công](https://github.com/user-attachments/assets/90931f09-73d8-42c9-8ba3-23b202438503)
+
+**Giao diện ứng dụng điều khiển:**
+
+![Flutter Control Application](https://github.com/user-attachments/assets/8f58f09b-1d87-4a23-8bbd-aeeef55fbcc2)
+
+#### Tuần 12 – Đi dây mạch PCB và phủ đồng
+
+**Nội dung thực hiện:**
+
+- Tiến hành đi dây kết nối các linh kiện trên PCB.
+- Thiết lập và tối ưu đường mạch theo các nguyên tắc thiết kế PCB.
+- Thực hiện phủ đồng (Copper Pour).
+- Kiểm tra khoảng cách, kết nối và các lỗi thiết kế.
+
+**Quá trình thiết kế PCB:**
+
+![PCB Routing 1](https://github.com/user-attachments/assets/7aa2c45c-7415-4070-8c66-615be670fd44)
+
+![PCB Routing 2](https://github.com/user-attachments/assets/560cc3cf-2b17-48b2-93ae-ac1287035070)
+
+![PCB Copper Pour](https://github.com/user-attachments/assets/a920e766-cedc-461e-9155-b443fec4dd4a)
+
+#### Tuần 13 – Chỉnh sửa và hoàn thiện thiết kế PCB
+
+Tiến hành rà soát và điều chỉnh thiết kế sơ đồ nguyên lý (Schematic) và mạch in (PCB) nhằm cải thiện cách bố trí linh kiện, đường dẫn tín hiệu và khả năng tích hợp phần cứng.
+
+**Sơ đồ nguyên lý (Schematic):**
+
+![Schematic Revision](https://github.com/user-attachments/assets/3ee55a95-d232-4a8e-a4a0-9d0757863ce8)
+
+**Thiết kế mạch in (PCB):**
+
+![PCB Layout 1](https://github.com/user-attachments/assets/0a391704-f2ac-4748-bf5f-f6ade093fec8)
+
+![PCB Layout 2](https://github.com/user-attachments/assets/3f910754-ab9c-45d0-8e24-b173694e13d4)
+
+![PCB Layout 3](https://github.com/user-attachments/assets/00b1318c-7f13-4291-b336-57ca8ba10125)
+
+![PCB Layout 4](https://github.com/user-attachments/assets/7e5bb46c-2917-4b7b-8441-4481026b5fc5)
+
+### Giai đoạn 3 – Hoàn thiện cơ khí và tích hợp hệ thống
+
+#### Tuần 14 – Tiếp tục phát triển và hoàn thiện hệ thống
+
+Tiếp tục hoàn thiện các hạng mục thiết kế, rà soát phần cứng và chuẩn bị cho quá trình tích hợp hệ thống.
+
+#### Tuần 15 – Hoàn thiện khung cơ khí robot
+
+**Nội dung thực hiện:**
+
+- Hoàn thiện khung cơ khí của robot.
+- Kiểm tra vị trí lắp đặt các module và cơ cấu chuyển động.
+- Chuẩn bị cho quá trình tích hợp phần cứng và thử nghiệm thực tế.
+
+**Hình ảnh khung xe sau khi hoàn thiện:**
+
+![Robot Chassis 1](https://github.com/user-attachments/assets/c9efab96-890d-4fc6-ad98-cc532236b336)
+
+![Robot Chassis 2](https://github.com/user-attachments/assets/661d5175-8770-4813-90b2-65b7cf8b480d)
+
+#### Tuần 16 – Tích hợp các thành phần của hệ thống
+
+*Tiến độ sẽ được cập nhật.*
+
+#### Tuần 17 – Phát triển chức năng di chuyển tự hành
+
+*Tiến độ sẽ được cập nhật.*
+
+#### Tuần 18 – Phát triển cơ cấu thu gom bóng
+
+*Tiến độ sẽ được cập nhật.*
+
+#### Tuần 19 – Kiểm thử và tối ưu hệ thống
+
+*Tiến độ sẽ được cập nhật.*
+
+#### Tuần 20 – Đánh giá và hoàn thiện đồ án
+
+*Tiến độ sẽ được cập nhật.*
+
+---
+
+## 📈 5. Tổng quan tiến độ phát triển
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Thiết lập Raspberry Pi và huấn luyện mô hình AI | Đã triển khai / Đang hoàn thiện |
+| Nhận diện người và bóng Pickleball | Đã triển khai / Đang hoàn thiện |
+| Mô phỏng hoạt động robot | Đã thực hiện |
+| Nghiên cứu linh kiện và mạch điện tử | Đã thực hiện |
+| Kết nối và tích hợp phần cứng | Đang thực hiện |
+| Lắp ráp robot | Đang thực hiện |
+| Ứng dụng điều khiển thủ công | Đã triển khai |
+| Thiết kế mạch PCB | Đang hoàn thiện |
+| Phát triển chức năng di chuyển tự hành | Dự kiến thực hiện |
+| Phát triển cơ cấu thu gom bóng | Dự kiến thực hiện |
+| Kiểm thử và đánh giá toàn hệ thống | Dự kiến thực hiện |
+
+## 📚 6. Tài liệu tham khảo
+
+- [Datasheet TB6612FNG](https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf)
+- [Datasheet XL6009](https://www.haoyuelectronics.com/Attachment/XL6009/XL6009-DC-DC-Converter-Datasheet.pdf)
+- [Datasheet MT3608](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf)
+
+## 🔗 7. Kho lưu trữ dự án
+
+**GitHub:** [hoang26724/DATN](https://github.com/hoang26724/DATN)
+
+---
+
+<p align="center">
+  <b>ĐỒ ÁN TỐT NGHIỆP – HỆ THỐNG MÁY GOM BÓNG PICKLEBALL TỰ HÀNH THÔNG MINH</b>
+  <br>
+  <i>Nghiên cứu · Thiết kế · Phát triển · Tích hợp · Kiểm thử</i>
+</p>
