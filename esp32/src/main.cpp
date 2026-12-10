@@ -7,8 +7,9 @@
 // L298N #2 (rear) drives the two main wheels. L298N #1 (front) drives the
 // rotating suction brush, toggled from the middle pad key in the app.
 //
-// On each module the "A" half (IN1/IN2 + ENA) is the left wheel and the "B"
-// half (IN3/IN4 + ENB) is the right one.
+// On each module the "A" half (IN1/IN2 + ENA) and the "B" half (IN3/IN4 + ENB)
+// are the left and right wheels; MOTORS[] below records which side each half
+// really ends up on in this build.
 //
 //   L298N #1 - suction brush: IN1=25, IN2=26, IN3=27, IN4=14, ENA=33, ENB=13
 //   L298N #2 - drive wheels:  IN1=18, IN2=5,  IN3=17, IN4=16, ENA=19, ENB=4
@@ -51,10 +52,15 @@ constexpr bool REVERSE_MOTOR3 = true;
 constexpr bool REVERSE_MOTOR4 = true;
 
 constexpr Channel MOTORS[] = {
-    {FR_IN1, FR_IN2, FR_ENA, false},
-    {FL_IN3, FL_IN4, FL_ENB, REVERSE_MOTOR2},
-    {RR_IN1, RR_IN2, RR_ENA, REVERSE_MOTOR3},
+    // Suction brush: both IN pairs are entered reversed (IN2 before IN1) so the
+    // motors spin the way the intake needs on this build.
+    {FR_IN2, FR_IN1, FR_ENA, false},
+    {FL_IN4, FL_IN3, FL_ENB, REVERSE_MOTOR2},
+    // Drive wheels: the two halves are entered swapped, the "B" half here on
+    // the left and the "A" half on the right, because the module is mounted
+    // mirrored. Without the swap 'L' would roll the chassis to the right.
     {RL_IN3, RL_IN4, RL_ENB, REVERSE_MOTOR4},
+    {RR_IN1, RR_IN2, RR_ENA, REVERSE_MOTOR3},
 };
 // Order matters: index 0/2 must be the left wheels, index 1/3 the right ones,
 // because applyOutputs() picks its direction from the index parity.
@@ -251,7 +257,8 @@ void applyOutputs() {
   driveMotor(MOTORS[3], PWM_CHANNELS[3], rightForward, rightPercent);
 
   // Module 1 drives the suction brush and runs continuously while toggled on.
-  // It spins in reverse, the direction that pulls debris into the intake.
+  // It spins in reverse, the direction that pulls debris into the intake; the
+  // reversed IN order in MOTORS[] is what puts the two motors on that direction.
   const int brushPercent = frontModuleOn ? frontSpeed : 0;
   driveMotor(MOTORS[0], PWM_CHANNELS[0], false, brushPercent);
   driveMotor(MOTORS[1], PWM_CHANNELS[1], false, brushPercent);
@@ -262,14 +269,19 @@ void applyCommand(const char* command) {
   switch (command[0]) {
     // Upper case drives. Lower case 'f'/'r' are the speed setters, so those two
     // letters are the only drive commands that are not accepted lower case.
+    //
+    // Every letter maps straight onto the wheel pattern of the same name. The
+    // mirrored wiring of this build (drive halves on the opposite side, brush
+    // motors the other way round) is compensated in MOTORS[], not here, so a
+    // rewiring only means editing the pin table.
     case 'F':
-      setDriveMode(DriveMode::backward);
+      setDriveMode(DriveMode::forward);
       break;
     case 'f':
       setSpeed(true, atoi(command + 1));
       break;
     case 'B':
-      setDriveMode(DriveMode::forward);
+      setDriveMode(DriveMode::backward);
       break;
     case 'L':
       setDriveMode(DriveMode::turnLeft);

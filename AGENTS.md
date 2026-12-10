@@ -14,7 +14,7 @@ Root `README.md` is a list of weekly demo video links, not documentation.
 | --- | --- | --- | --- |
 | `flutter/` | Android-only app that drives the chassis over **Classic Bluetooth (RFCOMM/SPP)** with a console-style gamepad UI | `flutter/lib/main.dart`; the Bluetooth host is hand-written Kotlin at `flutter/android/app/src/main/kotlin/com/example/app_control_robot/MainActivity.kt` | **`flutter/AGENTS.md`** — read it before touching anything in `flutter/` |
 | `esp32/` | PlatformIO firmware: ESP32 DOIT DEVKIT V1 + two L298N modules, four DC motors, Bluetooth peripheral | `esp32/src/main.cpp`, Arduino `setup()` / `loop()` (the framework supplies `main()`) | **`esp32/AGENTS.md`** — read it before touching anything in `esp32/` |
-| `raspberry/` | One-file Pi service: IMX500 person detection + NCNN pickleball detection, exposed as an HTML/MJPEG dashboard on port 8000, and streams the ball's horizontal offset to the ESP32 over UART | `raspberry/pickleball.py` | none exists — read the file |
+| `raspberry/` | One-file Pi service: NCNN pickleball detection only, exposed as an HTML/MJPEG dashboard on port 8000, and streams the ball's horizontal offset to the ESP32 over UART | `raspberry/camera.py` | none exists — read the file |
 
 `raspberry/` is the weak spot and gets no instruction file: **no
 `requirements.txt`, no linter, no test**. Dependencies are implicit (`picamera2`,

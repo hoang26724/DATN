@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 /// Nothing here discovers the Pi: the address is fixed in the firmware brief.
 const String kPiCameraHost = '100.83.233.90';
 
-/// Port the dashboard in `raspberry/pickleball.py` listens on.
+/// Port the dashboard in `raspberry/camera.py` listens on.
 const int kPiCameraPort = 8000;
 
 /// The counts the Pi draws onto the picture, as served by `/stats`.

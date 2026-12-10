@@ -1,32 +1,34 @@
 #!/usr/bin/env python3
 """
-Camera AI IMX500 + Pickleball NCNN web viewer cho Raspberry Pi.
-Chay: python3 pickleball.py
+Camera + Pickleball NCNN, dieu khien xe theo dieu kien 1.
+
+Chay: python3 dk1_0.py
 Xem: http://<IP_CUA_PI>:8000/
 
-Cac endpoint (Flutter app dung cung may chay nay):
-  /stream.mjpg  - multipart MJPEG, khung moi moi, tu dong dong neu camera treo
-  /stats        - JSON so nguoi, so bong, FPS
+Phan camera va giao dien giu nguyen nhu camera.py: chia khung hinh lam 2 vung
+bang mot vach net dut, danh so bong tu gan den xa, chi bong so 1 co tam va hai
+vach doc +/-5 do.
 
-Ngoai HTTP, service con day vi tri ngang cua qua bong sang ESP32 qua UART de
-chay che do tu dong:
-  BALL <offset>  - offset trong [-1.0, 1.0], am = bong lech trai, duong = lech phai
-  BALL none      - khong thay bong
-ESP32 bo qua cac dong nay tru khi che do tu dong duoc bat tu app.
+Khac camera.py: file nay dieu khien ESP32 qua cap USB-C (khong gui "BALL" qua
+UART nua).
+  - Ngay khi chay: bat relay GPIO 32 ("Y1") va giu bat suot thoi gian chay.
+  - Dieu kien 1: bong nam o vung 1 (nua duoi khung hinh, duoi vach chia) VA
+    tam bong nam trong 2 vach doc (+/-5 do) thi xe tien len 1 s o toc do 50%.
+    Bong o vung 2 (nua tren khung hinh) khong kich hoat gi.
 """
 
 import json
 import logging
 import os
 import socketserver
+import termios
 import time
 from http import server
-from threading import Condition, Lock, Thread
+from threading import Condition, Event, Lock, Thread
 
 import cv2
 import numpy as np
 from picamera2 import Picamera2
-from picamera2.devices.imx500 import IMX500
 
 try:
     import ncnn
@@ -42,31 +44,48 @@ CAM_SIZE = (640, 480)
 CAMERA_ROTATE_180 = True
 HTTP_PORT = 8000
 JPEG_QUALITY = 80
-# Distance guide burned into the stream. The camera is tilted down, so a row
-# near the bottom of the frame is close to the robot and a row near the top is
-# far away: bottom ~20 cm, middle ~40 cm, upper part ~70 cm, top = farther.
-DISTANCE_ROWS = (
-    (0.90, '20cm'),
-    (0.50, '40cm'),
-    (0.30, '70cm'),
-    (0.10, 'xa'),
-)
-# ESP32 UART link. The Pi's GPIO14/15 UART usually shows up as /dev/serial0 once
-# the serial port is enabled. Override with ROBOT_UART_PORT if wired differently.
-UART_PORT = os.environ.get('ROBOT_UART_PORT', '/dev/serial0')
-UART_BAUDRATE = 115200
+# Ball tracking overlays. The frame spans -90 deg (left edge) to +90 deg (right
+# edge), so straight ahead is 0 deg. The two bars delimit the +/-5 deg centre
+# band the auto driver aims at, and the ball centre is marked with its angle, so
+# the alignment can be checked in the stream and in the Flutter app.
+BALL_ALIGN_MIN_DEG = -5.0
+BALL_ALIGN_MAX_DEG = 5.0
+# Distance guide burned into the stream: one dashed horizontal line across the
+# middle, so the picture is split into two equal halves - the top half is the
+# far zone and the bottom half is the near zone.
+DISTANCE_LINES = (0.5,)
+# Ball box colours per half of the picture. Zone 1 is the near half (below the
+# dashed line) and zone 2 the far half (above it): zone 1 uses a green box with
+# yellow text, zone 2 a yellow box with red text.
+#
+# The frame comes out of picamera2 as RGB888 but cv2.imencode() reads it as BGR,
+# so the red and blue channels are swapped on the way to the JPEG. Yellow is
+# therefore (0, 255, 255) here and would only show up cyan as (255, 255, 0).
+ZONE1_BOX_COLOR = (0, 255, 0)
+ZONE1_TEXT_COLOR = (0, 255, 255)
+ZONE2_BOX_COLOR = (0, 255, 255)
+ZONE2_TEXT_COLOR = (0, 0, 255)
+# ESP32 USB link: a USB-C cable to the board shows up as /dev/ttyUSB0 (CP2102).
+# Override with ROBOT_SERIAL_PORT if the board enumerates somewhere else.
+SERIAL_PORT = os.environ.get('ROBOT_SERIAL_PORT', '/dev/ttyUSB0')
+SERIAL_BAUDRATE = 115200
+SERIAL_RETRY_S = 2.0
+# The firmware drops the GPIO 32 relay after COMMAND_TIMEOUT_MS without a byte,
+# so "Y1" is refreshed for the whole run.
+RELAY_KEEPALIVE_S = 0.2
+# Dieu kien 1: bong o vung 1 va tam nam trong +/-5 do -> tien len 1 s o 50%.
+# Firmware cung dung xe sau 600 ms khong nhan byte, nen lenh "F" duoc gui lai
+# moi khung hinh (~10 lan/giay) trong suot 1 s do.
+DRIVE_PULSE_S = 1.0
+DRIVE_SPEED = 50
 # How long /stream.mjpg waits for a new camera frame before hanging up. Without
 # this a client whose camera worker died blocks on the Condition forever and only
 # ever sees a frozen picture; closing the response lets it reconnect instead.
 STREAM_STALL_TIMEOUT_S = 8.0
 
-MODEL_PATH = '/usr/share/imx500-models/imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk'
-OBJ_THRESHOLD = 0.55
-PERSON_LABEL_NAME = 'person'
 PICKLEBALL_THRESHOLD = 0.5
 PICKLEBALL_NMS_THRESHOLD = 0.45
 PICKLEBALL_INPUT_SIZE = 640
-PICKLEBALL_LABEL = 'pickleball'
 NCNN_MODEL_DIR = os.path.join(BASE_DIR, 'pickleball_Yolo11n_ncnn_model')
 NCNN_PARAM_PATH = os.path.join(NCNN_MODEL_DIR, 'model.ncnn.param')
 NCNN_BIN_PATH = os.path.join(NCNN_MODEL_DIR, 'model.ncnn.bin')
@@ -139,7 +158,6 @@ h1 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.04em;
 .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 9px; color: #c8d8e8; background: rgba(255,255,255,.035); font-size: 12px; }
 .legend i { width: 8px; height: 8px; border-radius: 50%; }
-.legend .person i { background: var(--red); box-shadow: 0 0 9px rgba(255,107,107,.8); }
 .legend .ball i { background: var(--yellow); box-shadow: 0 0 9px rgba(255,211,78,.8); }
 .legend b { min-width: 22px; padding: 2px 8px; border-radius: 7px; color: #06131f; background: linear-gradient(135deg, var(--cyan), #8bf4d0); font-size: 13px; font-weight: 800; text-align: center; }
 .footer-note { margin-top: 18px; color: var(--muted); font-size: 12px; text-align: center; }
@@ -161,35 +179,32 @@ h1 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.04em;
     <div>
       <div class="eyebrow">Raspberry Pi Vision</div>
       <h1>Camera AI</h1>
-      <p class="subtitle">Theo doi nguoi va bong pickleball theo thoi gian thuc.</p>
+      <p class="subtitle">Theo doi bong pickleball theo thoi gian thuc.</p>
     </div>
     <div class="badges">
-      <span class="badge">IMX500</span>
       <span class="badge">NCNN</span>
     </div>
   </header>
   <section>
     <article class="panel">
       <div class="panel-head">
-        <div class="panel-title"><span>◉</span><div>Camera AI<small>Nhan dien ngay tren Raspberry Pi</small></div></div>
+        <div class="panel-title"><span>◉</span><div>Camera AI<small>Nhan dien pickleball ngay tren Raspberry Pi</small></div></div>
         <div class="live">STREAMING</div>
       </div>
       <div class="camera-body">
         <div class="camera-frame"><img src="stream.mjpg" width="640" height="480" alt="Camera AI stream"></div>
         <div class="legend">
-          <span class="person"><i></i>Nguoi <b id="stat-person">0</b></span>
           <span class="ball"><i></i>Pickleball <b id="stat-ball">0</b></span>
         </div>
       </div>
     </article>
   </section>
-  <p class="footer-note">Trang web chi hien thi camera, nhan dien nguoi va bong pickleball.</p>
+  <p class="footer-note">Trang web chi hien thi camera va nhan dien bong pickleball.</p>
 </main>
 <script>
-const statPerson = document.getElementById('stat-person');
 const statBall = document.getElementById('stat-ball');
 
-// So nguoi va so bong: nam ngay duoi anh trong bang chu thay vi nen len
+// So bong: nam ngay duoi anh trong bang chu thay vi nen len
 // chinh khung hinh, de doc khong can nhin kem. /stats cung cap ca FPS, nhung
 // FPS van duoc ve thang tren anh boi draw_stats.
 async function updateStats() {
@@ -199,7 +214,6 @@ async function updateStats() {
       throw new Error(`HTTP ${response.status}`);
     }
     const stats = await response.json();
-    statPerson.textContent = Number(stats.person) || 0;
     statBall.textContent = Number(stats.pickleball) || 0;
   } catch (error) {
     console.error(error);
@@ -214,62 +228,118 @@ updateStats();
 """
 
 
-class EspBallLink:
-    """Day vi tri ngang cua qua bong sang ESP32 qua UART.
+class EspDriveLink:
+    """Gui lenh lai xe sang ESP32 qua cap USB-C (CP2102, /dev/ttyUSB0).
 
-    ESP32 chi dung cac dong nay khi che do tu dong duoc bat tu app; o che do
-    thu cong no bo qua. Neu khong mo duoc cong UART (chua bat serial, hoac
-    khong co pyserial) thi tat ca chi la canh bao - phan camera/LIDAR van chay.
+    Chi ghi, khong doc. Neu chua mo duoc cong (chua cam cap, hoac dang bi
+    serial monitor chiem) thi chi canh bao; phan camera va nhan dien bong van
+    chay binh thuong.
     """
 
-    def __init__(self, port=UART_PORT, baudrate=UART_BAUDRATE):
-        self._serial = None
-        try:
-            import serial  # pyserial, co the chua duoc cai
-            self._serial = serial.Serial(
-                port, baudrate, timeout=0, write_timeout=1
-            )
-            logging.info('UART ESP32: %s @ %d (pyserial)', port, baudrate)
-        except ImportError:
-            try:
-                self._serial = open(port, 'wb', buffering=0)
-                logging.info('UART ESP32: %s (raw file)', port)
-            except OSError as exc:
-                logging.warning('Khong mo duoc UART %s: %s', port, exc)
-        except OSError as exc:
-            logging.warning('Khong mo duoc UART %s: %s', port, exc)
+    def __init__(self, port=SERIAL_PORT, baudrate=SERIAL_BAUDRATE):
+        self.port = port
+        self.baudrate = baudrate
+        self._fd = None
+        self._next_open_at = 0.0
 
-    def send_ball(self, offset):
-        """offset: None khi khong co bong, nguoc lai la [-1.0, 1.0]."""
-        if self._serial is None:
-            return
-        line = 'BALL none\n' if offset is None else f'BALL {offset:.3f}\n'
+    def _ensure_open(self):
+        if self._fd is not None:
+            return True
+        now = time.monotonic()
+        if now < self._next_open_at:
+            return False
+        self._next_open_at = now + SERIAL_RETRY_S
         try:
-            self._serial.write(line.encode('ascii'))
-        except Exception as exc:  # cong UART rut ra giua chung
-            logging.warning('Loi gui UART: %s', exc)
+            fd = os.open(self.port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+        except OSError as exc:
+            logging.warning('Khong mo duoc USB serial %s: %s', self.port, exc)
+            return False
+
+        # Open the tty directly with termios instead of pyserial: pyserial
+        # asserts DTR/RTS on open, which toggles the ESP32 auto-reset circuit
+        # and reboots the board.
+        try:
+            attrs = termios.tcgetattr(fd)
+            attrs[0] = 0  # iflag: no CR/NL translation
+            attrs[1] = 0  # oflag: raw output
+            attrs[2] = termios.CS8 | termios.CREAD | termios.CLOCAL
+            attrs[3] = 0  # lflag: no echo, no canonical mode
+            speed = getattr(termios, f'B{self.baudrate}')
+            attrs[4] = speed
+            attrs[5] = speed
+            attrs[6][termios.VMIN] = 0
+            attrs[6][termios.VTIME] = 0
+            attrs[2] &= ~termios.HUPCL  # do not drop DTR on close
+            termios.tcsetattr(fd, termios.TCSANOW, attrs)
+        except Exception as exc:
+            logging.warning('Khong cau hinh duoc USB serial %s: %s', self.port, exc)
+            os.close(fd)
+            return False
+
+        self._fd = fd
+        logging.info('USB ESP32: %s @ %d (raw termios)', self.port, self.baudrate)
+        return True
+
+    def _drain(self):
+        # The ESP32 logs over the same port. Discard those bytes so the Pi's tty
+        # buffer cannot fill up; nothing here needs the log text.
+        if self._fd is None:
+            return
+        try:
+            while os.read(self._fd, 4096):
+                pass
+        except BlockingIOError:
+            pass
+        except OSError as exc:
+            logging.warning('Loi doc USB serial: %s', exc)
+            self.close()
+
+    def _write(self, line):
+        if not self._ensure_open():
+            return
+        self._drain()
+        try:
+            os.write(self._fd, line.encode('ascii'))
+        except Exception as exc:
+            logging.warning('Loi ghi USB serial: %s', exc)
+            self.close()
+
+    def set_drive_speed(self, percent=DRIVE_SPEED):
+        percent = max(0, min(100, int(percent)))
+        self._write(f'r{percent}\n')
+
+    def forward(self):
+        self._write('F\n')
+
+    def stop(self):
+        self._write('S\n')
+
+    def relay_on(self):
+        self._write('Y1\n')
+
+    def relay_off(self):
+        self._write('Y0\n')
 
     def close(self):
-        if self._serial is None:
+        if self._fd is None:
             return
         try:
-            self._serial.close()
+            os.close(self._fd)
         except Exception:
             pass
-        self._serial = None
+        self._fd = None
 
 
 class StreamingOutput:
     """Latest JPEG plus the numbers belonging to it.
 
-    Only the FPS is burned into the picture. /stats serves person count,
-    pickleball count and FPS as JSON, which is where both the web page (legend
-    under the frame) and the Flutter app read them from.
+    Only the FPS is burned into the picture. /stats serves the pickleball count
+    and FPS as JSON, which is where both the web page (legend under the frame)
+    and the Flutter app read them from.
     """
 
     def __init__(self):
         self.frame = None
-        self.person_count = 0
         self.pickleball_count = 0
         self.fps = 0.0
         self.sequence = 0
@@ -280,7 +350,8 @@ class StreamingOutput:
 output = StreamingOutput()
 
 
-def draw_detection(frame, box, label, confidence, color):
+def draw_detection(frame, box, text, box_color, text_color):
+    """Draw one ball: box in box_color, label text in text_color."""
     frame_height, frame_width = frame.shape[:2]
     x1, y1, x2, y2 = box
     x1 = max(0, min(int(x1), frame_width - 1))
@@ -289,8 +360,7 @@ def draw_detection(frame, box, label, confidence, color):
     y2 = max(0, min(int(y2), frame_height - 1))
     if x2 <= x1 or y2 <= y1:
         return
-    cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
-    text = f'{label} {confidence:.1%}'
+    cv2.rectangle(frame, (x1, y1), (x2, y2), box_color, 2)
     font = cv2.FONT_HERSHEY_SIMPLEX
     font_scale = 0.55
     thickness = 2
@@ -303,29 +373,32 @@ def draw_detection(frame, box, label, confidence, color):
         frame,
         (text_x, text_y - text_height - 6),
         (text_x + text_width + 8, text_y + baseline),
-        color,
+        box_color,
         -1,
     )
+    # Text sits on the box colour, so each zone keeps its own contrast pair.
     cv2.putText(
         frame,
         text,
         (text_x + 4, text_y - 4),
         font,
         font_scale,
-        (255, 255, 255),
+        text_color,
         thickness,
         cv2.LINE_AA,
     )
 
 
 def draw_distance_scale(frame):
-    """Draw the near-to-far distance guide with a label on the right edge."""
+    """Draw the dashed line that splits the frame into two equal halves.
+
+    The far half (above the line) is numbered 2 and the near half (below it) is
+    numbered 1, both against the left edge of the picture.
+    """
     frame_height, frame_width = frame.shape[:2]
-    font = cv2.FONT_HERSHEY_SIMPLEX
-    font_scale = 0.55
-    thickness = 1
     color = (255, 255, 0)
-    for ratio, label in DISTANCE_ROWS:
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    for ratio in DISTANCE_LINES:
         y = max(0, min(int(round(frame_height * ratio)), frame_height - 1))
         for x in range(0, frame_width, 28):
             cv2.line(
@@ -336,38 +409,86 @@ def draw_distance_scale(frame):
                 1,
                 cv2.LINE_AA,
             )
-        (text_width, text_height), baseline = cv2.getTextSize(
-            label, font, font_scale, thickness
-        )
-        text_x = frame_width - text_width - 10
-        text_y = max(text_height + 2, y - 6)
-        cv2.rectangle(
-            frame,
-            (text_x - 5, text_y - text_height - 4),
-            (text_x + text_width + 5, text_y + baseline),
-            (12, 22, 36),
-            -1,
-        )
-        cv2.putText(
-            frame,
-            label,
-            (text_x, text_y),
-            font,
-            font_scale,
-            color,
-            thickness,
-            cv2.LINE_AA,
-        )
+        # Zone numbers: 2 sits just above the line, 1 just below it.
+        text_y_above = max(22, y - 12)
+        text_y_below = min(frame_height - 10, y + 34)
+        cv2.putText(frame, '2', (14, text_y_above), font, 0.8, color, 2, cv2.LINE_AA)
+        cv2.putText(frame, '1', (14, text_y_below), font, 0.8, color, 2, cv2.LINE_AA)
 
 
-def draw_stats(frame, fps):
-    # Chi FPS ve tren anh. So nguoi va so bong de o bang chu ben duoi anh tren
-    # trang web: chu de doc nho hon, de doc hon va khong che khung hinh.
+def ball_angle_deg(centre_x, frame_width):
+    """Map a pixel column to the on-screen -90..+90 deg scale (0 = straight)."""
+    if frame_width <= 0:
+        return 0.0
+    angle = (centre_x / frame_width - 0.5) * 180.0
+    return max(-90.0, min(90.0, angle))
+
+
+def ball_in_center_band(angle):
+    return BALL_ALIGN_MIN_DEG <= angle <= BALL_ALIGN_MAX_DEG
+
+
+def dk1_trigger(track_centre_y, track_angle, divider_y):
+    """Dieu kien 1: bong o vung 1 (duoi vach) va tam nam trong 2 vach doc."""
+    if track_centre_y is None or track_angle is None:
+        return False
+    return track_centre_y >= divider_y and ball_in_center_band(track_angle)
+
+
+def draw_alignment_guide(frame, target_angle=None):
+    """Draw the two guide bars that delimit the +/-5 deg centre band."""
+    frame_height, frame_width = frame.shape[:2]
+    # The signed angle runs -90..+90 across the frame, so shift it back by 90 to
+    # turn it into a 0..180 pixel position.
+    x_min = int(round(frame_width * (BALL_ALIGN_MIN_DEG + 90.0) / 180.0))
+    x_max = int(round(frame_width * (BALL_ALIGN_MAX_DEG + 90.0) / 180.0))
+    x_min = max(0, min(x_min, frame_width - 1))
+    x_max = max(0, min(x_max, frame_width - 1))
+    aligned = target_angle is not None and ball_in_center_band(target_angle)
+    color = (0, 255, 0) if aligned else (0, 0, 255)
+    overlay = frame.copy()
+    cv2.rectangle(overlay, (x_min, 0), (x_max, frame_height - 1), color, -1)
+    cv2.addWeighted(overlay, 0.08, frame, 0.92, 0, frame)
+    cv2.line(frame, (x_min, 0), (x_min, frame_height - 1), color, 1, cv2.LINE_AA)
+    cv2.line(frame, (x_max, 0), (x_max, frame_height - 1), color, 1, cv2.LINE_AA)
+
+
+def draw_ball_center(frame, centre_x, centre_y, angle):
+    """Mark the ball centre and print its angle in degrees (-90..+90)."""
+    frame_height, frame_width = frame.shape[:2]
+    cx = max(0, min(int(round(centre_x)), frame_width - 1))
+    cy = max(0, min(int(round(centre_y)), frame_height - 1))
+    color = (0, 255, 0) if ball_in_center_band(angle) else (0, 0, 255)
+    cv2.circle(frame, (cx, cy), 4, color, -1)
+    cv2.line(frame, (cx - 12, cy), (cx + 12, cy), color, 1)
+    cv2.line(frame, (cx, cy - 12), (cx, cy + 12), color, 1)
+    text = f'{round(angle)}°'
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    (text_width, _), _ = cv2.getTextSize(text, font, 0.45, 1)
+    text_x = cx + 14
+    if text_x + text_width >= frame_width:
+        text_x = cx - 14 - text_width
+    cv2.putText(
+        frame,
+        text,
+        (max(0, text_x), max(14, cy - 10)),
+        font,
+        0.45,
+        color,
+        1,
+        cv2.LINE_AA,
+    )
+
+
+def draw_stats(frame, fps, pickleball_count):
+    # FPS o dong tren, so luong bong dang thay o dong duoi. Trang web va app
+    # Flutter van doc cac so nay tu /stats.
     panel = frame.copy()
-    cv2.rectangle(panel, (10, 10), (170, 50), (12, 22, 36), -1)
+    cv2.rectangle(panel, (10, 10), (170, 86), (12, 22, 36), -1)
     cv2.addWeighted(panel, 0.78, frame, 0.22, 0, frame)
     font = cv2.FONT_HERSHEY_SIMPLEX
     cv2.putText(frame, f'FPS: {fps:.1f}', (24, 38), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
+    cv2.putText(frame, f'Bong: {pickleball_count}', (24, 72), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
 
 
 class NCNNPickleballDetector:
@@ -467,144 +588,129 @@ class NCNNPickleballDetector:
         return detections
 
 
-def camera_worker(pickleball_detector, esp_link):
-    imx500 = IMX500(MODEL_PATH)
-    intrinsics = getattr(imx500, 'network_intrinsics', None)
-    labels = getattr(intrinsics, 'labels', None) if intrinsics is not None else None
-
-    picam2 = Picamera2(imx500.camera_num)
+def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
+    # Plain camera only: the IMX500 network used for person detection is no
+    # longer loaded, so the sensor is opened as an ordinary camera (camera 0).
+    picam2 = Picamera2()
     config = picam2.create_video_configuration(
         main={'size': CAM_SIZE, 'format': 'RGB888'},
         buffer_count=12,
     )
-    try:
-        imx500.show_network_fw_progress_bar()
-    except Exception:
-        pass
     picam2.start(config)
+    logging.info('Camera san sang - Pickleball NCNN: ON')
 
-    label_count = len(labels) if labels is not None else 0
-    logging.info('IMX500 labels (%d): %s', label_count, labels)
-    if label_count == 0:
-        logging.warning(
-            'CANH BAO: khong doc duoc labels tu model imx500; '
-            'chi hien thi nguoi khi ten nhan la "person".'
-        )
-    logging.info('Camera san sang - IMX500: ON, Pickleball NCNN: ON')
-
-    last_debug_time = 0.0
-    debug_log_interval = 2.0
     fps = 0.0
     frame_count = 0
     fps_start_time = time.time()
+
+    relay_bootstrap_done = False
+    last_relay_at = 0.0
+    drive_active = False
+    drive_until = 0.0
+    trigger_armed = True
 
     while True:
         request = None
         try:
             request = picam2.capture_request()
-            metadata = request.get_metadata()
             frame = request.make_array('main')
             frame_height, frame_width = frame.shape[:2]
             if CAMERA_ROTATE_180:
                 frame = cv2.rotate(frame, cv2.ROTATE_180)
             draw_distance_scale(frame)
-            person_count = 0
             pickleball_count = 0
 
             try:
-                outputs = imx500.get_outputs(metadata)
-            except Exception as exc:
-                outputs = None
-                logging.warning('imx500.get_outputs() bi loi: %s', exc)
-
-            now = time.time()
-            should_log_debug = now - last_debug_time > debug_log_interval
-            if outputs is None:
-                if should_log_debug:
-                    last_debug_time = now
-                    logging.info('DEBUG dinh ky: get_outputs()=None')
-            else:
-                try:
-                    boxes, scores, classes = outputs[0], outputs[1], outputs[2]
-                    scores_array = np.asarray(scores).reshape(-1)
-                    if should_log_debug:
-                        last_debug_time = now
-                        count_total = len(scores_array)
-                        count_above = int((scores_array >= OBJ_THRESHOLD).sum()) if count_total else 0
-                        top_score = float(scores_array.max()) if count_total else 0.0
-                        logging.info(
-                            'DEBUG dinh ky: %d detection tho, diem cao nhat=%.3f, '
-                            '%d/%d qua nguong %.2f',
-                            count_total,
-                            top_score,
-                            count_above,
-                            count_total,
-                            OBJ_THRESHOLD,
-                        )
-                    for box, score_value, class_value in zip(boxes, scores, classes):
-                        score = float(np.asarray(score_value).reshape(-1)[0])
-                        if score < OBJ_THRESHOLD:
-                            continue
-                        class_index = int(np.asarray(class_value).reshape(-1)[0])
-                        if isinstance(labels, dict):
-                            name = str(labels.get(class_index, f'class{class_index}'))
-                        elif labels is not None and class_index < len(labels):
-                            name = str(labels[class_index])
-                        else:
-                            name = f'class{class_index}'
-                        if name.strip().lower() != PERSON_LABEL_NAME:
-                            continue
-
-                        obj = imx500.convert_inference_coords(box, metadata, picam2)
-                        if hasattr(obj, 'x'):
-                            x, y, width, height = obj.x, obj.y, obj.width, obj.height
-                        else:
-                            x, y, width, height = obj
-                        x, y, width, height = map(int, (x, y, width, height))
-                        if CAMERA_ROTATE_180:
-                            # Toa do IMX500 tinh tren khung goc chua xoay; doi
-                            # sang khung da xoay 180 truoc khi ve box.
-                            x = frame_width - x - width
-                            y = frame_height - y - height
-                        person_count += 1
-                        draw_detection(
-                            frame,
-                            (x, y, x + width, y + height),
-                            'Nguoi',
-                            score,
-                            (0, 0, 255),
-                        )
-                except Exception as exc:
-                    if should_log_debug:
-                        last_debug_time = now
-                        logging.warning('Loi parse object detection: %s', exc)
-
-            try:
                 detections = pickleball_detector.detect(frame)
-                for x1, y1, x2, y2, confidence in detections:
-                    pickleball_count += 1
-                    draw_detection(
-                        frame,
-                        (x1, y1, x2, y2),
-                        PICKLEBALL_LABEL,
-                        confidence,
-                        (0, 255, 255),
-                    )
             except Exception as exc:
                 logging.warning('Loi nhan dien pickleball NCNN: %s', exc)
                 detections = []
 
-            # Vi tri ngang cua qua bong so voi tam khung hinh, gui cho ESP32.
-            # Am = lech trai, duong = lech phai; None = khong thay bong. Chon
-            # bong tu tin nhat khi co nhieu qua.
-            ball_offset = None
-            if detections:
-                best = max(detections, key=lambda detection: detection[4])
-                centre_x = (best[0] + best[2]) / 2
-                half_width = CAM_SIZE[0] / 2
-                ball_offset = (centre_x - half_width) / half_width
-                ball_offset = max(-1.0, min(1.0, ball_offset))
-            esp_link.send_ball(ball_offset)
+            # Danh so bong tu gan den xa: camera chuc xuong nen y lon (duoi khung
+            # hinh) la gan (so 1), con y nho (tren khung hinh) la xa.
+            numbered = sorted(
+                detections,
+                key=lambda detection: (detection[1] + detection[3]) / 2.0,
+                reverse=True,
+            )
+
+            # Chi qua bong so 1 (gan nhat) duoc danh dau tam, nen tren khung hinh
+            # luon co dung mot tam. Hai vach doc lay goc cua chinh qua bong do:
+            # -90 do = mep trai, 0 do = chinh dien, +90 do = mep phai.
+            nearest_angle = None
+            if numbered:
+                nearest = numbered[0]
+                nearest_angle = ball_angle_deg(
+                    (nearest[0] + nearest[2]) / 2.0, frame_width
+                )
+            draw_alignment_guide(frame, nearest_angle)
+
+            # Vach chia khung hinh thanh 2 vung: duoi vach la vung 1 (gan), tren
+            # vach la vung 2 (xa). Moi vung co cap mau khung/chu rieng.
+            divider_y = frame_height * DISTANCE_LINES[0]
+            for rank, (x1, y1, x2, y2, confidence) in enumerate(numbered, start=1):
+                pickleball_count += 1
+                centre_y = (y1 + y2) / 2.0
+                if centre_y >= divider_y:
+                    box_color, text_color = ZONE1_BOX_COLOR, ZONE1_TEXT_COLOR
+                else:
+                    box_color, text_color = ZONE2_BOX_COLOR, ZONE2_TEXT_COLOR
+                # Nhan gon: "1. (88,6%)" - dau phay thap phan kieu Viet Nam.
+                score_text = f'{confidence * 100:.1f}'.replace('.', ',')
+                draw_detection(
+                    frame,
+                    (x1, y1, x2, y2),
+                    f'{rank}. ({score_text}%)',
+                    box_color,
+                    text_color,
+                )
+                if rank == 1:
+                    draw_ball_center(
+                        frame,
+                        (x1 + x2) / 2.0,
+                        centre_y,
+                        nearest_angle,
+                    )
+
+            # Giu relay GPIO 32 bat suot thoi gian chay: firmware bo relay sau
+            # COMMAND_TIMEOUT_MS khong nhan byte, nen phai gui lai dinh ky.
+            now_mono = time.monotonic()
+            if now_mono - last_relay_at >= RELAY_KEEPALIVE_S:
+                drive_link.relay_on()
+                last_relay_at = now_mono
+            if not relay_bootstrap_done and relay_bootstrap_stop is not None:
+                relay_bootstrap_done = True
+                relay_bootstrap_stop.set()
+
+            # Dieu kien 1 xet qua bong so 1 (qua gan nhat, qua dang co tam):
+            # phai nam o vung 1 (duoi vach chia) va tam phai trong 2 vach doc.
+            track = numbered[0] if numbered else None
+            track_centre_y = (track[1] + track[3]) / 2.0 if track is not None else None
+            trigger = dk1_trigger(track_centre_y, nearest_angle, divider_y)
+
+            if drive_active:
+                if now_mono < drive_until:
+                    # Gui lai moi khung hinh de watchdog 600 ms khong dung xe.
+                    drive_link.forward()
+                else:
+                    drive_link.stop()
+                    drive_active = False
+                    logging.info('DK1: du %.1f s - dung xe', DRIVE_PULSE_S)
+            elif trigger and trigger_armed:
+                trigger_armed = False
+                drive_active = True
+                drive_until = now_mono + DRIVE_PULSE_S
+                drive_link.set_drive_speed(DRIVE_SPEED)
+                drive_link.forward()
+                logging.info(
+                    'DK1: bong o vung 1 va tam khop (%.0f do) - tien %.1f s o %d%%',
+                    nearest_angle,
+                    DRIVE_PULSE_S,
+                    DRIVE_SPEED,
+                )
+            elif not trigger:
+                # Chi cho kich hoat lai khi dieu kien da mat, de khong chay lien tuc.
+                trigger_armed = True
 
             frame_count += 1
             elapsed = time.time() - fps_start_time
@@ -613,7 +719,7 @@ def camera_worker(pickleball_detector, esp_link):
                 frame_count = 0
                 fps_start_time = time.time()
 
-            draw_stats(frame, fps)
+            draw_stats(frame, fps, pickleball_count)
 
             ok, jpeg = cv2.imencode(
                 '.jpg',
@@ -623,7 +729,6 @@ def camera_worker(pickleball_detector, esp_link):
             if ok:
                 with output.condition:
                     output.frame = jpeg.tobytes()
-                    output.person_count = person_count
                     output.pickleball_count = pickleball_count
                     output.fps = fps
                     output.sequence += 1
@@ -685,11 +790,12 @@ class StreamingHandler(server.BaseHTTPRequestHandler):
                 logging.warning('Client camera ngat: %s', exc)
         elif self.path == '/stats':
             # Cac so do doc tu khung moi nhat: FPS (cung duoc ve tren anh) va
-            # so nguoi, so bong (trang web va app Flutter doc o day).
+            # so bong (trang web va app Flutter doc o day). Khoa 'person' giu lai
+            # va luon bang 0: app Flutter doi du khoa nay moi doc duoc /stats.
             with output.condition:
                 data = json.dumps(
                     {
-                        'person': output.person_count,
+                        'person': 0,
                         'pickleball': output.pickleball_count,
                         'fps': round(output.fps, 1),
                         'sequence': output.sequence,
@@ -716,15 +822,37 @@ class StreamingServer(socketserver.ThreadingMixIn, server.HTTPServer):
     daemon_threads = True
 
 
+def relay_bootstrap(drive_link, stop_event):
+    # The camera thread cannot send the relay keep-alive until its first frame
+    # arrives, so hold GPIO 32 closed during startup too.
+    deadline = time.monotonic() + 15.0
+    while not stop_event.is_set() and time.monotonic() < deadline:
+        drive_link.relay_on()
+        stop_event.wait(RELAY_KEEPALIVE_S)
+
+
 if __name__ == '__main__':
     logging.info('Dang tai model pickleball NCNN tu %s', NCNN_BIN_PATH)
     pickleball_detector = NCNNPickleballDetector(NCNN_PARAM_PATH, NCNN_BIN_PATH)
     logging.info('Da tai xong model pickleball NCNN')
 
-    esp_link = EspBallLink()
+    drive_link = EspDriveLink()
+    # Bat relay GPIO 32 ngay khi chay, truoc khi camera kip mo.
+    drive_link.stop()
+    drive_link.relay_on()
+
+    relay_bootstrap_stop = Event()
+    relay_bootstrap_thread = Thread(
+        target=relay_bootstrap,
+        args=(drive_link, relay_bootstrap_stop),
+        daemon=True,
+    )
+    relay_bootstrap_thread.start()
 
     camera_thread = Thread(
-        target=camera_worker, args=(pickleball_detector, esp_link), daemon=True
+        target=camera_worker,
+        args=(pickleball_detector, drive_link, relay_bootstrap_stop),
+        daemon=True,
     )
     camera_thread.start()
 
@@ -734,3 +862,9 @@ if __name__ == '__main__':
         srv.serve_forever()
     except KeyboardInterrupt:
         print('Dang dung server...')
+    finally:
+        relay_bootstrap_stop.set()
+        relay_bootstrap_thread.join(timeout=1.0)
+        drive_link.stop()
+        drive_link.relay_off()
+        drive_link.close()
