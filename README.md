@@ -229,11 +229,7 @@ Tiến hành rà soát và điều chỉnh thiết kế sơ đồ nguyên lý (S
 
 ### Giai đoạn 3 – Hoàn thiện cơ khí và tích hợp hệ thống
 
-#### Tuần 14 – Tiếp tục phát triển và hoàn thiện hệ thống
-
-Tiếp tục hoàn thiện các hạng mục thiết kế, rà soát phần cứng và chuẩn bị cho quá trình tích hợp hệ thống.
-
-#### Tuần 15 – Hoàn thiện khung cơ khí robot
+#### Tuần 14 + Tuần 15 – Hoàn thiện khung cơ khí robot
 
 **Nội dung thực hiện:**
 
@@ -249,7 +245,20 @@ Tiếp tục hoàn thiện các hạng mục thiết kế, rà soát phần cứ
 
 #### Tuần 16 – Tích hợp các thành phần của hệ thống
 
-*Tiến độ sẽ được cập nhật.*
+**Nội dung thực hiện:**
+
+1. Vạch chia + số vùng (draw_distance_scale): nét đứt 14 px, bước 28 px, dày 1 px, màu (255,255,0) → hiển thị xanh nước; số 2 ở trên vạch, 1 ở dưới, tại x = 14, cỡ 0.8.
+2. Hai vạch dọc ±5° (draw_alignment_guide): x = W*(angle+90)/180 → 302 và 338 px trên khung 640; tô nền 8% + 2 đường 1 px; xanh nếu bóng đang khớp tâm, đỏ nếu lệch.
+3. Box bóng (draw_detection): khung dày 2 px, nhãn rank. (88,6%) (dấu phẩy thập phân) nằm trong ô đặc cùng màu khung, chữ theo màu vùng; nhãn tự nép vào biên nếu sát mép.
+4. Tâm bóng (draw_ball_center): chấm r=4 + chữ thập ±12 px + góc N° (thang −90 mép trái, 0 chính giữa, +90 mép phải); chữ tự nhảy sang trái điểm khi sát mép phải; màu xanh/đỏ theo dải ±5°.
+5. Panel (draw_stats): ô (10,10)–(170,86) tối 78%; dòng 1 FPS: x.x, dòng 2 Bong: n, màu cyan nhạt (94,231,247).
+
+**Hình ảnh khung xe sau khi hoàn thiện:**
+
+<img width="953" height="719" alt="image" src="https://github.com/user-attachments/assets/0e68aaac-9786-4f45-8ca3-df920b1e7eb1" />
+
+
+
 
 #### Tuần 17 – Phát triển chức năng di chuyển tự hành
 
