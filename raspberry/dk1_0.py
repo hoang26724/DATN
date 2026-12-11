@@ -12,9 +12,16 @@ vach doc +/-5 do.
 Khac camera.py: file nay dieu khien ESP32 qua cap USB-C (khong gui "BALL" qua
 UART nua).
   - Ngay khi chay: bat relay GPIO 32 ("Y1") va giu bat suot thoi gian chay.
-  - Dieu kien 1: bong nam o vung 1 (nua duoi khung hinh, duoi vach chia) VA
-    tam bong nam trong 2 vach doc (+/-5 do) thi xe tien len 1 s o toc do 50%.
-    Bong o vung 2 (nua tren khung hinh) khong kich hoat gi.
+  - Dieu kien 1: qua bong so 1 co KHUNG XANH (vung 1, nua duoi khung hinh) VA
+    tam bong nam trong 2 vach doc (+/-5 do) thi xe tien len 2 s o 50%, sau do
+    lui 2 s o 50%, roi dung han. Bong o vung 2 (khung vang, nua tren khung
+    hinh) khong kich hoat gi.
+  - HUT: hien co bong (bat ky vung nao) la bat chan quay L298N #1 ("G1") va
+    gui lai moi 0.2 s; mat bong van giu hut them 2 s roi moi tat ("G0").
+
+Chan dieu khien nam trong firmware esp32/src/main.cpp (L298N #1: 25/26/27/14/
+33/13, L298N #2: 18/5/17/16/19/4, relay: GPIO 32); file nay chi gui lenh qua
+cap USB-C chu khong dung chan GPIO nao cua Pi.
 """
 
 import json
@@ -73,11 +80,21 @@ SERIAL_RETRY_S = 2.0
 # The firmware drops the GPIO 32 relay after COMMAND_TIMEOUT_MS without a byte,
 # so "Y1" is refreshed for the whole run.
 RELAY_KEEPALIVE_S = 0.2
-# Dieu kien 1: bong o vung 1 va tam nam trong +/-5 do -> tien len 1 s o 50%.
-# Firmware cung dung xe sau 600 ms khong nhan byte, nen lenh "F" duoc gui lai
-# moi khung hinh (~10 lan/giay) trong suot 1 s do.
-DRIVE_PULSE_S = 1.0
+# Dieu kien 1: bong so 1 co khung xanh (vung 1) va tam nam trong +/-5 do ->
+# tien len 2 s, roi lui 2 s, ca hai o 50%. Firmware dung xe sau 600 ms khong
+# nhan byte, nen lenh "F"/"B" duoc gui lai moi khung hinh (~10 lan/giay) trong
+# suot nhip tuong ung.
+DRIVE_FORWARD_S = 2.0
+DRIVE_BACKWARD_S = 2.0
+# Hut: firmware cung bo chan quay sau 600 ms khong nhan byte, nen "G1" duoc
+# gui lai moi 0.2 s trong luc con thay bong. Mat bong thi van giu hut them 2 s
+# (de hut not qua bong vua lot ra khoi khung hinh) roi moi gui "G0".
+SUCTION_KEEPALIVE_S = 0.2
+SUCTION_HOLD_S = 2.0
 DRIVE_SPEED = 50
+DRIVE_IDLE = 0
+DRIVE_FORWARD = 1
+DRIVE_BACKWARD = 2
 # How long /stream.mjpg waits for a new camera frame before hanging up. Without
 # this a client whose camera worker died blocks on the Condition forever and only
 # ever sees a frozen picture; closing the response lets it reconnect instead.
@@ -240,11 +257,14 @@ class EspDriveLink:
         self.port = port
         self.baudrate = baudrate
         self._fd = None
+        self._closed = False
         self._next_open_at = 0.0
 
     def _ensure_open(self):
         if self._fd is not None:
             return True
+        if self._closed:
+            return False
         now = time.monotonic()
         if now < self._next_open_at:
             return False
@@ -292,7 +312,7 @@ class EspDriveLink:
             pass
         except OSError as exc:
             logging.warning('Loi doc USB serial: %s', exc)
-            self.close()
+            self._drop()
 
     def _write(self, line):
         if not self._ensure_open():
@@ -302,7 +322,7 @@ class EspDriveLink:
             os.write(self._fd, line.encode('ascii'))
         except Exception as exc:
             logging.warning('Loi ghi USB serial: %s', exc)
-            self.close()
+            self._drop()
 
     def set_drive_speed(self, percent=DRIVE_SPEED):
         percent = max(0, min(100, int(percent)))
@@ -310,6 +330,9 @@ class EspDriveLink:
 
     def forward(self):
         self._write('F\n')
+
+    def backward(self):
+        self._write('B\n')
 
     def stop(self):
         self._write('S\n')
@@ -320,7 +343,14 @@ class EspDriveLink:
     def relay_off(self):
         self._write('Y0\n')
 
-    def close(self):
+    def suction_on(self):
+        self._write('G1\n')
+
+    def suction_off(self):
+        self._write('G0\n')
+
+    def _drop(self):
+        # Mat ket noi tam thoi (rut cap, loi doc/ghi): dong fd de lan sau mo lai.
         if self._fd is None:
             return
         try:
@@ -328,6 +358,12 @@ class EspDriveLink:
         except Exception:
             pass
         self._fd = None
+
+    def close(self):
+        # Dung han: sau khi close() thi khong mo lai cong nua, de luong camera
+        # dang chay khong bat lai cong trong luc chuong trinh dang tat.
+        self._closed = True
+        self._drop()
 
 
 class StreamingOutput:
@@ -428,11 +464,11 @@ def ball_in_center_band(angle):
     return BALL_ALIGN_MIN_DEG <= angle <= BALL_ALIGN_MAX_DEG
 
 
-def dk1_trigger(track_centre_y, track_angle, divider_y):
-    """Dieu kien 1: bong o vung 1 (duoi vach) va tam nam trong 2 vach doc."""
-    if track_centre_y is None or track_angle is None:
+def dk1_trigger(in_near_zone, track_angle):
+    """Dieu kien 1: bong so 1 co khung xanh (vung 1) va tam trong 2 vach doc."""
+    if not in_near_zone or track_angle is None:
         return False
-    return track_centre_y >= divider_y and ball_in_center_band(track_angle)
+    return ball_in_center_band(track_angle)
 
 
 def draw_alignment_guide(frame, target_angle=None):
@@ -605,9 +641,12 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
 
     relay_bootstrap_done = False
     last_relay_at = 0.0
-    drive_active = False
+    drive_phase = DRIVE_IDLE
     drive_until = 0.0
     trigger_armed = True
+    suction_active = False
+    last_suction_at = 0.0
+    suction_hold_until = None
 
     while True:
         request = None
@@ -645,9 +684,17 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
                 )
             draw_alignment_guide(frame, nearest_angle)
 
-            # Vach chia khung hinh thanh 2 vung: duoi vach la vung 1 (gan), tren
-            # vach la vung 2 (xa). Moi vung co cap mau khung/chu rieng.
+            # Vach chia khung hinh thanh 2 vung: duoi vach la vung 1 (gan, khung
+            # xanh) va tren vach la vung 2 (xa, khung vang).
             divider_y = frame_height * DISTANCE_LINES[0]
+            # Dieu kien 1 chi xet qua bong so 1 (qua gan nhat, qua dang co tam).
+            track = numbered[0] if numbered else None
+            track_centre_y = (
+                (track[1] + track[3]) / 2.0 if track is not None else None
+            )
+            track_in_zone1 = (
+                track_centre_y is not None and track_centre_y >= divider_y
+            )
             for rank, (x1, y1, x2, y2, confidence) in enumerate(numbered, start=1):
                 pickleball_count += 1
                 centre_y = (y1 + y2) / 2.0
@@ -682,30 +729,58 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
                 relay_bootstrap_done = True
                 relay_bootstrap_stop.set()
 
-            # Dieu kien 1 xet qua bong so 1 (qua gan nhat, qua dang co tam):
-            # phai nam o vung 1 (duoi vach chia) va tam phai trong 2 vach doc.
-            track = numbered[0] if numbered else None
-            track_centre_y = (track[1] + track[3]) / 2.0 if track is not None else None
-            trigger = dk1_trigger(track_centre_y, nearest_angle, divider_y)
+            # Hien co bong la bat hut (chan quay L298N #1). Firmware tat chan
+            # quay sau 600 ms khong nhan byte, nen "G1" duoc gui lai moi 0.2 s.
+            # Mat bong van giu hut them SUCTION_HOLD_S roi moi gui "G0".
+            if numbered:
+                suction_hold_until = now_mono + SUCTION_HOLD_S
+            if suction_hold_until is not None and now_mono < suction_hold_until:
+                if not suction_active:
+                    suction_active = True
+                    drive_link.suction_on()
+                    last_suction_at = now_mono
+                elif now_mono - last_suction_at >= SUCTION_KEEPALIVE_S:
+                    drive_link.suction_on()
+                    last_suction_at = now_mono
+            elif suction_active:
+                suction_active = False
+                drive_link.suction_off()
 
-            if drive_active:
+            # Dieu kien 1: bong so 1 dang co khung xanh (vung 1) va tam nam
+            # trong 2 vach doc. Khop -> tien 1 s roi lui 1 s; vung 2 thi khong.
+            trigger = dk1_trigger(track_in_zone1, nearest_angle)
+
+            if drive_phase == DRIVE_FORWARD:
                 if now_mono < drive_until:
                     # Gui lai moi khung hinh de watchdog 600 ms khong dung xe.
                     drive_link.forward()
                 else:
+                    # Het nhip tien -> sang nhip lui, khong dung giua chung.
+                    drive_link.backward()
+                    drive_phase = DRIVE_BACKWARD
+                    drive_until = now_mono + DRIVE_BACKWARD_S
+                    logging.info(
+                        'DK1: lui %.1f s o %d%%', DRIVE_BACKWARD_S, DRIVE_SPEED
+                    )
+            elif drive_phase == DRIVE_BACKWARD:
+                if now_mono < drive_until:
+                    drive_link.backward()
+                else:
                     drive_link.stop()
-                    drive_active = False
-                    logging.info('DK1: du %.1f s - dung xe', DRIVE_PULSE_S)
+                    drive_phase = DRIVE_IDLE
+                    logging.info('DK1: xong 1 chu ky tien/lui - dung xe')
             elif trigger and trigger_armed:
                 trigger_armed = False
-                drive_active = True
-                drive_until = now_mono + DRIVE_PULSE_S
+                drive_phase = DRIVE_FORWARD
+                drive_until = now_mono + DRIVE_FORWARD_S
                 drive_link.set_drive_speed(DRIVE_SPEED)
                 drive_link.forward()
                 logging.info(
-                    'DK1: bong o vung 1 va tam khop (%.0f do) - tien %.1f s o %d%%',
+                    'DK1: bong so 1 khung xanh, tam khop (%.0f do) - '
+                    'tien %.1f s roi lui %.1f s o %d%%',
                     nearest_angle,
-                    DRIVE_PULSE_S,
+                    DRIVE_FORWARD_S,
+                    DRIVE_BACKWARD_S,
                     DRIVE_SPEED,
                 )
             elif not trigger:
@@ -837,8 +912,10 @@ if __name__ == '__main__':
     logging.info('Da tai xong model pickleball NCNN')
 
     drive_link = EspDriveLink()
-    # Bat relay GPIO 32 ngay khi chay, truoc khi camera kip mo.
+    # Bat relay GPIO 32 ngay khi chay, truoc khi camera kip mo. Chan quay hut
+    # tat san cho den khi thay bong.
     drive_link.stop()
+    drive_link.suction_off()
     drive_link.relay_on()
 
     relay_bootstrap_stop = Event()
@@ -866,5 +943,6 @@ if __name__ == '__main__':
         relay_bootstrap_stop.set()
         relay_bootstrap_thread.join(timeout=1.0)
         drive_link.stop()
+        drive_link.suction_off()
         drive_link.relay_off()
         drive_link.close()
