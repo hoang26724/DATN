@@ -247,11 +247,13 @@ Tiến hành rà soát và điều chỉnh thiết kế sơ đồ nguyên lý (S
 
 **Nội dung thực hiện:**
 
-1. Vạch chia + số vùng (draw_distance_scale): nét đứt 14 px, bước 28 px, dày 1 px, màu (255,255,0) → hiển thị xanh nước; số 2 ở trên vạch, 1 ở dưới, tại x = 14, cỡ 0.8.
-2. Hai vạch dọc ±5° (draw_alignment_guide): x = W*(angle+90)/180 → 302 và 338 px trên khung 640; tô nền 8% + 2 đường 1 px; xanh nếu bóng đang khớp tâm, đỏ nếu lệch.
-3. Box bóng (draw_detection): khung dày 2 px, nhãn rank. (88,6%) (dấu phẩy thập phân) nằm trong ô đặc cùng màu khung, chữ theo màu vùng; nhãn tự nép vào biên nếu sát mép.
-4. Tâm bóng (draw_ball_center): chấm r=4 + chữ thập ±12 px + góc N° (thang −90 mép trái, 0 chính giữa, +90 mép phải); chữ tự nhảy sang trái điểm khi sát mép phải; màu xanh/đỏ theo dải ±5°.
-5. Panel (draw_stats): ô (10,10)–(170,86) tối 78%; dòng 1 FPS: x.x, dòng 2 Bong: n, màu cyan nhạt (94,231,247).
+Thiết lập camera: 
+-	Hiển thị tốc độ khung hình và số lượng bóng cần để hút,
+-	Chia màn hình thành 2 phần “màn hình 1 và màn hình 2” khi banh nằm ở màn hình 1 thì khung của trái banh sẽ là màu xanh và banh nằm ở màn hình 2 thì khung trái banh sẽ là màu vàng.
+-	Đánh số trái banh từ dưới lên trên tương đương đánh số trái banh từ xa đến gần, đông thời hiển thị tỉ lệ nhận diện banh.
+-	Chỉ có duy nhất 1 tâm và gán tâm cho trái banh có số nhỏ nhất.
+Điều kiện 1: Khi tâm của bóng nằm ở màn hình số 1 => xe sẽ điều khiển trái phải sao cho tâm bóng hướng vào cột ở giữa => tiến lên hút bóng.
+Điều kiện 2: Khi tâm của bóng nằm ở màn hình số 2 => xe sẽ điều khiển trái phải sao cho tâm bóng hướng vào cột ở giữa => tiến đến sao cho bóng nằm ở màn hình số 1 => áp dụng điều kiện 1.
 
 **Hình ảnh khung xe sau khi hoàn thiện:**
 
