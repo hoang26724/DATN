@@ -16,8 +16,9 @@ UART nua).
   - Can giua: bong so 1 co KHUNG XANH (vung 1) ma tam lech ra ngoai 2 vach doc
     thi xe quay tai cho o 50% - lech trai thi quay trai ("L"), lech phai thi
     quay phai ("R") - cho toi khi tam vao giua. Bong o vung 2 (khung vang)
-    khong lam xe quay. Quay lien tuc qua 5 s ma bong van chua vao tam thi tang
-    toc do xoay len 60%; vao tam (hoac mat bong) thi tro lai 50%.
+    khong lam xe quay. Quay lien tuc ma bong chua vao tam thi doi toc do xoay
+    theo moc thoi gian: 5 s -> 60%, 15 s -> 70%, 20 s -> 60%; vao tam (hoac
+    mat bong) thi tro lai 50%.
   - Dieu kien 1: khi tam bong so 1 da vao giua (trong +/-5 do) thi dung yen
     0,5 s cho bong on dinh trong khung hinh, sau do moi tien len 2 s o 50%,
     lui 2 s o 50%, roi dung han (nhu dk1_0.py nhung co them 0,5 s cho).
@@ -103,11 +104,14 @@ CENTER_SETTLE_S = 0.5
 SUCTION_KEEPALIVE_S = 0.2
 SUCTION_HOLD_S = 2.0
 DRIVE_SPEED = 50
-# Quay canh giua: bat dau o TURN_SPEED; neu quay lien tuc qua
-# TURN_BOOST_AFTER_S ma bong van chua vao tam thi tang len TURN_BOOST_SPEED.
-TURN_SPEED = 50
-TURN_BOOST_SPEED = 60
-TURN_BOOST_AFTER_S = 5.0
+# Quay canh giua: bat dau o 50%; quay mai ma bong chua vao tam thi doi toc do
+# theo moc thoi gian (giay tinh tu luc bat dau quay, toc do %).
+TURN_SPEED_STEPS = (
+    (0.0, 50),
+    (5.0, 60),
+    (15.0, 70),
+    (20.0, 60),
+)
 DRIVE_IDLE = 0
 DRIVE_FORWARD = 1
 DRIVE_BACKWARD = 2
@@ -701,7 +705,7 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
     trigger_armed = True
     turning = None
     turn_started_at = None
-    turn_speed = TURN_SPEED
+    turn_step = 0
     settle_until = None
     suction_active = False
     last_suction_at = 0.0
@@ -844,7 +848,7 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
                     settle_until = now_mono + CENTER_SETTLE_S
                     turning = None
                     turn_started_at = None
-                    turn_speed = TURN_SPEED
+                    turn_step = 0
                     drive_link.stop()
                     logging.info(
                         'DK1: da canh giua (%.0f do) - giu %.1f s roi tien',
@@ -856,7 +860,7 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
                     trigger_armed = False
                     turning = None
                     turn_started_at = None
-                    turn_speed = TURN_SPEED
+                    turn_step = 0
                     drive_phase = DRIVE_FORWARD
                     drive_until = now_mono + DRIVE_FORWARD_S
                     drive_link.set_drive_speed(DRIVE_SPEED)
@@ -882,32 +886,32 @@ def camera_worker(pickleball_detector, drive_link, relay_bootstrap_stop=None):
                     if turn is None:
                         logging.info('DK1: dung quay')
                         turn_started_at = None
-                        turn_speed = TURN_SPEED
+                        turn_step = 0
                     else:
                         turn_started_at = now_mono
-                        turn_speed = TURN_SPEED
-                        drive_link.set_drive_speed(turn_speed)
+                        turn_step = 0
+                        drive_link.set_drive_speed(TURN_SPEED_STEPS[0][1])
                         logging.info(
                             'DK1: lech %.0f do - quay %s o %d%%',
                             nearest_angle,
                             'trai' if turn == 'L' else 'phai',
-                            turn_speed,
+                            TURN_SPEED_STEPS[0][1],
                         )
                     turning = turn
-                # Quay mai ma bong chua vao tam: sau TURN_BOOST_AFTER_S thi
-                # tang toc do xoay mot lan cho den khi ngung quay.
-                if (
+                # Quay mai ma bong chua vao tam: doi toc do theo moc thoi gian.
+                while (
                     turn is not None
                     and turn_started_at is not None
-                    and turn_speed < TURN_BOOST_SPEED
-                    and now_mono - turn_started_at >= TURN_BOOST_AFTER_S
+                    and turn_step + 1 < len(TURN_SPEED_STEPS)
+                    and now_mono - turn_started_at
+                    >= TURN_SPEED_STEPS[turn_step + 1][0]
                 ):
-                    turn_speed = TURN_BOOST_SPEED
-                    drive_link.set_drive_speed(turn_speed)
+                    turn_step += 1
+                    drive_link.set_drive_speed(TURN_SPEED_STEPS[turn_step][1])
                     logging.info(
-                        'DK1: quay %.1f s bong chua vao tam - tang len %d%%',
-                        TURN_BOOST_AFTER_S,
-                        turn_speed,
+                        'DK1: quay %.0f s bong chua vao tam - doi toc do %d%%',
+                        now_mono - turn_started_at,
+                        TURN_SPEED_STEPS[turn_step][1],
                     )
                 if turn == 'L':
                     drive_link.left()
