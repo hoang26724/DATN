@@ -47,10 +47,14 @@ JPEG_QUALITY = 80
 # the alignment can be checked in the stream and in the Flutter app.
 BALL_ALIGN_MIN_DEG = -5.0
 BALL_ALIGN_MAX_DEG = 5.0
-# Distance guide burned into the stream: one dashed horizontal line across the
-# middle, so the picture is split into two equal halves - the top half is the
-# far zone and the bottom half is the near zone.
-DISTANCE_LINES = (0.5,)
+# Distance guide burned into the stream: one dashed line across the frame that
+# arcs gently upwards, so the picture is split into a far zone (top) and a
+# near zone (bottom). It sits a little below the middle of the frame.
+DISTANCE_LINES = (0.55,)
+# How far the middle of the line bends away from DISTANCE_LINES, as a fraction
+# of the frame height. Positive sags downwards, negative arcs upwards; the two
+# ends always stay at DISTANCE_LINES and 0 draws a straight line again.
+DISTANCE_CURVE_RATIO = -0.04
 # Ball box colours per half of the picture. Zone 1 is the near half (below the
 # dashed line) and zone 2 the far half (above it): zone 1 uses a green box with
 # yellow text, zone 2 a yellow box with red text.
@@ -320,27 +324,47 @@ def draw_detection(frame, box, text, box_color, text_color):
     )
 
 
-def draw_distance_scale(frame):
-    """Draw the dashed line that splits the frame into two equal halves.
+def distance_divider_y(x, frame_width, frame_height, ratio=DISTANCE_LINES[0]):
+    """Y of the curved zone divider at column x.
 
-    The far half (above the line) is numbered 2 and the near half (below it) is
-    numbered 1, both against the left edge of the picture.
+    The line stays at frame_height * ratio at both edges and bends by
+    DISTANCE_CURVE_RATIO * frame_height in the middle (negative = upwards), so
+    zone 1 (near) is everything below the curve and zone 2 (far) everything
+    above it.
+    """
+    base = frame_height * ratio
+    if frame_width <= 1:
+        return base
+    t = max(0.0, min(float(x) / (frame_width - 1), 1.0))
+    sag = frame_height * DISTANCE_CURVE_RATIO
+    return base + sag * 4.0 * t * (1.0 - t)
+
+
+def draw_distance_scale(frame):
+    """Draw the dashed divider that splits the frame into two zones.
+
+    The line is a gentle upward arc: the two edges sit at the same height and
+    the middle rises by |DISTANCE_CURVE_RATIO| * frame height. The far side
+    (above the line) is numbered 2 and the near side (below it) is numbered 1,
+    both against the left edge of the picture.
     """
     frame_height, frame_width = frame.shape[:2]
     color = (255, 255, 0)
     font = cv2.FONT_HERSHEY_SIMPLEX
     for ratio in DISTANCE_LINES:
-        y = max(0, min(int(round(frame_height * ratio)), frame_height - 1))
         for x in range(0, frame_width, 28):
+            x2 = min(x + 14, frame_width - 1)
             cv2.line(
                 frame,
-                (x, y),
-                (min(x + 14, frame_width - 1), y),
+                (x, int(round(distance_divider_y(x, frame_width, frame_height, ratio)))),
+                (x2, int(round(distance_divider_y(x2, frame_width, frame_height, ratio)))),
                 color,
                 1,
                 cv2.LINE_AA,
             )
-        # Zone numbers: 2 sits just above the line, 1 just below it.
+        # Zone numbers: 2 sits just above the line, 1 just below it. The left
+        # edge is where the curve is still at its base height.
+        y = int(round(distance_divider_y(14, frame_width, frame_height, ratio)))
         text_y_above = max(22, y - 12)
         text_y_below = min(frame_height - 10, y + 34)
         cv2.putText(frame, '2', (14, text_y_above), font, 0.8, color, 2, cv2.LINE_AA)
@@ -568,12 +592,14 @@ def camera_worker(pickleball_detector, esp_link):
                 )
             draw_alignment_guide(frame, nearest_angle)
 
-            # Vach chia khung hinh thanh 2 vung: duoi vach la vung 1 (gan), tren
-            # vach la vung 2 (xa). Moi vung co cap mau khung/chu rieng.
-            divider_y = frame_height * DISTANCE_LINES[0]
+            # Vach chia khung hinh thanh 2 vung: duoi duong cong la vung 1
+            # (gan), tren duong cong la vung 2 (xa). Duong cong vong len o giua
+            # nen vung cua moi qua bong duoc xet theo cot x cua tam bong.
             for rank, (x1, y1, x2, y2, confidence) in enumerate(numbered, start=1):
                 pickleball_count += 1
+                centre_x = (x1 + x2) / 2.0
                 centre_y = (y1 + y2) / 2.0
+                divider_y = distance_divider_y(centre_x, frame_width, frame_height)
                 if centre_y >= divider_y:
                     box_color, text_color = ZONE1_BOX_COLOR, ZONE1_TEXT_COLOR
                 else:
