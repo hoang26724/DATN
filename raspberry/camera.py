@@ -50,11 +50,11 @@ BALL_ALIGN_MAX_DEG = 5.0
 # Distance guide burned into the stream: one dashed line across the frame that
 # arcs gently upwards, so the picture is split into a far zone (top) and a
 # near zone (bottom). It sits a little below the middle of the frame.
-DISTANCE_LINES = (0.55,)
+DISTANCE_LINES = (0.58,)
 # How far the middle of the line bends away from DISTANCE_LINES, as a fraction
 # of the frame height. Positive sags downwards, negative arcs upwards; the two
 # ends always stay at DISTANCE_LINES and 0 draws a straight line again.
-DISTANCE_CURVE_RATIO = -0.04
+DISTANCE_CURVE_RATIO = -0.05
 # Ball box colours per half of the picture. Zone 1 is the near half (below the
 # dashed line) and zone 2 the far half (above it): zone 1 uses a green box with
 # yellow text, zone 2 a yellow box with red text.
