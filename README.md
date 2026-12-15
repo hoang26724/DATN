@@ -264,7 +264,15 @@ Thiết lập camera:
 
 #### Tuần 17 + Tuần 18 – Phát triển chức năng di chuyển tự hành
 **Nội dung thực hiện:**
-Hoàn thiện auto 99%
+- Quy ước vùng/canh giữa: bóng số 1 quyết định điều khiển; vùng 1 (khung xanh), vùng 2 (khung vàng) gồm 2.1 và 2.2; 2 vạch dọc ±5°.
+- Điều kiện 1 (khung xanh – vùng 1):
+  - Lệnh 1: tâm bóng ngoài 2 đường song song → quay trái/phải tại chỗ 50%; quay liên tục 10 s → 70%, 15 s → 60%; vào tâm/mất bóng → dừng quay, lần sau trở lại 50%.
+  - Lệnh 2: tâm bóng trong 2 đường → dừng xe 1,0 s → tiến 50% trong 2 s → lùi 50% trong 2 s → dừng xe; chỉ lặp lại sau khi bóng ra khỏi tâm rồi vào lại.
+- Điều kiện 2 (khung vàng – vùng 2.1/2.2):
+  - Lệnh 1: quay tìm bóng trái/phải như trên.
+  - Lệnh 2: vùng 2.2 tiến 70%; vùng 2.1 tiến 40%; tại 2.1 sau 8 s liên tục chưa sang khung xanh → 50% trong 1 s rồi trả ngay về 40%, lặp chu kỳ 40% 8 s → 50% 1 s; chuyển 2.2 ↔ 2.1 chỉ đổi tốc độ, không dừng/canh giữa lại; sang vùng 1 → dừng tiến rồi chuyển sang Điều kiện 1; lệch tâm/mất bóng → dừng tiến rồi quay hoặc chờ.
+- Quy tắc thực thi chung: nhịp tiến/lùi 2 s gửi lệnh liên tục mỗi khung hình và không đổi theo bóng; khi rảnh không có bóng thì không quay/tiến; hút bật khi có bóng, giữ 2 s sau khi mất bóng, gửi lại mỗi 0,2 s; relay bật suốt thời gian chạy, gửi lại mỗi 0,2 s.
+
 **Hình ảnh khung xe sau khi hoàn thiện:**
 
 
