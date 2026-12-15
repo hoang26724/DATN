@@ -262,13 +262,22 @@ Thiết lập camera:
 
 
 
-#### Tuần 17 – Phát triển chức năng di chuyển tự hành
+#### Tuần 17 + Tuần 18 – Phát triển chức năng di chuyển tự hành
+**Nội dung thực hiện:**
+Hoàn thiện auto 99%
+**Hình ảnh khung xe sau khi hoàn thiện:**
 
-*Tiến độ sẽ được cập nhật.*
 
-#### Tuần 18 – Phát triển cơ cấu thu gom bóng
+https://github.com/user-attachments/assets/24972a12-b335-46a9-b6ca-4ed26a647962
 
-*Tiến độ sẽ được cập nhật.*
+
+
+https://github.com/user-attachments/assets/7b9634a9-0f95-4c8d-88c0-339bbbd59201
+
+
+
+
+
 
 #### Tuần 19 – Kiểm thử và tối ưu hệ thống
 
