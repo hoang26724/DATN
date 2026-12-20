@@ -55,6 +55,13 @@ DISTANCE_LINES = (0.58,)
 # of the frame height. Positive sags downwards, negative arcs upwards; the two
 # ends always stay at DISTANCE_LINES and 0 draws a straight line again.
 DISTANCE_CURVE_RATIO = -0.05
+# Duong net dut chia 2 vung mau xanh la (ca so 1/2.1 ve cung mau).
+DISTANCE_LINE_COLOR = (0, 255, 0)
+# Duong net dut thu hai nam o nua tren man hinh, chia vung 2 thanh 2.1 (gan,
+# ngay tren duong chinh) va 2.2 (xa, phia tren duong nay). Mau xanh nuoc: vi
+# cv2.imencode doc RGB888 nhu BGR, tuple (255, 170, 0) hien ra RGB (0, 170, 255).
+DISTANCE_FAR_LINE = 0.29
+DISTANCE_FAR_LINE_COLOR = (255, 170, 0)
 # Ball box colours per half of the picture. Zone 1 is the near half (below the
 # dashed line) and zone 2 the far half (above it): zone 1 uses a green box with
 # yellow text, zone 2 a yellow box with red text.
@@ -93,128 +100,14 @@ PAGE = """\
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pi Vision - Camera AI va Pickleball</title>
+<title>Pi Vision - Camera AI</title>
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #07111f;
-  --panel: rgba(14, 29, 48, 0.88);
-  --panel-strong: #10243a;
-  --border: rgba(148, 183, 216, 0.18);
-  --text: #edf6ff;
-  --muted: #9eb3c9;
-  --cyan: #5ee7f7;
-  --green: #35d07f;
-  --yellow: #ffd34e;
-  --red: #ff6b6b;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at 10% 0%, rgba(37, 119, 170, 0.28), transparent 34rem),
-    radial-gradient(circle at 100% 20%, rgba(30, 181, 145, 0.14), transparent 28rem),
-    linear-gradient(135deg, #07111f 0%, #0b1829 52%, #081321 100%);
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.12;
-  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(to bottom, black, transparent 75%);
-}
-.app { position: relative; width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 42px; }
-.topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-.eyebrow { color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-h1 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.04em; }
-.subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
-.badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.badge { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 999px; background: rgba(12, 28, 46, .72); color: #cfe6fa; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
-.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-.panel { border: 1px solid var(--border); border-radius: 22px; background: var(--panel); box-shadow: 0 24px 70px rgba(0,0,0,.28); backdrop-filter: blur(18px); overflow: hidden; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 20px; border-bottom: 1px solid var(--border); }
-.panel-title { display: flex; align-items: center; gap: 10px; font-weight: 750; }
-.panel-title span:first-child { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: #06131f; background: linear-gradient(135deg, var(--cyan), #8bf4d0); font-size: 15px; }
-.panel-title small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 500; }
-.live { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-.camera-body { padding: 16px; }
-.camera-frame { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 16px; background: #03070d; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
-.camera-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
-.camera-frame::after { content: "LIVE"; position: absolute; top: 12px; right: 12px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 7px; color: #fff; background: rgba(0,0,0,.45); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.legend span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 9px; color: #c8d8e8; background: rgba(255,255,255,.035); font-size: 12px; }
-.legend i { width: 8px; height: 8px; border-radius: 50%; }
-.legend .ball i { background: var(--yellow); box-shadow: 0 0 9px rgba(255,211,78,.8); }
-.legend b { min-width: 22px; padding: 2px 8px; border-radius: 7px; color: #06131f; background: linear-gradient(135deg, var(--cyan), #8bf4d0); font-size: 13px; font-weight: 800; text-align: center; }
-.footer-note { margin-top: 18px; color: var(--muted); font-size: 12px; text-align: center; }
-@media (max-width: 900px) {
-  .topbar { align-items: flex-start; flex-direction: column; }
-  .badges { justify-content: flex-start; }
-}
-@media (max-width: 520px) {
-  .app { width: min(100% - 20px, 980px); padding-top: 20px; }
-  .panel { border-radius: 16px; }
-  .panel-head { padding: 14px 15px; }
-  .camera-body { padding: 10px; }
-}
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+.camera { display: block; width: 100vw; height: 100vh; object-fit: contain; background: #000; }
 </style>
 </head>
 <body>
-<main class="app">
-  <header class="topbar">
-    <div>
-      <div class="eyebrow">Raspberry Pi Vision</div>
-      <h1>Camera AI</h1>
-      <p class="subtitle">Theo doi bong pickleball theo thoi gian thuc.</p>
-    </div>
-    <div class="badges">
-      <span class="badge">NCNN</span>
-    </div>
-  </header>
-  <section>
-    <article class="panel">
-      <div class="panel-head">
-        <div class="panel-title"><span>◉</span><div>Camera AI<small>Nhan dien pickleball ngay tren Raspberry Pi</small></div></div>
-        <div class="live">STREAMING</div>
-      </div>
-      <div class="camera-body">
-        <div class="camera-frame"><img src="stream.mjpg" width="640" height="480" alt="Camera AI stream"></div>
-        <div class="legend">
-          <span class="ball"><i></i>Pickleball <b id="stat-ball">0</b></span>
-        </div>
-      </div>
-    </article>
-  </section>
-  <p class="footer-note">Trang web chi hien thi camera va nhan dien bong pickleball.</p>
-</main>
-<script>
-const statBall = document.getElementById('stat-ball');
-
-// So bong: nam ngay duoi anh trong bang chu thay vi nen len
-// chinh khung hinh, de doc khong can nhin kem. /stats cung cap ca FPS, nhung
-// FPS van duoc ve thang tren anh boi draw_stats.
-async function updateStats() {
-  try {
-    const response = await fetch('/stats', {cache: 'no-store'});
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const stats = await response.json();
-    statBall.textContent = Number(stats.pickleball) || 0;
-  } catch (error) {
-    console.error(error);
-  }
-  window.setTimeout(updateStats, 500);
-}
-
-updateStats();
-</script>
+<img class="camera" src="stream.mjpg" width="640" height="480" alt="Camera AI stream">
 </body>
 </html>
 """
@@ -341,17 +234,23 @@ def distance_divider_y(x, frame_width, frame_height, ratio=DISTANCE_LINES[0]):
 
 
 def draw_distance_scale(frame):
-    """Draw the dashed divider that splits the frame into two zones.
+    """Draw the dashed dividers that split the frame into zones.
 
-    The line is a gentle upward arc: the two edges sit at the same height and
-    the middle rises by |DISTANCE_CURVE_RATIO| * frame height. The far side
-    (above the line) is numbered 2 and the near side (below it) is numbered 1,
-    both against the left edge of the picture.
+    Each line is a gentle upward arc: the two edges sit at the same height and
+    the middle rises by |DISTANCE_CURVE_RATIO| * frame height. The main line
+    (DISTANCE_LINES) separates the far zone 2 (above) from the near zone 1
+    (below). A second line in the upper half (DISTANCE_FAR_LINE) splits zone 2
+    into 2.1 (just above the main line) and 2.2 (above the second line). The
+    zone numbers are kept for the driving logic only and are not drawn on
+    screen.
     """
     frame_height, frame_width = frame.shape[:2]
-    color = (255, 255, 0)
-    font = cv2.FONT_HERSHEY_SIMPLEX
-    for ratio in DISTANCE_LINES:
+    # (ratio, colour)
+    dividers = [
+        (DISTANCE_LINES[0], DISTANCE_LINE_COLOR),
+        (DISTANCE_FAR_LINE, DISTANCE_FAR_LINE_COLOR),
+    ]
+    for ratio, color in dividers:
         for x in range(0, frame_width, 28):
             x2 = min(x + 14, frame_width - 1)
             cv2.line(
@@ -362,13 +261,6 @@ def draw_distance_scale(frame):
                 1,
                 cv2.LINE_AA,
             )
-        # Zone numbers: 2 sits just above the line, 1 just below it. The left
-        # edge is where the curve is still at its base height.
-        y = int(round(distance_divider_y(14, frame_width, frame_height, ratio)))
-        text_y_above = max(22, y - 12)
-        text_y_below = min(frame_height - 10, y + 34)
-        cv2.putText(frame, '2', (14, text_y_above), font, 0.8, color, 2, cv2.LINE_AA)
-        cv2.putText(frame, '1', (14, text_y_below), font, 0.8, color, 2, cv2.LINE_AA)
 
 
 def ball_angle_deg(centre_x, frame_width):
@@ -428,15 +320,16 @@ def draw_ball_center(frame, centre_x, centre_y, angle):
     )
 
 
-def draw_stats(frame, fps, pickleball_count):
-    # FPS o dong tren, so luong bong dang thay o dong duoi. Trang web va app
-    # Flutter van doc cac so nay tu /stats.
-    panel = frame.copy()
-    cv2.rectangle(panel, (10, 10), (170, 86), (12, 22, 36), -1)
-    cv2.addWeighted(panel, 0.78, frame, 0.22, 0, frame)
+def draw_stats(frame, fps, pickleball_count, command_text=None):
+    # FPS o dong tren, so luong bong dang thay o dong duoi. Khi co command_text
+    # thi them 1 dong lenh dang lam (kem dem nguoc). Chu ve truc tiep tren
+    # hinh, khong to nen. Trang web va app Flutter van doc cac so nay tu
+    # /stats.
     font = cv2.FONT_HERSHEY_SIMPLEX
     cv2.putText(frame, f'FPS: {fps:.1f}', (24, 38), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
     cv2.putText(frame, f'Bong: {pickleball_count}', (24, 72), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
+    if command_text:
+        cv2.putText(frame, command_text, (24, 106), font, 0.52, (94, 231, 247), 2, cv2.LINE_AA)
 
 
 class NCNNPickleballDetector:
