@@ -7,6 +7,8 @@ Xem: http://<IP_CUA_PI>:8000/
 Cac endpoint (Flutter app dung cung may chay nay):
   /stream.mjpg  - multipart MJPEG, khung moi moi, tu dong dong neu camera treo
   /stats        - JSON so bong, FPS
+  /auto         - GET trang thai tu dong; POST {"on": true} chuyen sang
+                  dk2_5.py (chay tu dong), {"on": false} giu camera.py
 
 Ngoai HTTP, service con day vi tri ngang cua qua bong sang ESP32 qua UART de
 chay che do tu dong:
@@ -21,7 +23,7 @@ import os
 import socketserver
 import time
 from http import server
-from threading import Condition, Lock, Thread
+from threading import Condition, Event, Lock, Thread
 
 import cv2
 import numpy as np
@@ -31,6 +33,8 @@ try:
     import ncnn
 except ImportError as exc:
     raise ImportError("Can cai dat goi ncnn de chay model pickleball") from exc
+
+from auto_mode import AutoModeController
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -161,9 +165,9 @@ class EspBallLink:
 class StreamingOutput:
     """Latest JPEG plus the numbers belonging to it.
 
-    Only the FPS is burned into the picture. /stats serves the pickleball count
-    and FPS as JSON, which is where both the web page (legend under the frame)
-    and the Flutter app read them from.
+    The picture only carries the pickleball count; FPS is not burned into the
+    frame (the Flutter app does not show it either). /stats still serves the
+    pickleball count and FPS as JSON for compatibility.
     """
 
     def __init__(self):
@@ -320,16 +324,13 @@ def draw_ball_center(frame, centre_x, centre_y, angle):
     )
 
 
-def draw_stats(frame, fps, pickleball_count, command_text=None):
-    # FPS o dong tren, so luong bong dang thay o dong duoi. Khi co command_text
-    # thi them 1 dong lenh dang lam (kem dem nguoc). Chu ve truc tiep tren
-    # hinh, khong to nen. Trang web va app Flutter van doc cac so nay tu
-    # /stats.
+def draw_stats(frame, pickleball_count, command_text=None):
+    # Chi ve so luong bong (va lenh dang lam neu co) truc tiep tren hinh, khong
+    # to nen. Khong ve FPS len khung hinh.
     font = cv2.FONT_HERSHEY_SIMPLEX
-    cv2.putText(frame, f'FPS: {fps:.1f}', (24, 38), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
-    cv2.putText(frame, f'Bong: {pickleball_count}', (24, 72), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
+    cv2.putText(frame, f'Bong: {pickleball_count}', (24, 38), font, 0.58, (94, 231, 247), 2, cv2.LINE_AA)
     if command_text:
-        cv2.putText(frame, command_text, (24, 106), font, 0.52, (94, 231, 247), 2, cv2.LINE_AA)
+        cv2.putText(frame, command_text, (24, 72), font, 0.52, (94, 231, 247), 2, cv2.LINE_AA)
 
 
 class NCNNPickleballDetector:
@@ -429,7 +430,7 @@ class NCNNPickleballDetector:
         return detections
 
 
-def camera_worker(pickleball_detector, esp_link):
+def camera_worker(pickleball_detector, esp_link, stop_event):
     # Plain camera only: the IMX500 network used for person detection is no
     # longer loaded, so the sensor is opened as an ordinary camera (camera 0).
     picam2 = Picamera2()
@@ -444,7 +445,7 @@ def camera_worker(pickleball_detector, esp_link):
     frame_count = 0
     fps_start_time = time.time()
 
-    while True:
+    while not stop_event.is_set():
         request = None
         try:
             request = picam2.capture_request()
@@ -532,7 +533,7 @@ def camera_worker(pickleball_detector, esp_link):
                 frame_count = 0
                 fps_start_time = time.time()
 
-            draw_stats(frame, fps, pickleball_count)
+            draw_stats(frame, pickleball_count)
 
             ok, jpeg = cv2.imencode(
                 '.jpg',
@@ -548,17 +549,29 @@ def camera_worker(pickleball_detector, esp_link):
                     output.updated_at = time.time()
                     output.condition.notify_all()
         except Exception as exc:
+            if stop_event.is_set():
+                break
             logging.warning('Loi xu ly camera: %s', exc)
-            time.sleep(1)
+            stop_event.wait(1.0)
         finally:
             if request is not None:
                 request.release()
 
-
+    try:
+        picam2.stop()
+    except Exception:
+        pass
+    try:
+        picam2.close()
+    except Exception:
+        pass
 
 
 
 class StreamingHandler(server.BaseHTTPRequestHandler):
+    auto_mode = None
+    http_server = None
+
     def do_GET(self):
         if self.path == '/':
             content = PAGE.encode('utf-8')
@@ -601,10 +614,12 @@ class StreamingHandler(server.BaseHTTPRequestHandler):
                 logging.warning('Dong stream camera: %s', exc)
             except Exception as exc:
                 logging.warning('Client camera ngat: %s', exc)
+        elif self.path == '/auto':
+            self.auto_mode.handle_get(self)
         elif self.path == '/stats':
-            # Cac so do doc tu khung moi nhat: FPS (cung duoc ve tren anh) va
-            # so bong (trang web va app Flutter doc o day). Khoa 'person' giu lai
-            # va luon bang 0: app Flutter doi du khoa nay moi doc duoc /stats.
+            # Cac so do doc tu khung moi nhat: so bong va FPS (FPS khong ve
+            # tren anh). Khoa 'person' giu lai va luon bang 0: app Flutter doi
+            # du khoa nay moi doc duoc /stats.
             with output.condition:
                 data = json.dumps(
                     {
@@ -629,6 +644,13 @@ class StreamingHandler(server.BaseHTTPRequestHandler):
             self.send_error(404)
             self.end_headers()
 
+    def do_POST(self):
+        if self.path == '/auto':
+            self.auto_mode.handle_post(self, self.http_server)
+        else:
+            self.send_error(404)
+            self.end_headers()
+
 
 class StreamingServer(socketserver.ThreadingMixIn, server.HTTPServer):
     allow_reuse_address = True
@@ -641,15 +663,48 @@ if __name__ == '__main__':
     logging.info('Da tai xong model pickleball NCNN')
 
     esp_link = EspBallLink()
+    stop_event = Event()
+    mode = AutoModeController(
+        current_auto=False, port=HTTP_PORT, base_dir=BASE_DIR
+    )
+    srv = StreamingServer(('', HTTP_PORT), StreamingHandler)
+    StreamingHandler.auto_mode = mode
+    StreamingHandler.http_server = srv
 
     camera_thread = Thread(
-        target=camera_worker, args=(pickleball_detector, esp_link), daemon=True
+        target=camera_worker,
+        args=(pickleball_detector, esp_link, stop_event),
+        daemon=True,
     )
     camera_thread.start()
 
     try:
-        srv = StreamingServer(('', HTTP_PORT), StreamingHandler)
         print(f'Server dang chay -> http://<IP_CUA_PI>:{HTTP_PORT}')
-        srv.serve_forever()
+        srv.serve_forever(poll_interval=0.1)
     except KeyboardInterrupt:
         print('Dang dung server...')
+    finally:
+        srv.server_close()
+        stop_event.set()
+        camera_thread.join(timeout=5.0)
+        esp_link.close()
+        target_auto = mode.take_request()
+        if target_auto is not None:
+            ok, error = mode.launch_and_wait(target_auto)
+            mode.finish_handoff(ok, target_auto, error)
+            if not ok:
+                logging.warning(
+                    'Khong chuyen duoc che do tu dong (auto=%s): %s',
+                    target_auto,
+                    error,
+                )
+                # Best effort: bring the previous script back so the app still
+                # has a camera server even when the new script failed to start.
+                fallback_ok, fallback_error = mode.launch_and_wait(
+                    not target_auto
+                )
+                if not fallback_ok:
+                    logging.warning(
+                        'Khong khoi phuc duoc script cu: %s', fallback_error
+                    )
+            mode.wait_for_response()

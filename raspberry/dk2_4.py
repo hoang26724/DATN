@@ -2,6 +2,11 @@
 """
 Mo ta chi tiet logic dieu khien robot bat bong pickleball (dk2_4.py).
 
++ Dieu khien qua WiFi (cung cong 8000 voi camera.py):
+- GET /auto tra {"auto": true}; POST /auto {"on": false} dung script, gui
+  "S"/"G0" roi chuyen lai camera.py. Khi camera.py nhan {"on": true} thi no
+  chuyen sang script nay. App Flutter bam nut Tu dong de bat/tat theo cach do.
+
 + Quy uoc vung / canh giua:
 - Chi qua bong so 1 (qua gan nhat, tam y lon nhat trong khung hinh) quyet dinh
   dieu khien; cac qua bong khac chi de danh so va hien thi.
@@ -94,7 +99,7 @@ import socketserver
 import termios
 import time
 from http import server
-from threading import Condition, Lock, Thread
+from threading import Condition, Event, Lock, Thread
 
 import cv2
 import numpy as np
@@ -104,6 +109,8 @@ try:
     import ncnn
 except ImportError as exc:
     raise ImportError("Can cai dat goi ncnn de chay model pickleball") from exc
+
+from auto_mode import AutoModeController
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -845,7 +852,7 @@ class NCNNPickleballDetector:
         return detections
 
 
-def camera_worker(pickleball_detector, drive_link):
+def camera_worker(pickleball_detector, drive_link, stop_event):
     # Plain camera only: the IMX500 network used for person detection is no
     # longer loaded, so the sensor is opened as an ordinary camera (camera 0).
     picam2 = Picamera2()
@@ -875,7 +882,7 @@ def camera_worker(pickleball_detector, drive_link):
     last_suction_at = 0.0
     suction_hold_until = None
 
-    while True:
+    while not stop_event.is_set():
         request = None
         try:
             request = picam2.capture_request()
@@ -1244,17 +1251,28 @@ def camera_worker(pickleball_detector, drive_link):
                     output.updated_at = time.time()
                     output.condition.notify_all()
         except Exception as exc:
+            if stop_event.is_set():
+                break
             logging.warning('Loi xu ly camera: %s', exc)
-            time.sleep(1)
+            stop_event.wait(1.0)
         finally:
             if request is not None:
                 request.release()
 
-
-
+    try:
+        picam2.stop()
+    except Exception:
+        pass
+    try:
+        picam2.close()
+    except Exception:
+        pass
 
 
 class StreamingHandler(server.BaseHTTPRequestHandler):
+    auto_mode = None
+    http_server = None
+
     def do_GET(self):
         if self.path == '/':
             content = PAGE.encode('utf-8')
@@ -1297,10 +1315,12 @@ class StreamingHandler(server.BaseHTTPRequestHandler):
                 logging.warning('Dong stream camera: %s', exc)
             except Exception as exc:
                 logging.warning('Client camera ngat: %s', exc)
+        elif self.path == '/auto':
+            self.auto_mode.handle_get(self)
         elif self.path == '/stats':
-            # Cac so do doc tu khung moi nhat: FPS (cung duoc ve tren anh) va
-            # so bong (trang web va app Flutter doc o day). Khoa 'person' giu lai
-            # va luon bang 0: app Flutter doi du khoa nay moi doc duoc /stats.
+            # Cac so do doc tu khung moi nhat: so bong va FPS (FPS khong ve
+            # tren anh). Khoa 'person' giu lai va luon bang 0: app Flutter doi
+            # du khoa nay moi doc duoc /stats.
             with output.condition:
                 data = json.dumps(
                     {
@@ -1325,6 +1345,13 @@ class StreamingHandler(server.BaseHTTPRequestHandler):
             self.send_error(404)
             self.end_headers()
 
+    def do_POST(self):
+        if self.path == '/auto':
+            self.auto_mode.handle_post(self, self.http_server)
+        else:
+            self.send_error(404)
+            self.end_headers()
+
 
 class StreamingServer(socketserver.ThreadingMixIn, server.HTTPServer):
     allow_reuse_address = True
@@ -1341,20 +1368,50 @@ if __name__ == '__main__':
     drive_link.stop()
     drive_link.suction_off()
 
+    stop_event = Event()
+    mode = AutoModeController(
+        current_auto=True, port=HTTP_PORT, base_dir=BASE_DIR
+    )
+    srv = StreamingServer(('', HTTP_PORT), StreamingHandler)
+    StreamingHandler.auto_mode = mode
+    StreamingHandler.http_server = srv
+
     camera_thread = Thread(
         target=camera_worker,
-        args=(pickleball_detector, drive_link),
+        args=(pickleball_detector, drive_link, stop_event),
         daemon=True,
     )
     camera_thread.start()
 
     try:
-        srv = StreamingServer(('', HTTP_PORT), StreamingHandler)
         print(f'Server dang chay -> http://<IP_CUA_PI>:{HTTP_PORT}')
-        srv.serve_forever()
+        srv.serve_forever(poll_interval=0.1)
     except KeyboardInterrupt:
         print('Dang dung server...')
     finally:
+        srv.server_close()
+        stop_event.set()
+        camera_thread.join(timeout=5.0)
         drive_link.stop()
         drive_link.suction_off()
         drive_link.close()
+        target_auto = mode.take_request()
+        if target_auto is not None:
+            ok, error = mode.launch_and_wait(target_auto)
+            mode.finish_handoff(ok, target_auto, error)
+            if not ok:
+                logging.warning(
+                    'Khong chuyen duoc che do tu dong (auto=%s): %s',
+                    target_auto,
+                    error,
+                )
+                # Best effort: bring the previous script back so the app still
+                # has a camera server even when the new script failed to start.
+                fallback_ok, fallback_error = mode.launch_and_wait(
+                    not target_auto
+                )
+                if not fallback_ok:
+                    logging.warning(
+                        'Khong khoi phuc duoc script cu: %s', fallback_error
+                    )
+            mode.wait_for_response()

@@ -1,0 +1,2744 @@
+2026-12-21 16:06:43,601 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:06:43,611 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:06:43,616 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:03:00.240724169] [1233]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:03:00.249041033] [1234]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:03:00.257037777] [1234]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:03:00.264086234] [1234]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:03:00.264118917] [1234]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:06:43,642 - INFO - Initialization successful.
+2026-12-21 16:06:43,642 - INFO - Camera now open.
+[0:03:00.266445934] [1234]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:03:00.266458614] [1234]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:06:43,644 - INFO - Camera configuration has been adjusted!
+[0:03:00.267116797] [1233]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:03:00.267197086] [1234]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:06:43,645 - INFO - Configuration successful!
+2026-12-21 16:06:43,660 - INFO - Camera started
+2026-12-21 16:06:43,660 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:06:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:44] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:49] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:06:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:00] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:02] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:09] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:09] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:07:13] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:07:13,311 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:07:13] "GET /auto HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 16:09:04] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:09:53,973 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:09:53,983 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:09:53,986 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:06:10.610341953] [1476]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:06:10.618623820] [1477]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:06:10.626418773] [1477]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:06:10.633482903] [1477]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:06:10.633517189] [1477]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:09:54,011 - INFO - Initialization successful.
+2026-12-21 16:09:54,012 - INFO - Camera now open.
+[0:06:10.635821818] [1477]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:06:10.635837636] [1477]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:09:54,014 - INFO - Camera configuration has been adjusted!
+[0:06:10.636503370] [1476]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:06:10.636587076] [1477]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:09:54,014 - INFO - Configuration successful!
+2026-12-21 16:09:54,041 - INFO - Camera started
+2026-12-21 16:09:54,041 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:09:57] "GET /auto HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 16:09:57] "GET /stats HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 16:12:20] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:12:51,718 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:12:51,728 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:12:51,730 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:09:08.354799029] [1608]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:09:08.363077737] [1609]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:09:08.370737779] [1609]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:09:08.377734782] [1609]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:09:08.377766544] [1609]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:12:51,756 - INFO - Initialization successful.
+2026-12-21 16:12:51,756 - INFO - Camera now open.
+[0:09:08.380100341] [1609]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:09:08.380116379] [1609]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:12:51,758 - INFO - Camera configuration has been adjusted!
+[0:09:08.380775845] [1608]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:09:08.380854611] [1609]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:12:51,758 - INFO - Configuration successful!
+2026-12-21 16:12:51,793 - INFO - Camera started
+2026-12-21 16:12:51,793 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:12:55] "GET /auto HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 16:12:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:06] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:09] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:09,602 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:16:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:11] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:22] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:24] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:24,014 - INFO - Doi che do tu dong -> True
+2026-12-21 16:16:24,120 - INFO - Camera stopped
+2026-12-21 16:16:24,521 - INFO - Camera closed successfully.
+2026-12-21 16:16:24,523 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:16:24,792 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:16:24,802 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:16:24,816 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:12:41.440830134] [1722]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:12:41.449087418] [1723]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:12:41.456907294] [1723]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:12:41.463918305] [1723]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:12:41.463949301] [1723]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:16:24,842 - INFO - Initialization successful.
+2026-12-21 16:16:24,842 - INFO - Camera now open.
+[0:12:41.466214635] [1723]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:12:41.466229781] [1723]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:16:24,844 - INFO - Camera configuration has been adjusted!
+[0:12:41.466837947] [1722]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:12:41.466919456] [1723]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:16:24,844 - INFO - Configuration successful!
+2026-12-21 16:16:24,861 - INFO - Camera started
+2026-12-21 16:16:24,861 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:16:24] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:16:24,943 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:16:24] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:16:25] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:25,308 - INFO - DK1: lech 53 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:16:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:25] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:29] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:29,400 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:16:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:31] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:31,365 - INFO - DK2: bong vung 2.1 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:16:31] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:16:31,901 - INFO - DK2: bong vung 2.1 vao giua (2 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:16:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:32] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:33,102 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:16:33,203 - INFO - DK1: lech 5 do - quay phai o 50%
+2026-12-21 16:16:33,300 - INFO - DK2: bong vung 2.1 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:16:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:33] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:33] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:33,889 - INFO - DK2: bong vung 2.1 vao giua (2 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:16:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:35] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:35,994 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:16:36,091 - INFO - DK2: bong vung 2.1 vao giua (4 do) - giu 0.5 s roi tien
+2026-12-21 16:16:36,188 - INFO - DK1: da canh giua (3 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:16:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:37] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:37,282 - INFO - DK1: bong so 1 khung xanh, tam khop (1 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:16:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:38] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:39,288 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:16:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:40] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:40] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:41,299 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+100.122.222.76 - - [21/Dec/2026 16:16:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:42] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:16:43,762 - INFO - Doi che do tu dong -> False
+2026-12-21 16:16:43,958 - INFO - Camera stopped
+2026-12-21 16:16:44,359 - INFO - Camera closed successfully.
+2026-12-21 16:16:49,519 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:16:49,815 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:16:49,825 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:16:49,827 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:13:06.451707874] [1802]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:13:06.459992293] [1803]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:13:06.467806306] [1803]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:13:06.474829106] [1803]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:13:06.474866103] [1803]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:16:49,853 - INFO - Initialization successful.
+2026-12-21 16:16:49,853 - INFO - Camera now open.
+[0:13:06.477167897] [1803]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:13:06.477185766] [1803]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:16:49,855 - INFO - Camera configuration has been adjusted!
+[0:13:06.477835065] [1802]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:13:06.477911485] [1803]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:16:49,855 - INFO - Configuration successful!
+2026-12-21 16:16:49,870 - INFO - Camera started
+2026-12-21 16:16:49,871 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:16:49] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:16:49,942 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:16:49] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:16:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:50] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:56] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:16:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:00] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:02] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:06] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:07,134 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:17:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:22] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:25] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:26] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:26,813 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:17:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:33] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:33] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:40] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:49] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:54] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:54,975 - INFO - Doi che do tu dong -> True
+2026-12-21 16:17:54,983 - INFO - Camera stopped
+2026-12-21 16:17:55,384 - INFO - Camera closed successfully.
+2026-12-21 16:17:55,386 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:17:55,640 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:17:55,650 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:17:55,663 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:14:12.288203311] [1986]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:14:12.296501534] [1987]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:14:12.304372462] [1987]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:14:12.311533690] [1987]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:14:12.311567209] [1987]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:17:55,689 - INFO - Initialization successful.
+2026-12-21 16:17:55,690 - INFO - Camera now open.
+[0:14:12.313937883] [1987]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:14:12.313951606] [1987]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:17:55,692 - INFO - Camera configuration has been adjusted!
+[0:14:12.314582029] [1986]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:14:12.314661621] [1987]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:17:55,692 - INFO - Configuration successful!
+2026-12-21 16:17:55,707 - INFO - Camera started
+2026-12-21 16:17:55,708 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:17:55] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:17:55,803 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:17:55] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:17:55] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:56,154 - INFO - DK2: bong vung 2.1 vao giua (-3 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:17:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:56] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:56] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:17:56,684 - INFO - DK2: bong vung 2.1 vao giua (-3 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:17:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:57] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:58,215 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:17:58] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:58,313 - INFO - DK1: lech -5 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:17:58] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:17:58,713 - INFO - DK2: bong vung 2.1 vao giua (0 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:17:58] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:17:59,240 - INFO - DK2: bong vung 2.1 vao giua (4 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:17:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:17:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:00] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:18:00,581 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:18:00,708 - INFO - DK1: da canh giua (-1 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:01] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:01,763 - INFO - DK1: bong so 1 khung xanh, tam khop (-3 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:02] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:03] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:03,820 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:05] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:05,843 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+2026-12-21 16:18:05,982 - INFO - DK1: lech -56 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:06] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:06,507 - INFO - DK1: lech 86 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:06] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:18:06,630 - INFO - DK1: lech -8 do - quay trai o 50%
+2026-12-21 16:18:06,748 - INFO - DK1: lech 86 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:06] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:06,848 - INFO - DK1: lech -8 do - quay trai o 50%
+2026-12-21 16:18:07,041 - INFO - DK1: lech 85 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:07] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:07,182 - INFO - DK1: lech -6 do - quay trai o 50%
+2026-12-21 16:18:07,278 - INFO - DK1: lech 86 do - quay phai o 50%
+2026-12-21 16:18:07,375 - INFO - DK1: lech -9 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:07] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:08,000 - INFO - DK2: bong vung 2.1 vao giua (-5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:08] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:08,391 - INFO - DK1: lech -5 do - quay trai o 50%
+2026-12-21 16:18:08,584 - INFO - DK2: bong vung 2.1 vao giua (-5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:08] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:09,168 - INFO - DK2: bong vung 2.1 vao giua (-5 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:18:09] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:09,267 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:18:09,366 - INFO - DK1: lech -5 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:09] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:18:09,565 - INFO - DK2: bong vung 2.1 vao giua (-5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:09] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:10,136 - INFO - DK2: bong vung 2.1 vao giua (-3 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:18:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:11] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:11,718 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:18:11,818 - INFO - DK2: bong vung 2.1 vao giua (-5 do) - giu 0.5 s roi tien
+2026-12-21 16:18:11,914 - INFO - DK1: lech -6 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:12] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:12,205 - INFO - DK2: bong vung 2.1 vao giua (-4 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:12] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:12,771 - INFO - DK2: bong vung 2.1 vao giua (-4 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:18:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:17] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:17,872 - INFO - DK2: bong vung 2.1 - tien o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:19] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:19,267 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:18:19,400 - INFO - DK1: lech -5 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:19] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:18:19,599 - INFO - DK1: dung quay
+100.122.222.76 - - [21/Dec/2026 16:18:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:22] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:32] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:18:32,562 - INFO - DK1: da canh giua (2 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:32] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:32,801 - INFO - DK2: bong vung 2.1 vao giua (1 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:18:33] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:33,360 - INFO - DK1: lech 7 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:33] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:33] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:33,698 - INFO - DK2: bong vung 2.1 vao giua (-1 do) - giu 0.5 s roi tien
+2026-12-21 16:18:33,832 - INFO - DK1: lech -8 do - quay trai o 50%
+2026-12-21 16:18:33,927 - INFO - DK1: lech 86 do - quay phai o 50%
+2026-12-21 16:18:34,262 - INFO - DK1: lech -31 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:18:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:35] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:36,555 - INFO - Doi che do tu dong -> False
+100.122.222.76 - - [21/Dec/2026 16:18:36] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:36,572 - INFO - Camera stopped
+2026-12-21 16:18:36,973 - INFO - Camera closed successfully.
+2026-12-21 16:18:42,158 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:18:42,449 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:18:42,460 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:18:42,462 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:14:59.086790831] [2134]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:14:59.095074159] [2135]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:14:59.102869027] [2135]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:14:59.109922335] [2135]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:14:59.109955447] [2135]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:18:42,488 - INFO - Initialization successful.
+2026-12-21 16:18:42,488 - INFO - Camera now open.
+[0:14:59.112203849] [2135]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:14:59.112223442] [2135]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:18:42,490 - INFO - Camera configuration has been adjusted!
+[0:14:59.112835443] [2134]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:14:59.112916112] [2135]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:18:42,490 - INFO - Configuration successful!
+2026-12-21 16:18:42,507 - INFO - Camera started
+2026-12-21 16:18:42,507 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:18:42] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:18:42,587 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:18:42] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:18:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:43] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:46] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:18:46,301 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+100.122.222.76 - - [21/Dec/2026 16:18:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:49] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:51] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:56] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:18:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:00] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:19:01,287 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:19:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:11] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:22] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:29] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:29,304 - INFO - Doi che do tu dong -> True
+2026-12-21 16:19:29,416 - INFO - Camera stopped
+2026-12-21 16:19:29,817 - INFO - Camera closed successfully.
+2026-12-21 16:19:29,819 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:19:30,077 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:19:30,087 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:19:30,100 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:15:46.725288580] [2277]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:15:46.733564130] [2278]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:15:46.741257314] [2278]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:15:46.748246107] [2278]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:15:46.748277109] [2278]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:19:30,126 - INFO - Initialization successful.
+2026-12-21 16:19:30,126 - INFO - Camera now open.
+[0:15:46.750518510] [2278]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:15:46.750531122] [2278]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:19:30,128 - INFO - Camera configuration has been adjusted!
+[0:15:46.751128766] [2277]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:15:46.751205122] [2278]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:19:30,129 - INFO - Configuration successful!
+2026-12-21 16:19:30,145 - INFO - Camera started
+2026-12-21 16:19:30,145 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:19:30] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:19:30,235 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:19:30] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:19:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:30] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:30,593 - INFO - DK1: lech 16 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:30] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:33] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:34] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:34,649 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:19:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:35] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:35,237 - INFO - DK2: bong vung 2.1 vao giua (1 do) - giu 0.5 s roi tien
+2026-12-21 16:19:35,347 - INFO - DK1: lech -5 do - quay trai o 50%
+2026-12-21 16:19:35,641 - INFO - DK2: bong vung 2.1 vao giua (-4 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:19:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:36] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:36,189 - INFO - DK2: bong vung 2.1 vao giua (-1 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:19:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:38] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:38,378 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:19:38,478 - INFO - DK1: lech -6 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:38] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:38,834 - INFO - DK2: bong vung 2.1 vao giua (0 do) - giu 0.5 s roi tien
+2026-12-21 16:19:38,958 - INFO - DK1: lech 5 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:39] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:39,155 - INFO - DK2: bong vung 2.1 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:19:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:39] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:39,680 - INFO - DK2: bong vung 2.1 vao giua (1 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:19:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:40] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:40] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:40,615 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:19:40,711 - INFO - DK1: da canh giua (2 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:19:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:41] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:41,788 - INFO - DK1: bong so 1 khung xanh, tam khop (-0 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:43] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:43,806 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:45] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:45,877 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+2026-12-21 16:19:45,974 - INFO - DK1: lech -76 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:46] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:46,172 - INFO - DK1: lech 58 do - quay phai o 50%
+2026-12-21 16:19:46,292 - INFO - DK1: lech -42 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:48] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:48,048 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:48,145 - INFO - DK1: lech -29 do - quay trai o 50%
+2026-12-21 16:19:48,479 - INFO - DK1: lech 81 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:48] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:48,675 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:19:48,811 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:48,908 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:19:49,006 - INFO - DK1: lech 83 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:49] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:49,106 - INFO - DK1: lech -27 do - quay trai o 50%
+2026-12-21 16:19:49,441 - INFO - DK1: lech 83 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:49] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:49] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:49,644 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:19:49,744 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:49,842 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:50] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:50,142 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:50,370 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:19:50,473 - INFO - DK1: lech 80 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:50] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:19:50,610 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:52] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:52,169 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:52,268 - INFO - DK1: lech -25 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:52] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:19:52,568 - INFO - DK1: lech 83 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:52] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:52,802 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:19:52,905 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:53,003 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:53] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:53,301 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:53,534 - INFO - DK1: lech -28 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:53] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:53,633 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:53,733 - INFO - DK1: lech -27 do - quay trai o 50%
+2026-12-21 16:19:53,974 - INFO - DK1: lech 81 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:54] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:54,072 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:19:54,310 - INFO - DK1: lech 81 do - quay phai o 50%
+2026-12-21 16:19:54,407 - INFO - DK1: lech -25 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:54] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:54,661 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:54,886 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:19:54,984 - INFO - DK1: lech 80 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:55] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:55,080 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:55] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:55,748 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:55,844 - INFO - DK1: lech -25 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:56] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:56,136 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:56,335 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:19:56,436 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:56,533 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:56] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:56] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:56,836 - INFO - DK1: lech 83 do - quay phai o 50%
+2026-12-21 16:19:57,031 - INFO - DK1: lech -26 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:57] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:57,134 - INFO - DK1: lech 80 do - quay phai o 50%
+2026-12-21 16:19:57,235 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:58] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:58,507 - INFO - DK1: lech 73 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:58] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:58,605 - INFO - DK1: lech -25 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:59] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:59,039 - INFO - DK1: lech 74 do - quay phai o 50%
+2026-12-21 16:19:59,234 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:19:59,333 - INFO - DK1: lech 72 do - quay phai o 50%
+2026-12-21 16:19:59,431 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:19:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:19:59] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:19:59,732 - INFO - DK1: lech 75 do - quay phai o 50%
+2026-12-21 16:19:59,929 - INFO - DK1: lech -26 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:00] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:00,069 - INFO - DK1: lech 72 do - quay phai o 50%
+2026-12-21 16:20:00,265 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:20:00,402 - INFO - DK1: lech 72 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:00] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:00] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:00,641 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:20:00,737 - INFO - DK1: lech 72 do - quay phai o 50%
+2026-12-21 16:20:00,835 - INFO - DK1: lech -28 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:01] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:01,077 - INFO - DK1: lech 75 do - quay phai o 50%
+2026-12-21 16:20:01,270 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:20:01,367 - INFO - DK1: lech 72 do - quay phai o 50%
+2026-12-21 16:20:01,466 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:01] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:01,767 - INFO - DK1: lech 75 do - quay phai o 50%
+2026-12-21 16:20:01,967 - INFO - DK1: lech -25 do - quay trai o 50%
+2026-12-21 16:20:02,066 - INFO - DK1: lech 71 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:02] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:02,166 - INFO - DK1: lech -27 do - quay trai o 50%
+2026-12-21 16:20:02,499 - INFO - DK1: lech 75 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:02] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:02] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:02,723 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:20:02,845 - INFO - DK1: lech 72 do - quay phai o 50%
+2026-12-21 16:20:03,036 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:03] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:03,370 - INFO - DK1: lech 75 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:03] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:03,938 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:20:04,036 - INFO - DK1: lech 72 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:04] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:04,163 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:20:04,467 - INFO - DK1: lech 74 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:04] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:04,716 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:20:04,848 - INFO - DK1: lech 71 do - quay phai o 50%
+2026-12-21 16:20:05,042 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:05] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:05,142 - INFO - DK1: lech 71 do - quay phai o 50%
+2026-12-21 16:20:05,240 - INFO - DK1: lech -27 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:05] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:05,576 - INFO - DK1: lech 74 do - quay phai o 50%
+2026-12-21 16:20:05,805 - INFO - DK1: lech -27 do - quay trai o 50%
+2026-12-21 16:20:05,903 - INFO - DK1: lech 71 do - quay phai o 50%
+2026-12-21 16:20:06,000 - INFO - DK1: lech -28 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:06] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:06,333 - INFO - DK1: lech 75 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:06] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:06,547 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:20:06,676 - INFO - DK1: lech 71 do - quay phai o 50%
+2026-12-21 16:20:06,874 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:20:06,971 - INFO - DK1: lech 71 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:07] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:07,069 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:20:07,364 - INFO - DK1: lech 74 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:07] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:07,564 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:20:07,690 - INFO - DK1: lech 71 do - quay phai o 50%
+2026-12-21 16:20:07,804 - INFO - DK1: lech -26 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:08] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:08,138 - INFO - DK1: lech 74 do - quay phai o 50%
+2026-12-21 16:20:08,334 - INFO - DK1: lech -26 do - quay trai o 50%
+2026-12-21 16:20:08,434 - INFO - DK1: lech 71 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:20:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:08] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:20:08,537 - INFO - DK1: lech -28 do - quay trai o 50%
+2026-12-21 16:20:08,538 - INFO - Doi che do tu dong -> False
+2026-12-21 16:20:08,644 - INFO - Camera stopped
+2026-12-21 16:20:09,045 - INFO - Camera closed successfully.
+2026-12-21 16:20:10,732 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:20:10,973 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:20:10,983 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:20:10,985 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:16:27.609760413] [2420]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:16:27.618170962] [2421]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:16:27.625962728] [2421]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:16:27.633089875] [2421]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:16:27.633120878] [2421]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:20:11,011 - INFO - Initialization successful.
+2026-12-21 16:20:11,011 - INFO - Camera now open.
+[0:16:27.635362090] [2421]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:16:27.635373906] [2421]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:20:11,013 - INFO - Camera configuration has been adjusted!
+[0:16:27.636012247] [2420]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:16:27.636100382] [2421]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:20:11,014 - INFO - Configuration successful!
+2026-12-21 16:20:11,029 - INFO - Camera started
+2026-12-21 16:20:11,030 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:20:11] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:20:11,149 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:20:11] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:20:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:11] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:22] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:33] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:40] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:49] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:56] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:20:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:00] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:04] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:21:04,576 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:21:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:14] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:16] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:21:16,935 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+100.122.222.76 - - [21/Dec/2026 16:21:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:21] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:22] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:22,899 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+100.122.222.76 - - [21/Dec/2026 16:21:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:29] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:48] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:21:48,852 - INFO - Doi che do tu dong -> True
+2026-12-21 16:21:48,997 - INFO - Camera stopped
+2026-12-21 16:21:49,398 - INFO - Camera closed successfully.
+2026-12-21 16:21:49,400 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:21:49,657 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:21:49,677 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:21:49,691 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:18:06.316367469] [2710]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:18:06.324621034] [2711]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:18:06.332411576] [2711]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:18:06.339388747] [2711]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:18:06.339422102] [2711]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:21:49,717 - INFO - Initialization successful.
+2026-12-21 16:21:49,717 - INFO - Camera now open.
+[0:18:06.341718311] [2711]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:18:06.341733960] [2711]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:21:49,720 - INFO - Camera configuration has been adjusted!
+[0:18:06.342334274] [2710]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:18:06.342415819] [2711]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:21:49,720 - INFO - Configuration successful!
+2026-12-21 16:21:49,736 - INFO - Camera started
+2026-12-21 16:21:49,736 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:21:49] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:49,819 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:21:49] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+2026-12-21 16:21:50,185 - INFO - DK1: lech -40 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:21:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:50] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:53] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:54,275 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:21:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:54] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:55,180 - INFO - DK2: bong vung 2.1 vao giua (-3 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:21:55] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:21:55,373 - INFO - DK1: lech 5 do - quay phai o 50%
+2026-12-21 16:21:55,510 - INFO - DK2: bong vung 2.1 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:21:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:55] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:56,048 - INFO - DK2: bong vung 2.1 vao giua (0 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:21:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:56] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:21:56,748 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:21:56] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:56,847 - INFO - DK1: da canh giua (0 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:21:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:57] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:57,918 - INFO - DK1: bong so 1 khung xanh, tam khop (-2 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:21:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:21:59] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:21:59,978 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:00] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:02] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:02,040 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+2026-12-21 16:22:02,136 - INFO - DK2: bong vung 2.1 vao giua (4 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:22:02] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:02] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:02,368 - INFO - DK1: lech 8 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:02] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:22:02,670 - INFO - DK2: bong vung 2.2 vao giua (3 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:22:03] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:03,263 - INFO - DK2: bong vung 2.2 vao giua (-1 do) - tien o 70%
+2026-12-21 16:22:03,602 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:22:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:03] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:22:03,739 - INFO - DK1: lech -84 do - quay trai o 50%
+2026-12-21 16:22:03,842 - INFO - DK1: lech 7 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:04] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:04,138 - INFO - DK2: bong vung 2.1 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:22:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:04] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:22:04,716 - INFO - DK2: bong vung 2.1 vao giua (0 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:22:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:07] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:22:07,484 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:22:07,584 - INFO - DK1: lech -7 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:07] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:07,882 - INFO - DK1: da canh giua (-3 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:22:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:08] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:08,940 - INFO - DK1: bong so 1 khung xanh, tam khop (3 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:09] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:10] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:10,999 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:13] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:13,003 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+2026-12-21 16:22:13,197 - INFO - DK1: lech 85 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:16] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:17,239 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:22:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:17] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:18] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:19,367 - INFO - DK2: bong vung 2.1 vao giua (1 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:22:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:19] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:19,978 - INFO - DK2: bong vung 2.1 vao giua (-3 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:22:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:22] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:22,555 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:22:22] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:22:22,656 - INFO - DK1: lech -6 do - quay trai o 50%
+2026-12-21 16:22:22,952 - INFO - DK1: da canh giua (-2 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:22:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:24] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:24,048 - INFO - DK1: bong so 1 khung xanh, tam khop (3 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:25] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:26,051 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:22:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:28] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:28,139 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+100.122.222.76 - - [21/Dec/2026 16:22:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:29] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:29,999 - INFO - Doi che do tu dong -> False
+2026-12-21 16:22:30,108 - INFO - Camera stopped
+2026-12-21 16:22:30,509 - INFO - Camera closed successfully.
+2026-12-21 16:22:35,630 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:22:35,915 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:22:35,924 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:22:35,927 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:18:52.551271471] [2911]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:18:52.559516358] [2912]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:18:52.567278088] [2912]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:18:52.574293209] [2912]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:18:52.574325415] [2912]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:22:35,952 - INFO - Initialization successful.
+2026-12-21 16:22:35,952 - INFO - Camera now open.
+[0:18:52.576625730] [2912]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:18:52.576644009] [2912]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:22:35,954 - INFO - Camera configuration has been adjusted!
+[0:18:52.577262013] [2911]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:18:52.577342873] [2912]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:22:35,955 - INFO - Configuration successful!
+2026-12-21 16:22:35,971 - INFO - Camera started
+2026-12-21 16:22:35,971 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:22:36] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:22:36,053 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:22:36] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:22:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:36] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:40] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:52] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:22:53,168 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:22:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:56] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:22:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:28] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:28] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:26:28,966 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+100.122.222.76 - - [21/Dec/2026 16:26:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:26:33] "GET /auto HTTP/1.1" 200 -
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 53312)
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 33634)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 46286)
+Exception occurred during processing of request from ('100.122.222.76', 33606)
+Exception occurred during processing of request from ('100.122.222.76', 53326)
+Exception occurred during processing of request from ('100.122.222.76', 33618)
+Exception occurred during processing of request from ('100.122.222.76', 33642)
+Exception occurred during processing of request from ('100.122.222.76', 46300)
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 46354)
+Exception occurred during processing of request from ('100.122.222.76', 53290)
+Exception occurred during processing of request from ('100.122.222.76', 46314)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 53284)
+Exception occurred during processing of request from ('100.122.222.76', 46352)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 42268)
+Exception occurred during processing of request from ('100.122.222.76', 42284)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Exception occurred during processing of request from ('100.122.222.76', 46340)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('100.122.222.76', 53274)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('100.122.222.76', 46272)
+Exception occurred during processing of request from ('100.122.222.76', 53310)
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Exception occurred during processing of request from ('100.122.222.76', 53294)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Exception occurred during processing of request from ('100.122.222.76', 46282)
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+----------------------------------------
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+----------------------------------------
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+----------------------------------------
+----------------------------------------
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+----------------------------------------
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+----------------------------------------
+ConnectionResetError: [Errno 104] Connection reset by peer
+ConnectionResetError: [Errno 104] Connection reset by peer
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+----------------------------------------
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+----------------------------------------
+----------------------------------------
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+----------------------------------------
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+127.0.0.1 - - [21/Dec/2026 16:34:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:06] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:06,238 - INFO - Doi che do tu dong -> True
+2026-12-21 16:37:06,440 - INFO - Camera stopped
+2026-12-21 16:37:06,840 - INFO - Camera closed successfully.
+2026-12-21 16:37:06,842 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:37:07,093 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:37:07,103 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:37:07,116 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:33:23.740450497] [3163]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:33:23.749132140] [3164]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:33:23.757102300] [3164]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:33:23.764106613] [3164]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:33:23.764138134] [3164]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:37:07,142 - INFO - Initialization successful.
+2026-12-21 16:37:07,142 - INFO - Camera now open.
+[0:33:23.766364658] [3164]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:33:23.766376955] [3164]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:37:07,144 - INFO - Camera configuration has been adjusted!
+[0:33:23.766981413] [3163]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:33:23.767061010] [3164]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:37:07,145 - INFO - Configuration successful!
+2026-12-21 16:37:07,160 - INFO - Camera started
+2026-12-21 16:37:07,161 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:37:07] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:07,263 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:37:07] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+2026-12-21 16:37:07,604 - INFO - Doi che do tu dong -> False
+100.122.222.76 - - [21/Dec/2026 16:37:07] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:07,609 - INFO - DK2: bong vung 2.2 vao giua (5 do) - giu 0.5 s roi tien
+2026-12-21 16:37:07,616 - INFO - Camera stopped
+2026-12-21 16:37:08,017 - INFO - Camera closed successfully.
+2026-12-21 16:37:10,821 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:37:11,098 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:37:11,108 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:37:11,111 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:33:27.735139699] [3189]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:33:27.743399357] [3190]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:33:27.751199434] [3190]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:33:27.758429501] [3190]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:33:27.758463280] [3190]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:37:11,136 - INFO - Initialization successful.
+2026-12-21 16:37:11,136 - INFO - Camera now open.
+[0:33:27.760816201] [3190]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:33:27.760832646] [3190]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:37:11,139 - INFO - Camera configuration has been adjusted!
+[0:33:27.761472142] [3189]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:33:27.761550406] [3190]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:37:11,139 - INFO - Configuration successful!
+2026-12-21 16:37:11,154 - INFO - Camera started
+2026-12-21 16:37:11,154 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:37:11] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:11,247 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:37:11] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:37:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:11] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:12] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:12,367 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:37:12] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:14] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:17] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:18] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:21] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:22] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:25] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:26] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:27] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:32] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:32] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:32,773 - INFO - Doi che do tu dong -> True
+2026-12-21 16:37:32,903 - INFO - Camera stopped
+2026-12-21 16:37:33,303 - INFO - Camera closed successfully.
+2026-12-21 16:37:33,306 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:37:33,567 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:37:33,577 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:37:33,589 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:33:50.214172610] [3261]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:33:50.222460160] [3262]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:33:50.230248553] [3262]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:33:50.237281666] [3262]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:33:50.237312131] [3262]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:37:33,615 - INFO - Initialization successful.
+2026-12-21 16:37:33,615 - INFO - Camera now open.
+[0:33:50.239548897] [3262]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:33:50.239562102] [3262]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:37:33,617 - INFO - Camera configuration has been adjusted!
+[0:33:50.240183023] [3261]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:33:50.240261990] [3262]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:37:33,618 - INFO - Configuration successful!
+2026-12-21 16:37:33,634 - INFO - Camera started
+2026-12-21 16:37:33,634 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:37:33] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:33,722 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:37:33] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:37:34] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:34,081 - INFO - DK1: lech -18 do - quay trai o 50%
+2026-12-21 16:37:34,271 - INFO - DK1: dung quay
+100.122.222.76 - - [21/Dec/2026 16:37:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:34] "GET /stream.mjpg HTTP/1.1" 200 -
+2026-12-21 16:37:34,369 - INFO - DK1: lech -13 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:36] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:38] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:38,412 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:37:38] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:38,933 - INFO - DK2: bong vung 2.2 vao giua (-5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:37:39] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:39,129 - INFO - DK1: lech 5 do - quay phai o 50%
+2026-12-21 16:37:39,224 - INFO - DK2: bong vung 2.2 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:37:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:39] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:39,812 - INFO - DK2: bong vung 2.2 vao giua (2 do) - tien o 70%
+100.122.222.76 - - [21/Dec/2026 16:37:39] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:40,104 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:37:40] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:40,203 - INFO - DK1: lech 10 do - quay phai o 50%
+2026-12-21 16:37:40,436 - INFO - DK2: bong vung 2.2 vao giua (3 do) - giu 0.5 s roi tien
+2026-12-21 16:37:40,540 - INFO - DK1: lech 76 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:40] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:40,640 - INFO - DK1: lech -13 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:40] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:40,978 - INFO - DK1: lech 74 do - quay phai o 50%
+2026-12-21 16:37:41,176 - INFO - DK1: lech -8 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:41] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:41,467 - INFO - DK1: lech 75 do - quay phai o 50%
+2026-12-21 16:37:41,567 - INFO - DK1: lech -5 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:41] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:41,764 - INFO - DK1: lech 74 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:41] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:37:41,965 - INFO - DK1: lech -5 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:42] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:42,294 - INFO - DK2: bong vung 2.2 vao giua (-4 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:37:42] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:42,801 - INFO - DK2: bong vung 2.2 vao giua (-1 do) - tien o 70%
+100.122.222.76 - - [21/Dec/2026 16:37:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:43] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:43,386 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:37:43,483 - INFO - DK1: lech 6 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:43] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:43,679 - INFO - DK2: bong vung 2.1 vao giua (1 do) - giu 0.5 s roi tien
+2026-12-21 16:37:43,776 - INFO - DK1: lech -15 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:47] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:47,796 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:37:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:48] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:48,427 - INFO - DK2: bong vung 2.1 vao giua (-1 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:37:48] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:48,665 - INFO - DK1: lech 8 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:49] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:51] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:52] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:52,726 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+2026-12-21 16:37:52,926 - INFO - DK2: bong vung 2.1 vao giua (5 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:37:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:53] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:53,522 - INFO - DK2: bong vung 2.1 vao giua (0 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:37:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:53] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:56] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:56,631 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:37:56] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:56,730 - INFO - DK1: da canh giua (1 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:37:56] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:57] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:57,819 - INFO - DK1: bong so 1 khung xanh, tam khop (-3 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:58] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:37:59] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:37:59,828 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:37:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:00] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:01] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:38:01,866 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+100.122.222.76 - - [21/Dec/2026 16:38:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:02] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:05] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:38:05,881 - INFO - Doi che do tu dong -> False
+2026-12-21 16:38:05,884 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+2026-12-21 16:38:05,888 - INFO - Camera stopped
+2026-12-21 16:38:06,289 - INFO - Camera closed successfully.
+2026-12-21 16:38:11,310 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:38:11,586 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:38:11,596 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:38:11,598 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:34:28.222522397] [3387]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:34:28.230766280] [3388]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:34:28.238523471] [3388]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:34:28.245495953] [3388]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:34:28.245527973] [3388]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:38:11,623 - INFO - Initialization successful.
+2026-12-21 16:38:11,624 - INFO - Camera now open.
+[0:34:28.247757258] [3388]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:34:28.247769555] [3388]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:38:11,626 - INFO - Camera configuration has been adjusted!
+[0:34:28.248381736] [3387]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:34:28.248460999] [3388]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:38:11,626 - INFO - Configuration successful!
+2026-12-21 16:38:11,642 - INFO - Camera started
+2026-12-21 16:38:11,642 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:38:11] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:38:11,734 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:38:11] "POST /auto HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('100.122.222.76', 42286)
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/raspberry/DATN/raspberry/dk2_5.py", line 1360, in do_POST
+    self.auto_mode.handle_post(self, self.http_server)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/raspberry/DATN/raspberry/auto_mode.py", line 164, in handle_post
+    send_json(handler, 200, response)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/raspberry/DATN/raspberry/auto_mode.py", line 33, in send_json
+    handler.end_headers()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 538, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:38:39] "POST /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:39] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:40] "GET /stream.mjpg HTTP/1.1" 200 -
+2026-12-21 16:38:40,272 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+100.122.222.76 - - [21/Dec/2026 16:38:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:38:41,349 - WARNING - Client camera ngat: [Errno 104] Connection reset by peer
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:42] "GET /stream.mjpg HTTP/1.1" 200 -
+2026-12-21 16:38:42,208 - WARNING - Client camera ngat: [Errno 32] Broken pipe
+100.122.222.76 - - [21/Dec/2026 16:38:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:48] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:48] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:49] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:50] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:50] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:51] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:52] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:52] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:53] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:54] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:54] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:55] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:55] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:56] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:57] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:57] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:58] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:59] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:38:59] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:00] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:01] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:01] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:02] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:03] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:03] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:04] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:04] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:05] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:05] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:06] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:06] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:07] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:07] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:08] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:08] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:09] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:09] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:09] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:10] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:10] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:11] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:11] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:12] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:13] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:13] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:14] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:15] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:15] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:16] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:16] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:17] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:17,325 - INFO - Doi che do tu dong -> True
+2026-12-21 16:39:17,440 - INFO - Camera stopped
+2026-12-21 16:39:17,840 - INFO - Camera closed successfully.
+2026-12-21 16:39:17,842 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/dk2_5.py
+2026-12-21 16:39:18,101 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:39:18,111 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:39:18,124 - INFO - USB ESP32: /dev/ttyUSB0 @ 115200 (raw termios)
+[0:35:34.748922567] [3562]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:35:34.757676739] [3563]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:35:34.765503603] [3563]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:35:34.772518867] [3563]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:35:34.772551906] [3563]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:39:18,150 - INFO - Initialization successful.
+2026-12-21 16:39:18,151 - INFO - Camera now open.
+[0:35:34.774849344] [3563]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:35:34.774862770] [3563]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:39:18,153 - INFO - Camera configuration has been adjusted!
+[0:35:34.775467525] [3562]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:35:34.775546418] [3563]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:39:18,153 - INFO - Configuration successful!
+2026-12-21 16:39:18,169 - INFO - Camera started
+2026-12-21 16:39:18,170 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:39:18] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:39:18,263 - INFO - Script moi /home/raspberry/DATN/raspberry/dk2_5.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:39:18] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
+100.122.222.76 - - [21/Dec/2026 16:39:18] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:18,619 - INFO - DK1: lech 12 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:18] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:18] "GET /stream.mjpg HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:19] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:19] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:20] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:20] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:21] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:21] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:22] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:22,732 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:39:22] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:23] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:39:23,123 - INFO - DK2: bong vung 2.1 vao giua (2 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:39:23] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:23] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:23,707 - INFO - DK2: bong vung 2.1 vao giua (-3 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:39:23] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:24] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:24] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:25] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:25,240 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:39:25,338 - INFO - DK1: lech -5 do - quay trai o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:25] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:25,644 - INFO - DK2: bong vung 2.1 vao giua (-1 do) - giu 0.5 s roi tien
+2026-12-21 16:39:25,775 - INFO - DK1: lech 5 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:25] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:26] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:26,110 - INFO - DK2: bong vung 2.1 vao giua (1 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:39:26] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:26,699 - INFO - DK2: bong vung 2.1 vao giua (1 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:39:26] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:27] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:27,631 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+100.122.222.76 - - [21/Dec/2026 16:39:27] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:27,733 - INFO - DK1: da canh giua (-1 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:39:27] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:28] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:28] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:28,768 - INFO - DK1: bong so 1 khung xanh, tam khop (-3 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:28] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:29] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:29] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:30] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:30] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:30,784 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:30] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:31] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:31] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:32] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:32] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:32,839 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+100.122.222.76 - - [21/Dec/2026 16:39:32] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:39:32,935 - INFO - DK1: lech 48 do - quay phai o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:33] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:33] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:34] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:34] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:35] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:35] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:36] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:36] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:39:36,946 - INFO - DK1: quay 4 s bong chua vao tam - doi toc do 60%
+100.122.222.76 - - [21/Dec/2026 16:39:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:37] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:37] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:38] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:38] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:38,697 - INFO - DK2: bong vung 2.1 vao giua (3 do) - giu 0.5 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:39:38] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:39] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:39,231 - INFO - DK2: bong vung 2.1 vao giua (-1 do) - tien o 40%
+100.122.222.76 - - [21/Dec/2026 16:39:39] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:39] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:40] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:40] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:41] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:41] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:42] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:42,111 - INFO - DK2: dung tien - bong da sang khung xanh hoac lech tam
+2026-12-21 16:39:42,209 - INFO - DK1: da canh giua (-1 do) - giu 1.0 s roi tien
+100.122.222.76 - - [21/Dec/2026 16:39:42] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:42] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:43] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:43,293 - INFO - DK1: bong so 1 khung xanh, tam khop (-3 do) - tien 2.0 s o 50% roi lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:43] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:43] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:44] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:44] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:45] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:45,312 - INFO - DK1: lui 2.0 s o 50%
+100.122.222.76 - - [21/Dec/2026 16:39:45] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:45] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:46] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:46] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:47] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:47,397 - INFO - DK1: xong 1 chu ky tien/lui - dung xe
+100.122.222.76 - - [21/Dec/2026 16:39:47] "GET /stats HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:47] "GET /auto HTTP/1.1" 200 -
+100.122.222.76 - - [21/Dec/2026 16:39:48] "GET /stats HTTP/1.1" 200 -
+2026-12-21 16:39:48,459 - INFO - Doi che do tu dong -> False
+2026-12-21 16:39:48,606 - INFO - Camera stopped
+2026-12-21 16:39:49,007 - INFO - Camera closed successfully.
+2026-12-21 16:39:54,222 - INFO - Khoi dong lai: /home/raspberry/DATN/raspberry/camera.py
+2026-12-21 16:39:54,504 - INFO - Dang tai model pickleball NCNN tu /home/raspberry/DATN/raspberry/pickleball_Yolo11n_ncnn_model/model.ncnn.bin
+2026-12-21 16:39:54,514 - INFO - Da tai xong model pickleball NCNN
+2026-12-21 16:39:54,516 - INFO - UART ESP32: /dev/serial0 @ 115200 (pyserial)
+[0:36:11.140772595] [3684]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:36:11.149048354] [3685]  INFO RPI pisp.cpp:725 libpisp version v1.7.0 07-08-2026 (09:22:13)
+[0:36:11.156762990] [3685]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:36:11.163761903] [3685]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:36:11.163795053] [3685]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+2026-12-21 16:39:54,542 - INFO - Initialization successful.
+2026-12-21 16:39:54,542 - INFO - Camera now open.
+[0:36:11.166030951] [3685]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc30
+[0:36:11.166044877] [3685]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format Nc12
+2026-12-21 16:39:54,544 - INFO - Camera configuration has been adjusted!
+[0:36:11.166636076] [3684]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-RGB888/SMPTE170M/Rec709/None/Full (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:36:11.166714839] [3685]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+2026-12-21 16:39:54,544 - INFO - Configuration successful!
+2026-12-21 16:39:54,560 - INFO - Camera started
+2026-12-21 16:39:54,560 - INFO - Camera san sang - Pickleball NCNN: ON
+127.0.0.1 - - [21/Dec/2026 16:39:54] "GET /auto HTTP/1.1" 200 -
+2026-12-21 16:39:54,646 - INFO - Script moi /home/raspberry/DATN/raspberry/camera.py da san sang
+100.122.222.76 - - [21/Dec/2026 16:39:54] "POST /auto HTTP/1.1" 200 -
+Server dang chay -> http://<IP_CUA_PI>:8000
