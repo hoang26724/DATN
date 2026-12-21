@@ -73,7 +73,8 @@ ESP32
 | Ứng dụng di động | Flutter |
 | Giao tiếp Raspberry Pi – ESP32 | USB Serial |
 | Điều khiển thủ công | Bluetooth |
-| Driver động cơ | TB6612FNG |
+| Điều khiển tự động | Wifi |
+| Driver động cơ | L298N |
 | Mạch nguồn | XL6009 |
 | Thiết kế mạch điện | Altium Designer |
 | Thiết kế cơ khí | AutoCAD |
