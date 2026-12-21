@@ -130,12 +130,14 @@ void main() {
 
   test('sends the command immediately on hold', () async {
     await link.connect(robot);
+    link.setRelay(true);
 
     link.hold('F');
     await Future<void>.delayed(Duration(milliseconds: 60));
 
-    // connect() pushes the two speed sliders before any driving starts.
-    expect(transport.commands, ['f100', 'r50', 'F']);
+    // connect() pushes the two speed sliders; Y1 arms the relay before any
+    // driving starts.
+    expect(transport.commands, ['f100', 'r60', 'Y1', 'F']);
     expect(link.activeCommand, 'F');
   });
 
@@ -151,6 +153,7 @@ void main() {
       await fastTransport.close();
     });
     await fastLink.connect(robot);
+    fastLink.setRelay(true);
 
     fastLink.hold('L');
     await Future<void>.delayed(Duration(milliseconds: 120));
@@ -158,7 +161,7 @@ void main() {
     await Future<void>.delayed(Duration(milliseconds: 60));
 
     final commands = fastTransport.commands
-        .where((c) => c != 'f100' && c != 'r50')
+        .where((c) => c != 'f100' && c != 'r60' && c != 'Y1')
         .toList();
     expect(commands.where((c) => c == 'L').length, greaterThan(1));
     expect(commands.last, 'S');
@@ -171,12 +174,13 @@ void main() {
 
   test('holding a second direction replaces the first', () async {
     await link.connect(robot);
+    link.setRelay(true);
 
     link.hold('F');
     link.hold('R');
     await Future<void>.delayed(Duration(milliseconds: 60));
 
-    expect(transport.commands.sublist(2), ['F', 'R']);
+    expect(transport.commands.sublist(3), ['F', 'R']);
     expect(link.activeCommand, 'R');
   });
 
@@ -184,17 +188,19 @@ void main() {
     'holding the same direction twice does not duplicate the command',
     () async {
       await link.connect(robot);
+      link.setRelay(true);
 
       link.hold('B');
       link.hold('B');
       await Future<void>.delayed(Duration(milliseconds: 60));
 
-      expect(transport.commands.sublist(2), ['B']);
+      expect(transport.commands.sublist(3), ['B']);
     },
   );
 
   test('release always sends stop, even with nothing held', () async {
     await link.connect(robot);
+    link.setRelay(true);
 
     link.release();
     await Future<void>.delayed(Duration(milliseconds: 60));
@@ -211,8 +217,64 @@ void main() {
     expect(link.isConnected, isFalse);
   });
 
+  test('other controls are inert until the relay is armed', () async {
+    await link.connect(robot);
+
+    link.hold('F');
+    link.holdSpeed(front: true, delta: -RobotLink.speedStep);
+    link.setFrontModule(true);
+    link.setAutoMode(true);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    // Only the connect-time speed preamble reached the wire.
+    expect(transport.commands, ['f100', 'r60']);
+    expect(link.activeCommand, isNull);
+    expect(link.frontSpeed, 100);
+    expect(link.frontModuleOn, isFalse);
+    expect(link.autoMode, isFalse);
+  });
+
+  test('opening the relay stops the drive, auto and suction states', () async {
+    await link.connect(robot);
+    link.setRelay(true);
+    link.setFrontModule(true);
+    link.hold('F');
+    link.setAutoMode(true);
+    expect(link.autoMode, isTrue);
+    // Arming auto already stops the manual suction brush: dk2_4.py owns it.
+    expect(link.frontModuleOn, isFalse);
+
+    // Return to manual, arm the brush and hold a direction, then open the
+    // relay: the relay must drop all three states.
+    link.setAutoMode(false);
+    link.setFrontModule(true);
+    link.hold('F');
+    expect(link.autoMode, isFalse);
+    expect(link.frontModuleOn, isTrue);
+    expect(link.activeCommand, 'F');
+
+    link.setRelay(false);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(link.relayOn, isFalse);
+    expect(link.autoMode, isFalse);
+    expect(link.frontModuleOn, isFalse);
+    expect(link.activeCommand, isNull);
+    expect(transport.commands.last, 'Y0');
+    expect(transport.commands, contains('M'));
+    expect(transport.commands, contains('G0'));
+
+    // The pad stays inert until the relay is closed again.
+    final before = transport.commands.length;
+    link.hold('L');
+    link.setFrontModule(true);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(transport.commands.length, before);
+  });
+
   test('drops to disconnected when the robot hangs up', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.hold('F');
     expect(link.isConnected, isTrue);
 
@@ -229,6 +291,7 @@ void main() {
 
   test('a hang-up mid-hold cancels the keep-alive', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.hold('F');
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
@@ -282,6 +345,7 @@ void main() {
 
   test('disconnect stops the motors and clears the link', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.hold('F');
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
@@ -296,30 +360,34 @@ void main() {
     expect(transport.written.length, count);
   });
 
-  test('starts suction at 100% and drive at 50%', () async {
+  test('starts suction at 100% and drive at 60%, stepping by 1%', () async {
     await link.connect(robot);
     expect(link.frontSpeed, 100);
-    expect(link.rearSpeed, 50);
-    expect(transport.commands, ['f100', 'r50']);
+    expect(link.rearSpeed, 60);
+    expect(transport.commands, ['f100', 'r60']);
 
-    link.holdSpeed(front: true, delta: -10);
+    link.setRelay(true);
+    link.holdSpeed(front: true, delta: -RobotLink.speedStep);
+    link.releaseSpeed();
+    link.holdSpeed(front: false, delta: RobotLink.speedStep);
     link.releaseSpeed();
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
-    expect(link.frontSpeed, 90);
-    expect(link.rearSpeed, 50);
-    expect(transport.commands.last, 'f90');
+    expect(link.frontSpeed, 99);
+    expect(link.rearSpeed, 61);
+    expect(transport.commands.sublist(3), ['f99', 'r61']);
   });
 
   test('speed clamps at the ends of the range', () async {
     await link.connect(robot);
+    link.setRelay(true);
 
-    for (var i = 0; i < 15; i++) {
-      link.holdSpeed(front: true, delta: -10);
+    for (var i = 0; i < 105; i++) {
+      link.holdSpeed(front: true, delta: -RobotLink.speedStep);
       link.releaseSpeed();
     }
-    for (var i = 0; i < 15; i++) {
-      link.holdSpeed(front: false, delta: 10);
+    for (var i = 0; i < 105; i++) {
+      link.holdSpeed(front: false, delta: RobotLink.speedStep);
       link.releaseSpeed();
     }
     await Future<void>.delayed(const Duration(milliseconds: 30));
@@ -331,6 +399,7 @@ void main() {
 
   test('auto mode sends A then M and drops a held direction', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.hold('F');
     await Future<void>.delayed(const Duration(milliseconds: 20));
 
@@ -352,6 +421,7 @@ void main() {
 
   test('a link loss disarms auto mode', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.setAutoMode(true);
 
     transport.dropLink('Mất kết nối Bluetooth.');
@@ -363,6 +433,7 @@ void main() {
 
   test('strafe keys are ordinary held commands', () async {
     await link.connect(robot);
+    link.setRelay(true);
 
     link.hold('X');
     await Future<void>.delayed(const Duration(milliseconds: 30));
@@ -385,6 +456,7 @@ void main() {
       await fastTransport.close();
     });
     await fastLink.connect(robot);
+    fastLink.setRelay(true);
 
     fastLink.setFrontModule(true);
     await Future<void>.delayed(const Duration(milliseconds: 90));
@@ -412,25 +484,42 @@ void main() {
     expect(fastTransport.commands.length, afterStop);
   });
 
-  test('arming auto mode leaves the suction brush alone', () async {
+  test('arming auto mode stops the brush and blocks every pad control', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.setFrontModule(true);
     expect(link.frontModuleOn, isTrue);
 
     link.setAutoMode(true);
 
     expect(link.autoMode, isTrue);
-    expect(link.frontModuleOn, isTrue);
-    expect(transport.commands.sublist(2), ['G1', 'A']);
+    expect(link.frontModuleOn, isFalse);
+    expect(transport.commands.sublist(3), ['G1', 'G0', 'A']);
 
-    // The brush is not part of the drive, so it can still be switched while the
-    // Pi owns the wheels.
-    link.setFrontModule(false);
-    expect(transport.commands.last, 'G0');
+    // Every pad key is dead while the Pi owns the robot: directions, speed
+    // ramps and the suction toggle all refuse to write anything.
+    final before = transport.commands.length;
+    link.hold('L');
+    link.holdSpeed(front: true, delta: -RobotLink.speedStep);
+    link.setFrontModule(true);
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    expect(transport.commands.length, before);
+    expect(link.activeCommand, isNull);
+    expect(link.frontModuleOn, isFalse);
+    expect(link.frontSpeed, 100);
+
+    link.setAutoMode(false);
+    expect(link.autoMode, isFalse);
+    expect(transport.commands.last, 'M');
+
+    // Leaving auto mode makes the pad usable again.
+    link.hold('L');
+    expect(transport.commands.last, 'L');
   });
 
   test('a link loss clears the front module state', () async {
     await link.connect(robot);
+    link.setRelay(true);
     link.setFrontModule(true);
     expect(link.frontModuleOn, isTrue);
 

@@ -57,13 +57,18 @@ class RobotLink extends ChangeNotifier {
   late final StreamSubscription<String> _linkLostSub;
   late final StreamSubscription<String> _messageSub;
 
-  /// How much one speed step moves the slider, and how fast a held speed
-  /// button repeats. Holding for ~1 s crosses the full range.
-  static const int speedStep = 10;
+  /// How much one speed step moves the slider (1 percentage point), and how
+  /// fast a held speed button repeats.
+  static const double speedStep = 1.0;
   static const Duration speedRepeatInterval = Duration(milliseconds: 150);
 
-  static const int speedMin = 0;
-  static const int speedMax = 100;
+  static const double speedMin = 0;
+  static const double speedMax = 100;
+
+  /// Speeds are tracked as integer tenths of a percent so the firmware's
+  /// decimal speed format never accumulates floating-point drift.
+  static const int _speedTenthsPerPercent = 10;
+  static const int _speedMaxTenths = 1000;
 
   Timer? _keepAlive;
   Timer? _frontKeepAlive;
@@ -73,8 +78,8 @@ class RobotLink extends ChangeNotifier {
   String _lastMessage = '';
   String? _deviceName;
 
-  int _frontSpeed = 100;
-  int _rearSpeed = 50;
+  int _frontSpeedTenths = 100 * _speedTenthsPerPercent;
+  int _rearSpeedTenths = 60 * _speedTenthsPerPercent;
   bool _autoMode = false;
   bool _relayOn = false;
   bool _frontModuleOn = false;
@@ -84,10 +89,10 @@ class RobotLink extends ChangeNotifier {
   RobotLinkState get state => _state;
 
   /// Speed of the front module (L298N #1), 0-100 %.
-  int get frontSpeed => _frontSpeed;
+  double get frontSpeed => _frontSpeedTenths / _speedTenthsPerPercent;
 
   /// Speed of the rear module (L298N #2), 0-100 %.
-  int get rearSpeed => _rearSpeed;
+  double get rearSpeed => _rearSpeedTenths / _speedTenthsPerPercent;
 
   /// True while the ESP32 has handed the wheels to the Raspberry Pi over UART.
   bool get autoMode => _autoMode;
@@ -146,8 +151,8 @@ class RobotLink extends ChangeNotifier {
       _setState(RobotLinkState.connected);
       // Push the current speed sliders to the firmware: the firmware has its
       // own boot defaults, but the value on screen is the truth.
-      _write('f$_frontSpeed');
-      _write('r$_rearSpeed');
+      _write('f${_formatSpeed(_frontSpeedTenths)}');
+      _write('r${_formatSpeed(_rearSpeedTenths)}');
     } on Object catch (error) {
       _stopKeepAlive();
       _stopFrontKeepAlive();
@@ -177,9 +182,10 @@ class RobotLink extends ChangeNotifier {
   }
 
   /// Sends [command] and keeps resending it until [release] is called.
-  /// Safe to call repeatedly with the same command.
+  /// Safe to call repeatedly with the same command. Inert until the relay is
+  /// armed: the relay is the master safety switch for every other control.
   void hold(String command) {
-    if (!isConnected || _autoMode || _heldCommand == command) {
+    if (!isConnected || !_relayOn || _autoMode || _heldCommand == command) {
       return;
     }
     _heldCommand = command;
@@ -205,17 +211,18 @@ class RobotLink extends ChangeNotifier {
 
   /// Starts a held speed change: fires once at once, then repeats on a timer so
   /// the value ramps while the button is down. [front] picks module #1; the
-  /// opposite module is untouched. No-op when disconnected or already at the
-  /// limit.
-  void holdSpeed({required bool front, required int delta}) {
-    if (!isConnected) {
+  /// opposite module is untouched. No-op when disconnected, relay off, auto
+  /// mode on, or already at the limit.
+  void holdSpeed({required bool front, required double delta}) {
+    if (!isConnected || !_relayOn || _autoMode) {
       return;
     }
-    _changeSpeed(front: front, delta: delta);
+    final deltaTenths = (delta * _speedTenthsPerPercent).round();
+    _changeSpeed(front: front, deltaTenths: deltaTenths);
     _speedRepeat?.cancel();
     _speedRepeat = Timer.periodic(
       speedRepeatInterval,
-      (_) => _changeSpeed(front: front, delta: delta),
+      (_) => _changeSpeed(front: front, deltaTenths: deltaTenths),
     );
   }
 
@@ -223,15 +230,24 @@ class RobotLink extends ChangeNotifier {
   void releaseSpeed() => _stopSpeedRepeat();
 
   /// Arms or disarms the Raspberry-Pi auto driver. The firmware ignores drive
-  /// commands while auto is on, so any held direction is dropped here too. The
-  /// L298N #1 suction brush is left alone: it is not a drive and the operator
-  /// may want it running while the Pi steers.
+  /// commands while auto is on, so any held direction is dropped here too.
+  /// Every pad key is disabled while auto is armed, so a held speed ramp and
+  /// the manual suction brush state are cleared as well: `dk2_4.py` owns the
+  /// suction brush over USB while it is driving.
   void setAutoMode(bool value) {
-    if (!isConnected || value == _autoMode) {
+    if (!isConnected || !_relayOn || value == _autoMode) {
       return;
     }
     _stopKeepAlive();
+    _stopSpeedRepeat();
     _heldCommand = null;
+    if (value) {
+      _stopFrontKeepAlive();
+      if (_frontModuleOn) {
+        _frontModuleOn = false;
+        _write('G0');
+      }
+    }
     _autoMode = value;
     _write(value ? 'A' : 'M');
     notifyListeners();
@@ -240,9 +256,9 @@ class RobotLink extends ChangeNotifier {
   /// Toggles L298N #1, the suction brush. Written as an absolute `G1`/`G0`,
   /// never a toggle, and `G1` is resent on the keep-alive cadence while on so
   /// the firmware watchdog does not stop the module after 600 ms of silence.
-  /// It stays available in auto mode because it is not part of the drive.
+  /// Disabled in auto mode because the Pi driver controls the brush itself.
   void setFrontModule(bool on) {
-    if (!isConnected || on == _frontModuleOn) {
+    if (!isConnected || !_relayOn || _autoMode || on == _frontModuleOn) {
       return;
     }
     _setFrontModule(on);
@@ -252,33 +268,58 @@ class RobotLink extends ChangeNotifier {
   /// Opens or closes the relay on GPIO 32. Written as an absolute `Y1`/`Y0`
   /// (never a toggle) so the button's lit state and the pin cannot drift after
   /// a reconnect. No-op when disconnected or already in the requested state.
+  ///
+  /// The relay is the master safety switch for the rest of the controls: while
+  /// it is open, drive/speed/suction/auto are refused. Opening it also drops a
+  /// held direction, disarms auto and stops the suction brush so the firmware
+  /// and the UI cannot come back armed after the relay is closed again.
   void setRelay(bool on) {
     if (!isConnected || on == _relayOn) {
       return;
+    }
+    if (!on) {
+      _stopKeepAlive();
+      _stopSpeedRepeat();
+      if (_heldCommand != null) {
+        _heldCommand = null;
+        _write('S');
+      }
+      if (_autoMode) {
+        _autoMode = false;
+        _write('M');
+      }
+      if (_frontModuleOn) {
+        _frontModuleOn = false;
+        _write('G0');
+      }
+      _stopFrontKeepAlive();
     }
     _relayOn = on;
     _write(on ? 'Y1' : 'Y0');
     notifyListeners();
   }
 
-  void _changeSpeed({required bool front, required int delta}) {
-    final next = ((front ? _frontSpeed : _rearSpeed) + delta).clamp(
-      speedMin,
-      speedMax,
-    );
-    if (front) {
-      if (next == _frontSpeed) {
-        return;
-      }
-      _frontSpeed = next;
-    } else {
-      if (next == _rearSpeed) {
-        return;
-      }
-      _rearSpeed = next;
+  void _changeSpeed({required bool front, required int deltaTenths}) {
+    final current = front ? _frontSpeedTenths : _rearSpeedTenths;
+    final next = (current + deltaTenths).clamp(0, _speedMaxTenths);
+    if (next == current) {
+      return;
     }
-    _write('${front ? 'f' : 'r'}$next');
+    if (front) {
+      _frontSpeedTenths = next;
+    } else {
+      _rearSpeedTenths = next;
+    }
+    _write('${front ? 'f' : 'r'}${_formatSpeed(next)}');
     notifyListeners();
+  }
+
+  /// Wire format for speeds: whole percents stay integers ("f100", "r60").
+  /// The firmware also parses a decimal form ("r60.1"), unused by the app.
+  static String _formatSpeed(int tenths) {
+    final whole = tenths ~/ _speedTenthsPerPercent;
+    final fraction = tenths % _speedTenthsPerPercent;
+    return fraction == 0 ? '$whole' : '$whole.$fraction';
   }
 
   void _setFrontModule(bool on) {

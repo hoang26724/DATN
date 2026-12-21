@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'robot_link.dart';
@@ -7,6 +7,9 @@ import 'robot_link.dart';
 /// reads as a physical key going down rather than just a colour change.
 const double _pressSink = 4;
 const Duration _pressAnimation = Duration(milliseconds: 80);
+
+/// How faded a pad key looks while it is disabled (disconnected or relay off).
+const double _disabledOpacity = 0.35;
 
 /// One hold-to-move direction button.
 ///
@@ -222,33 +225,36 @@ class PadToggleButton extends StatelessWidget {
         ? scheme.onTertiary
         : scheme.onSurface;
 
-    return Semantics(
-      button: true,
-      toggled: active,
-      label: label,
-      child: Material(
-        color: fill,
-        borderRadius: BorderRadius.circular(size * 0.26),
-        child: InkWell(
+    return Opacity(
+      opacity: enabled ? 1 : _disabledOpacity,
+      child: Semantics(
+        button: true,
+        toggled: active,
+        label: label,
+        child: Material(
+          color: fill,
           borderRadius: BorderRadius.circular(size * 0.26),
-          onTap: enabled ? onPressed : null,
-          child: SizedBox(
-            width: size,
-            height: size,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, size: size * 0.34, color: foreground),
-                const SizedBox(height: 2),
-                Text(
-                  'Hút',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: foreground,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(size * 0.26),
+            onTap: enabled ? onPressed : null,
+            child: SizedBox(
+              width: size,
+              height: size,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: size * 0.34, color: foreground),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Hút',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: foreground,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -284,27 +290,30 @@ class _PadSurface extends StatelessWidget {
         ? Color.lerp(scheme.primary, Colors.white, 0.18)!
         : scheme.surfaceContainerHigh;
 
-    return AnimatedContainer(
-      duration: _pressAnimation,
-      transform: Matrix4.translationValues(0, pressed ? _pressSink : 0, 0),
-      transformAlignment: Alignment.center,
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(size * 0.26),
-        boxShadow: raised
-            ? [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.5),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
-                ),
-              ]
-            : null,
+    return Opacity(
+      opacity: enabled ? 1 : _disabledOpacity,
+      child: AnimatedContainer(
+        duration: _pressAnimation,
+        transform: Matrix4.translationValues(0, pressed ? _pressSink : 0, 0),
+        transformAlignment: Alignment.center,
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: fill,
+          borderRadius: BorderRadius.circular(size * 0.26),
+          boxShadow: raised
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.5),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : null,
+        ),
+        alignment: Alignment.center,
+        child: child,
       ),
-      alignment: Alignment.center,
-      child: child,
     );
   }
 }

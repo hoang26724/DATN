@@ -2,12 +2,14 @@ import 'package:app_control_robot/bluetooth_transport.dart';
 import 'package:app_control_robot/camera_panel.dart';
 import 'package:app_control_robot/gamepad_controls.dart';
 import 'package:app_control_robot/main.dart';
+import 'package:app_control_robot/pi_auto_link.dart';
 import 'package:app_control_robot/pi_camera_link.dart';
 import 'package:app_control_robot/pi_camera_transport.dart';
 import 'package:app_control_robot/robot_link.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'pi_auto_test.dart' show FakePiAutoTransport;
 import 'pi_camera_test.dart' show FakePiCameraTransport;
 import 'robot_link_test.dart' show FakeTransport;
 
@@ -31,6 +33,8 @@ void main() {
   late RobotLink link;
   late FakePiCameraTransport pi;
   late PiCameraLink camera;
+  late FakePiAutoTransport piAutoTransport;
+  late PiAutoLink piAuto;
 
   /// Widget tests fake timers but not the wall clock, so the feed gets one it can
   /// be driven with. [advanceClock] is what makes the stall watchdog fire.
@@ -40,6 +44,11 @@ void main() {
     transport = FakeTransport();
     link = RobotLink(transport);
     pi = FakePiCameraTransport();
+    piAutoTransport = FakePiAutoTransport();
+    piAuto = PiAutoLink(
+      piAutoTransport,
+      pollInterval: const Duration(minutes: 1),
+    );
     now = DateTime(2026);
     camera = PiCameraLink(
       pi,
@@ -54,6 +63,7 @@ void main() {
 
   tearDown(() async {
     camera.dispose();
+    piAuto.dispose();
     link.dispose();
     await pi.close();
     await transport.close();
@@ -83,6 +93,7 @@ void main() {
   void testPad(String description, WidgetTesterCallback body) {
     testWidgets(description, (tester) async {
       await body(tester);
+      await piAuto.stop();
       await camera.stop();
       await tester.pump();
     });
@@ -90,7 +101,7 @@ void main() {
 
   Future<void> pumpPage(WidgetTester tester) => tester.pumpWidget(
     MaterialApp(
-      home: ControlPage(link: link, camera: camera),
+      home: ControlPage(link: link, camera: camera, auto: piAuto),
     ),
   );
 
@@ -206,8 +217,84 @@ void main() {
     }
   });
 
+  testPad(
+    'relay is enabled only after connecting and arms the other controls',
+    (tester) async {
+      await pumpPage(tester);
+
+      final relayOff = find.widgetWithText(FilledButton, 'Relay');
+      final auto = find.widgetWithText(FilledButton, 'Tự động');
+      expect(tester.widget<FilledButton>(relayOff).onPressed, isNull);
+      expect(tester.widget<FilledButton>(auto).onPressed, isNull);
+      expect(_arrowFor(tester, 'F').enabled, isFalse);
+
+      await link.connect(robot);
+      await tester.pump();
+
+      // Connected: the relay becomes pressable, everything else still waits.
+      expect(tester.widget<FilledButton>(relayOff).onPressed, isNotNull);
+      expect(tester.widget<FilledButton>(auto).onPressed, isNull);
+      expect(_arrowFor(tester, 'F').enabled, isFalse);
+      expect(
+        tester.widget<PadToggleButton>(find.byType(PadToggleButton)).enabled,
+        isFalse,
+      );
+      expect(
+        tester.widget<SpeedButton>(find.byType(SpeedButton).first).enabled,
+        isFalse,
+      );
+
+      await tester.tap(relayOff);
+      await tester.pump();
+
+      // Relay on: auto and every pad key come alive.
+      expect(link.relayOn, isTrue);
+      expect(find.text('Relay bật'), findsOneWidget);
+      expect(tester.widget<FilledButton>(auto).onPressed, isNotNull);
+      for (final command in ['F', 'B', 'L', 'R']) {
+        expect(_arrowFor(tester, command).enabled, isTrue, reason: command);
+      }
+      expect(
+        tester.widget<PadToggleButton>(find.byType(PadToggleButton)).enabled,
+        isTrue,
+      );
+      for (final speed in tester.widgetList<SpeedButton>(
+        find.byType(SpeedButton),
+      )) {
+        expect(speed.enabled, isTrue);
+      }
+
+      // Relay off again: everything except relay and disconnect goes dead.
+      await tester.tap(find.widgetWithText(FilledButton, 'Relay bật'));
+      await tester.pump();
+      expect(link.relayOn, isFalse);
+      expect(tester.widget<FilledButton>(auto).onPressed, isNull);
+      for (final command in ['F', 'B', 'L', 'R']) {
+        expect(_arrowFor(tester, command).enabled, isFalse, reason: command);
+      }
+    },
+  );
+
+  testPad('disabled pad keys are faded', (tester) async {
+    await pumpPage(tester);
+
+    final forward = find.byWidgetPredicate(
+      (widget) => widget is DirectionButton && widget.command == 'F',
+    );
+    Opacity padOpacity() => tester.widget<Opacity>(
+      find.descendant(of: forward, matching: find.byType(Opacity)),
+    );
+    expect(padOpacity().opacity, lessThan(1));
+
+    await link.connect(robot);
+    link.setRelay(true);
+    await tester.pump();
+    expect(padOpacity().opacity, 1);
+  });
+
   testPad('holding an arrow reports press then release', (tester) async {
     await link.connect(robot);
+    link.setRelay(true);
     await pumpPage(tester);
 
     final forward = find.byWidgetPredicate(
@@ -216,8 +303,8 @@ void main() {
     final gesture = await tester.startGesture(tester.getCenter(forward));
     await tester.pump();
 
-    // The first two writes are the connect-time f100/r50 speed preamble.
-    expect(transport.commands.sublist(2), ['F']);
+    // The first writes are the connect-time f100/r60 speed preamble and Y1.
+    expect(transport.commands.sublist(3), ['F']);
     expect(link.activeCommand, 'F');
 
     await gesture.up();
@@ -229,6 +316,7 @@ void main() {
 
   testPad('a cancelled gesture still stops the robot', (tester) async {
     await link.connect(robot);
+    link.setRelay(true);
     await pumpPage(tester);
 
     final left = find.byWidgetPredicate(
@@ -236,7 +324,7 @@ void main() {
     );
     final gesture = await tester.startGesture(tester.getCenter(left));
     await tester.pump();
-    expect(transport.commands.sublist(2), ['L']);
+    expect(transport.commands.sublist(3), ['L']);
 
     // Dragging off the arm must not leave the motors running.
     await gesture.cancel();
@@ -261,7 +349,7 @@ void main() {
   testPad('the link lamp starts disconnected', (tester) async {
     await pumpPage(tester);
 
-    expect(find.text('ROBOT PICKLEBALL'), findsOneWidget);
+    expect(find.text('ControlPickleball'), findsOneWidget);
     expect(find.text('Chưa kết nối'), findsOneWidget);
     expect(find.text('Đã kết nối'), findsNothing);
     expect(find.text('Kết nối'), findsOneWidget);
@@ -272,7 +360,7 @@ void main() {
     );
   });
 
-  testPad('connecting shows only the status and enables the pad', (
+  testPad('connecting shows only the status and arms the relay', (
     tester,
   ) async {
     await link.connect(robot);
@@ -285,13 +373,21 @@ void main() {
     expect(find.text('Đã kết nối'), findsOneWidget);
     expect(find.text('Ngắt'), findsOneWidget);
     expect(find.byIcon(Icons.bluetooth_disabled), findsOneWidget);
+    // The relay is the only control unlocked by the link; the pad still waits.
+    expect(
+      tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Relay'))
+          .onPressed,
+      isNotNull,
+    );
     for (final command in ['F', 'B', 'L', 'R']) {
-      expect(_arrowFor(tester, command).enabled, isTrue, reason: command);
+      expect(_arrowFor(tester, command).enabled, isFalse, reason: command);
     }
   });
 
   testPad('a link loss is surfaced and blocks driving again', (tester) async {
     await link.connect(robot);
+    link.setRelay(true);
     await pumpPage(tester);
 
     transport.dropLink('Robot đã ngắt kết nối.');
@@ -302,6 +398,12 @@ void main() {
     expect(find.text('Robot đã ngắt kết nối.'), findsNothing);
     expect(find.text('Chưa kết nối'), findsOneWidget);
     expect(_arrowFor(tester, 'F').enabled, isFalse);
+    expect(
+      tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Relay'))
+          .onPressed,
+      isNull,
+    );
   });
 
   testPad('the strip carries no bluetooth how-to', (tester) async {
@@ -332,10 +434,198 @@ void main() {
     expect(find.text('TỰ ĐỘNG'), findsNothing);
   });
 
+  testPad('auto locks and fades every pad key and runs dk2_4.py on the Pi', (
+    tester,
+  ) async {
+    await link.connect(robot);
+    link.setRelay(true);
+    await pumpPage(tester);
+    await tester.pump();
+
+    final autoButton = find.widgetWithText(FilledButton, 'Tự động');
+    expect(tester.widget<FilledButton>(autoButton).onPressed, isNotNull);
+    final opensBefore = pi.opens;
+
+    await tester.tap(autoButton);
+    await tester.pump();
+    await tester.pump();
+    await tester.pump();
+
+    expect(piAutoTransport.requests, [true]);
+    expect(link.autoMode, isTrue);
+    expect(transport.commands.last, 'A');
+    expect(find.text('AUTO'), findsOneWidget);
+    // The script swap drops the old MJPEG socket, so the app reconnects.
+    expect(pi.opens, greaterThan(opensBefore));
+
+    // Every key on the pad is dead and faded while auto is active.
+    for (final command in ['F', 'B', 'L', 'R']) {
+      expect(_arrowFor(tester, command).enabled, isFalse, reason: command);
+    }
+    for (final speed in tester.widgetList<SpeedButton>(
+      find.byType(SpeedButton),
+    )) {
+      expect(speed.enabled, isFalse);
+    }
+    expect(
+      tester.widget<PadToggleButton>(find.byType(PadToggleButton)).enabled,
+      isFalse,
+    );
+    final forward = find.byWidgetPredicate(
+      (widget) => widget is DirectionButton && widget.command == 'F',
+    );
+    final opacity = tester.widget<Opacity>(
+      find.descendant(of: forward, matching: find.byType(Opacity)),
+    );
+    expect(opacity.opacity, lessThan(1));
+
+    await tester.tap(autoButton);
+    await tester.pump();
+    await tester.pump();
+
+    expect(piAutoTransport.requests, [true, false]);
+    expect(link.autoMode, isFalse);
+    expect(transport.commands.last, 'M');
+    expect(find.text('AUTO'), findsNothing);
+    for (final command in ['F', 'B', 'L', 'R']) {
+      expect(_arrowFor(tester, command).enabled, isTrue, reason: command);
+    }
+    for (final speed in tester.widgetList<SpeedButton>(
+      find.byType(SpeedButton),
+    )) {
+      expect(speed.enabled, isTrue);
+    }
+    expect(
+      tester.widget<PadToggleButton>(find.byType(PadToggleButton)).enabled,
+      isTrue,
+    );
+  });
+
+  testPad('a Pi already running dk2_4.py locks the pad and syncs both ways', (
+    tester,
+  ) async {
+    piAutoTransport.auto = true;
+    await link.connect(robot);
+    link.setRelay(true);
+    await pumpPage(tester);
+    await tester.pump();
+
+    expect(link.autoMode, isTrue);
+    expect(transport.commands.last, 'A');
+    expect(find.text('AUTO'), findsOneWidget);
+    for (final command in ['F', 'B', 'L', 'R']) {
+      expect(_arrowFor(tester, command).enabled, isFalse, reason: command);
+    }
+    for (final speed in tester.widgetList<SpeedButton>(
+      find.byType(SpeedButton),
+    )) {
+      expect(speed.enabled, isFalse);
+    }
+    expect(
+      tester.widget<PadToggleButton>(find.byType(PadToggleButton)).enabled,
+      isFalse,
+    );
+
+    // Stopping auto on the Pi side (camera.py running again) unlocks the pad
+    // on the next poll.
+    piAutoTransport.auto = false;
+    await piAuto.refresh();
+    await tester.pump();
+
+    expect(link.autoMode, isFalse);
+    expect(transport.commands.last, 'M');
+    expect(find.text('AUTO'), findsNothing);
+    expect(_arrowFor(tester, 'F').enabled, isTrue);
+  });
+
+  testPad('a failed Pi auto toggle shows an error and leaves the pad usable', (
+    tester,
+  ) async {
+    await link.connect(robot);
+    link.setRelay(true);
+    await pumpPage(tester);
+    await tester.pump();
+
+    piAutoTransport.setError = StateError('offline');
+    await tester.tap(find.widgetWithText(FilledButton, 'Tự động'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(piAutoTransport.requests, [true]);
+    expect(link.autoMode, isFalse);
+    expect(find.text('AUTO'), findsNothing);
+    expect(
+      find.text('Không đổi được chế độ tự động trên Raspberry Pi.'),
+      findsOneWidget,
+    );
+    expect(_arrowFor(tester, 'F').enabled, isTrue);
+    expect(
+      tester.widget<PadToggleButton>(find.byType(PadToggleButton)).enabled,
+      isTrue,
+    );
+  });
+
+  testPad('opening the relay stops the Pi auto script too', (tester) async {
+    await link.connect(robot);
+    link.setRelay(true);
+    await pumpPage(tester);
+    await tester.pump();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Tự động'));
+    await tester.pump();
+    await tester.pump();
+    expect(link.autoMode, isTrue);
+    expect(piAutoTransport.requests, [true]);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Relay bật'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(link.relayOn, isFalse);
+    expect(link.autoMode, isFalse);
+    expect(piAutoTransport.requests, [true, false]);
+    expect(transport.commands.last, 'Y0');
+    for (final command in ['F', 'B', 'L', 'R']) {
+      expect(_arrowFor(tester, command).enabled, isFalse, reason: command);
+    }
+  });
+
+  testPad('backgrounding stops the Pi auto script without restarting the camera', (
+    tester,
+  ) async {
+    await link.connect(robot);
+    link.setRelay(true);
+    await pumpPage(tester);
+    await tester.pump();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Tự động'));
+    await tester.pump();
+    await tester.pump();
+    expect(link.autoMode, isTrue);
+    expect(piAutoTransport.requests, [true]);
+    final opensBefore = pi.opens;
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    await tester.pump();
+
+    expect(piAutoTransport.requests, [true, false]);
+    expect(link.autoMode, isFalse);
+    // The Pi switching scripts must not wake the camera while backgrounded.
+    expect(pi.opens, opensBefore);
+    expect(camera.status, PiCameraStatus.idle);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(camera.status, PiCameraStatus.connecting);
+    expect(pi.opens, greaterThan(opensBefore));
+  });
+
   testPad('the middle key toggles the suction brush with an absolute G1/G0', (
     tester,
   ) async {
     await link.connect(robot);
+    link.setRelay(true);
     await pumpPage(tester);
 
     await tester.tap(find.byType(PadToggleButton));
@@ -351,6 +641,7 @@ void main() {
 
   testPad('the corner keys ramp their own module', (tester) async {
     await link.connect(robot);
+    link.setRelay(true);
     await pumpPage(tester);
 
     Finder speedKey(int module, IconData icon) => find.byWidgetPredicate(
@@ -368,13 +659,13 @@ void main() {
       await tester.pump();
     }
 
-    await ramp(speedKey(1, Icons.remove), 'f90');
-    await ramp(speedKey(2, Icons.remove), 'r40');
+    await ramp(speedKey(1, Icons.remove), 'f99');
+    await ramp(speedKey(2, Icons.remove), 'r59');
     await ramp(speedKey(1, Icons.add), 'f100');
-    await ramp(speedKey(2, Icons.add), 'r50');
+    await ramp(speedKey(2, Icons.add), 'r60');
 
     expect(link.frontSpeed, 100);
-    expect(link.rearSpeed, 50);
+    expect(link.rearSpeed, 60);
   });
 
   testPad('the device sheet says so when nothing is paired', (tester) async {
@@ -424,17 +715,20 @@ void main() {
     expect(_arrowFor(tester, 'F').enabled, isFalse);
   });
 
-  testPad('the panel shows the Pi counts once stats arrive', (tester) async {
+  testPad('the panel shows the Pi counts without an FPS counter', (
+    tester,
+  ) async {
     pi.stats = const PiCameraStats(persons: 2, pickleballs: 4, fps: 11.5);
     await pumpPage(tester);
 
     await tester.pump(const Duration(milliseconds: 60));
 
-    // FPS is the only number burned into the picture...
-    expect(find.text('FPS: '), findsOneWidget);
-    expect(find.text('11.5'), findsOneWidget);
-    // ...while the person and pickleball counts sit below the frame, in the
-    // strip between the camera and the pad.
+    // The FPS display was removed at the user's request; /stats still carries
+    // the field for compatibility, but the app never paints it.
+    expect(find.textContaining('FPS'), findsNothing);
+    expect(find.text('11.5'), findsNothing);
+    // The person and pickleball counts still sit below the frame, in the strip
+    // between the camera and the pad.
     expect(find.text('Người'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
     expect(find.text('Bóng'), findsOneWidget);
@@ -445,7 +739,7 @@ void main() {
     await pumpPage(tester);
 
     expect(find.text('100%'), findsOneWidget);
-    expect(find.text('50%'), findsOneWidget);
+    expect(find.text('60%'), findsOneWidget);
     expect(find.text('Tốc độ hút'), findsOneWidget);
     expect(find.text('Tốc độ chạy'), findsOneWidget);
   });

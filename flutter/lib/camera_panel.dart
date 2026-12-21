@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pi_camera_link.dart';
 
@@ -15,8 +15,8 @@ import 'pi_camera_link.dart';
 /// Three ways out of a broken feed, in the order the user reaches for them:
 /// tap the picture to reload, which is the single "reload the image"
 /// affordance; the reconnect button in the middle appears on its own whenever
-/// the link says it needs one. The panel carries no buttons of its own — the
-/// strip above it owns those (Bluetooth, relay).
+/// the link says it needs one. The panel carries no buttons or FPS counter of
+/// its own — the strip above it owns the controls (Bluetooth, relay, auto).
 class CameraPanel extends StatefulWidget {
   const CameraPanel({
     required this.feed,
@@ -127,7 +127,6 @@ class _CameraPanelState extends State<CameraPanel> {
           fit: StackFit.expand,
           children: [
             _picture(feed),
-            if (feed.stats != null) _statsOverlay(context, feed),
             _statusOverlay(context, feed),
           ],
         ),
@@ -147,58 +146,6 @@ class _CameraPanelState extends State<CameraPanel> {
       behavior: HitTestBehavior.opaque,
       onTap: _reload,
       child: CustomPaint(painter: _FramePainter(image)),
-    );
-  }
-
-  /// Only the FPS is drawn on the picture. The person and pickleball counts
-  /// live below the frame (see the stats strip in `ControlPage`), where they
-  /// stay readable without covering the video.
-  Widget _statsOverlay(BuildContext context, PiCameraLink feed) {
-    final theme = Theme.of(context);
-    final stats = feed.stats;
-    if (stats == null) {
-      return const SizedBox.shrink();
-    }
-    final stale = !feed.statsFresh;
-    final value = stale ? '--' : stats.fps.toStringAsFixed(1);
-
-    return Positioned(
-      top: 8,
-      left: 8,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF5EE7F7),
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                'FPS: ',
-                style: theme.textTheme.labelSmall?.copyWith(color: Colors.white70),
-              ),
-              Text(
-                value,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 

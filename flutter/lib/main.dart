@@ -1,10 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'bluetooth_transport.dart';
 import 'camera_panel.dart';
 import 'gamepad_controls.dart';
+import 'pi_auto_link.dart';
+import 'pi_auto_transport.dart';
 import 'pi_camera_link.dart';
 import 'pi_camera_transport.dart';
 import 'robot_link.dart';
@@ -19,7 +21,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Robot Controller',
+      title: 'ControlPickleball',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         // Console look: dark shell, one accent colour, rounded everything.
@@ -35,7 +37,7 @@ class MyApp extends StatelessWidget {
 }
 
 class ControlPage extends StatefulWidget {
-  const ControlPage({super.key, this.link, this.camera});
+  const ControlPage({super.key, this.link, this.camera, this.auto});
 
   /// Injected by tests so the UI can be driven against a fake radio. The app
   /// itself leaves it null and gets a real [MethodChannelTransport].
@@ -44,6 +46,10 @@ class ControlPage extends StatefulWidget {
   /// Injected by tests so the camera panel never opens a socket. The app itself
   /// leaves it null and gets a real [HttpPiCameraTransport] to the Pi.
   final PiCameraLink? camera;
+
+  /// Injected by tests so auto-mode WiFi control never touches the Pi. The app
+  /// itself leaves it null and gets a real [HttpPiAutoTransport].
+  final PiAutoLink? auto;
 
   @override
   State<ControlPage> createState() => _ControlPageState();
@@ -62,11 +68,22 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
       widget.link ?? RobotLink(MethodChannelTransport());
   late final PiCameraLink _camera =
       widget.camera ?? PiCameraLink(HttpPiCameraTransport());
+  late final PiAutoLink _piAuto =
+      widget.auto ?? PiAutoLink(HttpPiAutoTransport());
+
+  /// Last seen connectivity/relay/auto values, used to notice transitions that
+  /// must also stop the Pi driver or reconnect the camera stream.
+  bool _lastConnected = false;
+  bool _lastRelayOn = false;
+  bool? _lastPiAuto;
+  bool? _lastPiReachable;
+  bool _foreground = true;
 
   /// Only dispose what this page created. An injected one belongs to whoever
   /// made it — tests reuse it across cases.
   bool get _ownsLink => widget.link == null;
   bool get _ownsCamera => widget.camera == null;
+  bool get _ownsAuto => widget.auto == null;
 
   @override
   void initState() {
@@ -74,18 +91,24 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _link.addListener(_onChanged);
     _camera.addListener(_onChanged);
+    _piAuto.addListener(_onPiAutoChanged);
     unawaited(_camera.start());
+    unawaited(_piAuto.start());
   }
 
   @override
   void dispose() {
     _link.removeListener(_onChanged);
     _camera.removeListener(_onChanged);
+    _piAuto.removeListener(_onPiAutoChanged);
     if (_ownsLink) {
       _link.dispose();
     }
     if (_ownsCamera) {
       _camera.dispose();
+    }
+    if (_ownsAuto) {
+      _piAuto.dispose();
     }
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -96,34 +119,116 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
     // Backgrounding, locking the screen, or a call must never leave the
     // motors running.
     if (state != AppLifecycleState.resumed) {
+      _foreground = false;
+      // Stop the Pi driver first so the RobotLink notification below cannot
+      // re-arm auto from the still-true Pi state.
+      _stopPiAutoIfActive();
       _link.release();
       _link.releaseSpeed();
       _link.setFrontModule(false);
+      _link.setAutoMode(false);
       // An Android socket that was parked while the app was away comes back
       // wedged more often than not, and a wedged MJPEG socket looks exactly
       // like a frozen picture. Drop it and open a fresh one on resume.
       unawaited(_camera.stop());
       return;
     }
+    _foreground = true;
     unawaited(_camera.start());
   }
 
   void _onChanged() {
+    final connected = _link.isConnected;
+    final relayOn = _link.relayOn;
+    // Opening the relay or losing the Bluetooth link must also stop the Pi
+    // driver: otherwise dk2_4.py would keep driving over USB with the app's
+    // safety switch open.
+    if ((_lastConnected && !connected) || (_lastRelayOn && !relayOn)) {
+      _stopPiAutoIfActive();
+    }
+    _lastConnected = connected;
+    _lastRelayOn = relayOn;
+    _syncAutoMode();
     if (mounted) {
       setState(() {});
     }
+  }
+
+  void _onPiAutoChanged() {
+    final reachable = _piAuto.reachable;
+    final piAuto = reachable ? _piAuto.auto : null;
+    if (piAuto != null) {
+      final changed = _lastPiAuto != null && _lastPiAuto != piAuto;
+      final cameBack = _lastPiReachable == false;
+      if ((changed || cameBack) && _foreground) {
+        // Port 8000 is now served by the other script (or the Pi came back),
+        // so the old MJPEG socket is gone. Reconnect to the new stream. While
+        // backgrounded the camera stays stopped and restarts on resume.
+        unawaited(_camera.reload());
+      }
+      _lastPiAuto = piAuto;
+    }
+    _lastPiReachable = reachable;
+    _syncAutoMode();
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  /// Keeps RobotLink's auto gate in step with the Pi's `/auto` state. Only
+  /// syncs while the Pi is reachable, connected and the relay is armed.
+  void _syncAutoMode() {
+    if (!_piAuto.reachable || _piAuto.busy) {
+      return;
+    }
+    if (!_link.isConnected || !_link.relayOn) {
+      return;
+    }
+    if (_link.autoMode == _piAuto.auto) {
+      return;
+    }
+    _link.setAutoMode(_piAuto.auto);
+  }
+
+  void _stopPiAutoIfActive() {
+    // Use the last known auto state even if the last poll failed: a single
+    // dropped GET must not leave dk2_4.py driving after the relay opens.
+    if (!_piAuto.auto || _piAuto.busy) {
+      return;
+    }
+    unawaited(_piAuto.setAuto(false));
   }
 
   void _press(String command) => _link.hold(command);
 
   void _release() => _link.release();
 
-  void _holdSpeed({required bool front, required int delta}) =>
+  void _holdSpeed({required bool front, required double delta}) =>
       _link.holdSpeed(front: front, delta: delta);
 
   void _releaseSpeed() => _link.releaseSpeed();
 
-  void _toggleAuto() => _link.setAutoMode(!_link.autoMode);
+  void _toggleAuto() {
+    unawaited(_toggleAutoAsync());
+  }
+
+  Future<void> _toggleAutoAsync() async {
+    if (_piAuto.busy) {
+      return;
+    }
+    final auto = _link.autoMode || (_piAuto.reachable && _piAuto.auto);
+    final desired = !auto;
+    final ok = await _piAuto.setAuto(desired);
+    if (!mounted || !ok) {
+      return;
+    }
+    // The listener already synced RobotLink and reloaded the camera. If the
+    // relay/link was opened while the switch was in flight, undo it so the Pi
+    // is not left driving on its own.
+    if (desired && (!_link.isConnected || !_link.relayOn)) {
+      await _piAuto.setAuto(false);
+    }
+  }
 
   void _toggleFrontModule() => _link.setFrontModule(!_link.frontModuleOn);
 
@@ -151,11 +256,16 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final connected = _link.isConnected;
-    final auto = _link.autoMode;
+    final auto =
+        _link.autoMode || (_piAuto.reachable && _piAuto.auto);
+    final autoBusy = _piAuto.busy;
+    final error = _link.lastError.isNotEmpty
+        ? _link.lastError
+        : _piAuto.message;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ROBOT PICKLEBALL'),
+        title: const Text('ControlPickleball'),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -175,8 +285,9 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
             _ConnectionStrip(
               connected: connected,
               connecting: _link.state == RobotLinkState.connecting,
-              error: _link.lastError,
+              error: error,
               auto: auto,
+              autoBusy: autoBusy,
               relayOn: _link.relayOn,
               onToggleAuto: _toggleAuto,
               onToggleRelay: _toggleRelay,
@@ -223,8 +334,7 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
                     width: _dialWidth,
                     height: _dialHeight,
                     child: _PadGrid(
-                      enabled: connected,
-                      auto: auto,
+                      enabled: connected && _link.relayOn && !auto,
                       frontModuleOn: _link.frontModuleOn,
                       onPress: _press,
                       onRelease: _release,
@@ -258,11 +368,10 @@ class _ControlPageState extends State<ControlPage> with WidgetsBindingObserver {
 ///
 /// The four direction keys are hold-to-drive; the corner keys are hold-to-ramp;
 /// the middle key is a tap that toggles L298N #1 (the suction brush). Auto mode
-/// lives in the top strip.
+/// lives in the top strip and disables every key on this pad.
 class _PadGrid extends StatelessWidget {
   const _PadGrid({
     required this.enabled,
-    required this.auto,
     required this.frontModuleOn,
     required this.onPress,
     required this.onRelease,
@@ -272,11 +381,10 @@ class _PadGrid extends StatelessWidget {
   });
 
   final bool enabled;
-  final bool auto;
   final bool frontModuleOn;
   final ValueChanged<String> onPress;
   final VoidCallback onRelease;
-  final void Function({required bool front, required int delta}) onSpeed;
+  final void Function({required bool front, required double delta}) onSpeed;
   final VoidCallback onSpeedRelease;
   final VoidCallback onToggleFrontModule;
 
@@ -284,9 +392,6 @@ class _PadGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     const button = _ControlPageState._padButtonSize;
     const gap = _ControlPageState._padGap;
-    // Driving is impossible while the Pi holds the wheel, so those keys go
-    // dead in auto mode. Speed still applies, so it stays live.
-    final driveEnabled = enabled && !auto;
 
     Widget cell(Widget child) =>
         SizedBox(width: button, height: button, child: child);
@@ -322,7 +427,7 @@ class _PadGrid extends StatelessWidget {
               command: 'F',
               label: 'Tiến',
               icon: Icons.keyboard_arrow_up,
-              enabled: driveEnabled,
+              enabled: enabled,
               onPressed: onPress,
               onReleased: onRelease,
               size: button,
@@ -348,7 +453,7 @@ class _PadGrid extends StatelessWidget {
               command: 'L',
               label: 'Sang trái',
               icon: Icons.chevron_left,
-              enabled: driveEnabled,
+              enabled: enabled,
               onPressed: onPress,
               onReleased: onRelease,
               size: button,
@@ -369,7 +474,7 @@ class _PadGrid extends StatelessWidget {
               command: 'R',
               label: 'Sang phải',
               icon: Icons.chevron_right,
-              enabled: driveEnabled,
+              enabled: enabled,
               onPressed: onPress,
               onReleased: onRelease,
               size: button,
@@ -395,7 +500,7 @@ class _PadGrid extends StatelessWidget {
               command: 'B',
               label: 'Lùi',
               icon: Icons.keyboard_arrow_down,
-              enabled: driveEnabled,
+              enabled: enabled,
               onPressed: onPress,
               onReleased: onRelease,
               size: button,
@@ -434,8 +539,8 @@ class _InfoStrip extends StatelessWidget {
   final int? persons;
   final int? pickleballs;
   final bool statsFresh;
-  final int frontSpeed;
-  final int rearSpeed;
+  final double frontSpeed;
+  final double rearSpeed;
   final bool auto;
 
   @override
@@ -521,12 +626,21 @@ class _InfoStrip extends StatelessWidget {
     );
   }
 
-  Widget _speed(ThemeData theme, String label, int percent, Color color) {
+  /// Whole percents stay compact ("60%"); tenths show one Vietnamese decimal
+  /// digit ("60,1%").
+  String _percentText(double percent) {
+    final tenths = (percent * 10).round();
+    final whole = tenths ~/ 10;
+    final fraction = tenths % 10;
+    return fraction == 0 ? '$whole%' : '$whole,$fraction%';
+  }
+
+  Widget _speed(ThemeData theme, String label, double percent, Color color) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '$percent%',
+          _percentText(percent),
           style: theme.textTheme.labelMedium?.copyWith(
             color: color,
             fontWeight: FontWeight.bold,
@@ -552,6 +666,7 @@ class _ConnectionStrip extends StatelessWidget {
     required this.connecting,
     required this.error,
     required this.auto,
+    required this.autoBusy,
     required this.relayOn,
     required this.onToggleAuto,
     required this.onToggleRelay,
@@ -563,6 +678,7 @@ class _ConnectionStrip extends StatelessWidget {
   final bool connecting;
   final String error;
   final bool auto;
+  final bool autoBusy;
   final bool relayOn;
   final VoidCallback onToggleAuto;
   final VoidCallback onToggleRelay;
@@ -579,21 +695,29 @@ class _ConnectionStrip extends StatelessWidget {
       textStyle: theme.textTheme.labelSmall,
     );
 
-    // Auto: lit while the Pi owns the wheels, inert until the robot link is up.
+    // Auto: lit while the Pi owns the wheels, inert until the robot link is up
+    // and the relay is armed. The relay is the master safety switch: every
+    // other control waits for it.
+    final controlsEnabled = connected && relayOn;
     final autoButton = auto
         ? FilledButton(
-            onPressed: connecting || !connected ? null : onToggleAuto,
+            onPressed: connecting || !controlsEnabled || autoBusy
+                ? null
+                : onToggleAuto,
             style: stripStyle,
             child: const Text('Tự động'),
           )
         : FilledButton.tonal(
-            onPressed: connecting || !connected ? null : onToggleAuto,
+            onPressed: connecting || !controlsEnabled || autoBusy
+                ? null
+                : onToggleAuto,
             style: stripStyle,
             child: const Text('Tự động'),
           );
     // Relay: lit while the GPIO-32 pin is closed, inert until the robot link is
     // up. Absolute Y1/Y0 on the wire, so the label and the pin cannot drift
-    // apart after a reconnect.
+    // apart after a reconnect. While it is off the auto and pad controls stay
+    // disabled and faded.
     final relayButton = relayOn
         ? FilledButton(
             onPressed: connecting || !connected ? null : onToggleRelay,

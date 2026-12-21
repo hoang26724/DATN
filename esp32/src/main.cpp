@@ -33,8 +33,9 @@ constexpr uint8_t RL_ENB = 4;
 // GPIO 32 drives a relay module, active HIGH (HIGH = closed). It is free of
 // every motor IN line and all strapping pins. Driven by the
 // absolute commands "Y1" (on) / "Y0" (off), not a toggle, so the app's state
-// can never drift from the pin. The relay drops whenever the phone link dies,
-// same rationale as the motors.
+// can never drift from the pin. The relay drops whenever the phone link dies
+// unless the Pi is actively driving over USB (fresh USB commands keep it
+// closed), same rationale as the motors.
 constexpr uint8_t RELAY_PIN = 32;
 
 struct Channel {
@@ -72,13 +73,17 @@ constexpr size_t MOTOR_COUNT = sizeof(MOTORS) / sizeof(MOTORS[0]);
 // where the inner rear wheel is deliberately slowed).
 constexpr uint8_t PWM_CHANNELS[MOTOR_COUNT] = {0, 1, 2, 3};
 constexpr uint32_t PWM_FREQUENCY = 1000;
-constexpr uint8_t PWM_RESOLUTION = 8;
+constexpr uint8_t PWM_RESOLUTION = 10;
 constexpr uint32_t PWM_MAX_DUTY = (1u << PWM_RESOLUTION) - 1;
 
-constexpr int SPEED_MIN = 0;
-constexpr int SPEED_MAX = 100;
-constexpr int DEFAULT_FRONT_SPEED = 100;
-constexpr int DEFAULT_REAR_SPEED = 50;
+// Speeds are stored in tenths of a percent (0-1000) so the firmware can
+// accept 0.1% steps; the app currently steps by 1%. The line protocol accepts
+// whole percents ("r60") and decimals ("r60.1"); 10-bit PWM at 1 kHz resolves
+// every 0.1% step.
+constexpr int SPEED_MIN_TENTHS = 0;
+constexpr int SPEED_MAX_TENTHS = 1000;
+constexpr int DEFAULT_FRONT_SPEED_TENTHS = 1000;
+constexpr int DEFAULT_REAR_SPEED_TENTHS = 600;
 
 // ---- Bluetooth ----------------------------------------------------------
 // Classic Bluetooth (RFCOMM / SPP) peripheral, not BLE. The Flutter app pairs
@@ -91,11 +96,12 @@ constexpr int DEFAULT_REAR_SPEED = 50;
 //   L = turn left, R = turn right (pivot: the two rear wheels counter-rotate)
 //   X = strafe left, Z = strafe right (accepted, unused by the current app)
 //   S = stop the rear main drive (the suction brush keeps its own state)
-//   f<0-100> = front-module (L298N #1) speed, e.g. "f50"
-//   r<0-100> = rear-module  (L298N #2) speed, e.g. "r50"
+//   f<0-100[.d]> = front-module (L298N #1) speed, e.g. "f50" or "f99.9"
+//   r<0-100[.d]> = rear-module  (L298N #2) speed, e.g. "r60" or "r60.1"
 //   G1 = suction brush (L298N #1) on, G0 = off; it runs in the reverse direction.
 //        The app resends G1 as a keep-alive while the toggle is on.
-//   Y1 = relay (GPIO 32) on, Y0 = off; the relay also drops on link loss
+//   Y1 = relay (GPIO 32) on, Y0 = off; the relay also drops on phone link
+//        loss unless a fresh USB command stream keeps it closed
 //
 // BluetoothSerial ships with the Arduino ESP32 core (no lib_deps needed). It
 // was removed from the core in arduino-esp32 3.x in favour of the external
@@ -139,7 +145,7 @@ enum class CommandSource {
   usb,
 };
 
-// The phone app (Bluetooth) and the Raspberry Pi's auto.py (USB serial) both
+// The phone app (Bluetooth) and the Raspberry Pi's dk2_4.py (USB serial) both
 // speak the same line protocol. Each source gets its own buffer so a partial
 // line from one link can never splice onto a partial line from the other.
 constexpr size_t COMMAND_LINE_SIZE = 16;
@@ -157,11 +163,11 @@ bool relayOn = false;
 bool frontModuleOn = false;
 DriveMode driveMode = DriveMode::stop;
 
-int frontSpeed = DEFAULT_FRONT_SPEED;
-int rearSpeed = DEFAULT_REAR_SPEED;
+int frontSpeedTenths = DEFAULT_FRONT_SPEED_TENTHS;
+int rearSpeedTenths = DEFAULT_REAR_SPEED_TENTHS;
 
 void driveMotor(const Channel& motor, uint8_t pwmChannel, bool forward,
-                int percent);
+                int tenths);
 void applyOutputs();
 void stopAll();
 void stopDrive();
@@ -187,18 +193,45 @@ void setFrontModule(bool on) {
   Serial.println(on ? "on" : "off");
 }
 
-void setSpeed(bool front, int percent) {
-  percent = constrain(percent, SPEED_MIN, SPEED_MAX);
+// Parses "60" or "60.1" into tenths of a percent. Extra fractional digits are
+// ignored; anything non-numeric is treated as zero, like atoi() did before.
+int parseSpeedTenths(const char* text) {
+  int whole = 0;
+  while (*text >= '0' && *text <= '9') {
+    whole = whole * 10 + (*text - '0');
+    ++text;
+  }
+  int fraction = 0;
+  if (*text == '.') {
+    ++text;
+    if (*text >= '0' && *text <= '9') {
+      fraction = *text - '0';
+    }
+  }
+  return whole * 10 + fraction;
+}
+
+void printSpeedTenths(int tenths) {
+  Serial.print(tenths / 10);
+  if (tenths % 10 != 0) {
+    Serial.print('.');
+    Serial.print(tenths % 10);
+  }
+}
+
+void setSpeed(bool front, int tenths) {
+  tenths = constrain(tenths, SPEED_MIN_TENTHS, SPEED_MAX_TENTHS);
   if (front) {
-    frontSpeed = percent;
+    frontSpeedTenths = tenths;
   } else {
-    rearSpeed = percent;
+    rearSpeedTenths = tenths;
   }
   applyOutputs();
   Serial.print("[spd] front=");
-  Serial.print(frontSpeed);
+  printSpeedTenths(frontSpeedTenths);
   Serial.print(" rear=");
-  Serial.println(rearSpeed);
+  printSpeedTenths(rearSpeedTenths);
+  Serial.println();
 }
 
 void setDriveMode(DriveMode mode) {
@@ -208,8 +241,8 @@ void setDriveMode(DriveMode mode) {
 }
 
 void applyOutputs() {
-  int leftPercent = 0;
-  int rightPercent = 0;
+  int leftTenths = 0;
+  int rightTenths = 0;
   bool leftForward = true;
   bool rightForward = true;
 
@@ -217,51 +250,51 @@ void applyOutputs() {
     case DriveMode::stop:
       break;
     case DriveMode::forward:
-      leftPercent = rearSpeed;
-      rightPercent = rearSpeed;
+      leftTenths = rearSpeedTenths;
+      rightTenths = rearSpeedTenths;
       break;
     case DriveMode::backward:
-      leftPercent = rearSpeed;
-      rightPercent = rearSpeed;
+      leftTenths = rearSpeedTenths;
+      rightTenths = rearSpeedTenths;
       leftForward = false;
       rightForward = false;
       break;
     case DriveMode::turnLeft:
-      leftPercent = rearSpeed;
-      rightPercent = rearSpeed;
+      leftTenths = rearSpeedTenths;
+      rightTenths = rearSpeedTenths;
       leftForward = false;
       rightForward = true;
       break;
     case DriveMode::turnRight:
-      leftPercent = rearSpeed;
-      rightPercent = rearSpeed;
+      leftTenths = rearSpeedTenths;
+      rightTenths = rearSpeedTenths;
       leftForward = true;
       rightForward = false;
       break;
     case DriveMode::strafeLeft:
-      leftPercent = rearSpeed;
-      rightPercent = rearSpeed;
+      leftTenths = rearSpeedTenths;
+      rightTenths = rearSpeedTenths;
       leftForward = false;
       rightForward = true;
       break;
     case DriveMode::strafeRight:
-      leftPercent = rearSpeed;
-      rightPercent = rearSpeed;
+      leftTenths = rearSpeedTenths;
+      rightTenths = rearSpeedTenths;
       leftForward = true;
       rightForward = false;
       break;
   }
 
   // Module 2 drives the two main (rear) wheels.
-  driveMotor(MOTORS[2], PWM_CHANNELS[2], leftForward, leftPercent);
-  driveMotor(MOTORS[3], PWM_CHANNELS[3], rightForward, rightPercent);
+  driveMotor(MOTORS[2], PWM_CHANNELS[2], leftForward, leftTenths);
+  driveMotor(MOTORS[3], PWM_CHANNELS[3], rightForward, rightTenths);
 
   // Module 1 drives the suction brush and runs continuously while toggled on.
   // It spins in reverse, the direction that pulls debris into the intake; the
   // reversed IN order in MOTORS[] is what puts the two motors on that direction.
-  const int brushPercent = frontModuleOn ? frontSpeed : 0;
-  driveMotor(MOTORS[0], PWM_CHANNELS[0], false, brushPercent);
-  driveMotor(MOTORS[1], PWM_CHANNELS[1], false, brushPercent);
+  const int brushTenths = frontModuleOn ? frontSpeedTenths : 0;
+  driveMotor(MOTORS[0], PWM_CHANNELS[0], false, brushTenths);
+  driveMotor(MOTORS[1], PWM_CHANNELS[1], false, brushTenths);
 }
 
 void applyCommand(const char* command) {
@@ -278,7 +311,7 @@ void applyCommand(const char* command) {
       setDriveMode(DriveMode::forward);
       break;
     case 'f':
-      setSpeed(true, atoi(command + 1));
+      setSpeed(true, parseSpeedTenths(command + 1));
       break;
     case 'B':
       setDriveMode(DriveMode::backward);
@@ -296,7 +329,7 @@ void applyCommand(const char* command) {
       setDriveMode(DriveMode::strafeRight);
       break;
     case 'r':
-      setSpeed(false, atoi(command + 1));
+      setSpeed(false, parseSpeedTenths(command + 1));
       break;
     case 'S':
     case 's':
@@ -353,7 +386,7 @@ void readCommandStream(Stream& stream, char* line, size_t& length,
 
 void readCommands() {
   // Bluetooth is the phone app; Serial is the USB (CP2102) link the Pi's
-  // auto.py writes to. The same F/B/L/R/S, r<0-100>, G1/G0, Y1/Y0 commands
+  // dk2_4.py writes to. The same F/B/L/R/S, r<0-100>, G1/G0, Y1/Y0 commands
   // work on either link.
   readCommandStream(serialBt, btCommandLine, btCommandLength,
                     CommandSource::bluetooth);
@@ -399,9 +432,10 @@ void setup() {
   Serial.begin(115200);
   Serial.println("[boot] ESP32 robot controller (Bluetooth)");
   Serial.print("[boot] speeds front=");
-  Serial.print(frontSpeed);
+  printSpeedTenths(frontSpeedTenths);
   Serial.print(" rear=");
-  Serial.println(rearSpeed);
+  printSpeedTenths(rearSpeedTenths);
+  Serial.println();
 
   // setPin() must come before begin(): _init_bt() only forwards the PIN to the
   // GAP layer if the flag is already set, and there is no later hook to redo it.
@@ -417,8 +451,9 @@ void loop() {
   if (!serialBt.hasClient()) {
     // The relay is as dangerous as a spinning wheel to whoever is standing
     // next to the robot, so a dead phone link drops it too. While the Pi is
-    // driving over USB it resends "Y1" every 200 ms; keep the relay closed
-    // only while that keep-alive is fresh, so a dead Pi still drops it.
+    // driving over USB it resends drive/suction commands every frame; keep
+    // the relay closed only while a USB command is fresh, so a dead Pi still
+    // drops it.
     const bool usbCommandFresh =
         lastCommandSource == CommandSource::usb &&
         millis() - lastCommandMs <= COMMAND_TIMEOUT_MS;
@@ -442,18 +477,18 @@ void loop() {
 // One wheel: drives the IN pair for direction and the enable pin for speed.
 // A zero speed coasts the motor (both IN lines LOW) instead of braking it.
 void driveMotor(const Channel& motor, uint8_t pwmChannel, bool forward,
-                int percent) {
-  if (percent <= SPEED_MIN) {
+                int tenths) {
+  if (tenths <= SPEED_MIN_TENTHS) {
     digitalWrite(motor.inA, LOW);
     digitalWrite(motor.inB, LOW);
     ledcWrite(pwmChannel, 0);
     return;
   }
-  percent = constrain(percent, SPEED_MIN, SPEED_MAX);
+  tenths = constrain(tenths, SPEED_MIN_TENTHS, SPEED_MAX_TENTHS);
   const bool aHigh = forward != motor.reversed;
   digitalWrite(motor.inA, aHigh ? HIGH : LOW);
   digitalWrite(motor.inB, aHigh ? LOW : HIGH);
-  const uint32_t duty = (uint32_t)percent * PWM_MAX_DUTY / SPEED_MAX;
+  const uint32_t duty = (uint32_t)tenths * PWM_MAX_DUTY / SPEED_MAX_TENTHS;
   ledcWrite(pwmChannel, duty);
 }
 
