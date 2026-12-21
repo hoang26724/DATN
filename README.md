@@ -292,14 +292,19 @@ https://github.com/user-attachments/assets/7b9634a9-0f95-4c8d-88c0-339bbbd59201
 **Nội dung thực hiện:**
 - Quy ước vùng / căn giữa: bóng số 1, vùng 1 (khung xanh), vùng 2 (khung vàng) gồm 2.1 và 2.2, 2 vạch ±5°.
 - + Điều kiện 1: (khung bóng màu xanh)
-  - Lệnh 1: tâm bóng ngoài 2 đường song song → quay trái/phải tìm bóng; ghi rõ vòng lặp (50% trong 5 s -> 60% trong 5 s -> lặp lại từ 50%); vào giữa/mất bóng thì dừng và lần sau quay lại từ 50%.
+  - Lệnh 1: tâm bóng ngoài 2 đường song song → quay trái/phải tìm bóng; ghi rõ vòng lặp (50% trong 5 s -> 60% trong 5 s -> 70% trong 5 s ->lặp lại từ 50%); vào giữa/mất bóng thì dừng và lần sau quay lại từ 50%.
   - Lệnh 2: tâm bóng trong 2 đường → dừng 1,0 s → tiến 50% trong 2 s → lùi 50% trong 2 s → dừng; chỉ lặp lại sau khi bóng ra khỏi tâm rồi vào lại.
 - + Điều kiện 2: (khung bóng màu vàng - vùng 2.1/2.2)
-  - Lệnh 1: quay tìm bóng với cùng vòng lặp 50% 5 s → 60% 5 s, dùng chung cho cả 2 vùng và điều kiện 1.
-  - Lệnh 2: dừng 0,5 s; vùng 2.2 tiến 70% liên tục; vùng 2.1 tiến 40% với vòng lặp (40% trong 5 s -> 50% trong 2 s -> trả ngay về 40% -> lặp lại); chuyển 2.2 ↔ 2.1 chỉ đổi tốc độ, không dừng; sang vùng 1 dừng tiến và chuyển điều kiện 1; lệch tâm/mất bóng dừng tiến rồi quay tìm bóng.
+  - Lệnh 1: quay tìm bóng với cùng vòng lặp 50% 5 s → 60% 5 s → 70% 5 s, dùng chung cho cả 2 vùng và điều kiện 1.
+  - Lệnh 2: dừng 0,5 s; vùng 2.2 tiến 70% liên tục; vùng 2.1 tiến 40% với vòng lặp (40% trong 4 s -> 50% trong 2 s -> trả ngay về 40% -> lặp lại); chuyển 2.2 ↔ 2.1 chỉ đổi tốc độ, không dừng; sang vùng 1 dừng tiến và chuyển điều kiện 1; lệch tâm/mất bóng dừng tiến rồi quay tìm bóng.
 - Thứ tự xử lý / quy tắc chung: quy trình mỗi khung hình, gửi lại lệnh tiến/lùi mỗi khung hình, trạng thái rảnh, hút bóng G1 mỗi 0,2 s và giữ 2,0 s sau khi mất bóng rồi G0, không bật relay GPIO 32 (Y1/Y0), giao thức USB serial, quy tắc overlay (màu vàng, 2 dòng hiện tại + kế tiếp, mũi tên 2 chiều khi lặp, ẩn khi delay, không hiện FPS, ví dụ hiển thị cụ thể).
 
 **Hình ảnh sau khi thực thiện:**
+
+
+https://github.com/user-attachments/assets/295e7272-6eaa-4b6d-b0b2-4d18cfe439ca
+
+
 
 #### Tuần 20 – Đánh giá và hoàn thiện đồ án
 
