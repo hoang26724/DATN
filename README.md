@@ -31,12 +31,12 @@ Hệ thống ứng dụng công nghệ thị giác máy tính (Computer Vision),
 |---|---|
 | Bộ xử lý trung tâm | Raspberry Pi 5 |
 | Bộ điều khiển động cơ | ESP32 |
-| Nhận diện đối tượng | YOLO |
+| Nhận diện đối tượng | YOLO11N |
 | Ngôn ngữ lập trình | Python, C/C++ |
 | Ứng dụng di động | Flutter |
-| Giao tiếp hệ thống | Wi-Fi, UART |
+| Giao tiếp hệ thống | Wi-Fi,bluetooth, UART(đã bỏ), usb serial |
 | Mạch điều khiển động cơ | TB6612FNG |
-| Mạch nguồn | XL6009, MT3608 |
+| Mạch nguồn | XL6009, MT3608(đã bỏ) |
 | Thiết kế mạch điện | Altium Designer |
 | Thiết kế cơ khí | AutoCAD |
 
