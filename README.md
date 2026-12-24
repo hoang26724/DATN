@@ -357,8 +357,8 @@ Tiếp tục tích hợp, kiểm thử và đánh giá hoạt động tổng th�
 | Ứng dụng điều khiển thủ công | Đã triển khai |
 | Thiết kế sơ đồ nguyên lý và PCB | Đang hoàn thiện |
 | Phát triển thuật toán di chuyển tự hành | Đã triển khai / đang tối ưu |
-| Tích hợp cơ cấu thu gom bóng | Đang hoàn thiện |
-| Kiểm thử và đánh giá toàn hệ thống | Đang thực hiện |
+| Tích hợp cơ cấu thu gom bóng | Đã triển khai / đang tối ưu |
+| Kiểm thử và đánh giá toàn hệ thống | Đã triển khai / đang tối ưu |
 
 ## 📚 7. Tài liệu tham khảo
 
